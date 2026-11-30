@@ -1670,6 +1670,38 @@
   .cb-mix-item{font-family:var(--mono); font-size:.68rem; color:var(--paper-dim); background:var(--panel); border:1px solid var(--steel); padding:6px 10px; letter-spacing:.06em;}
   .cb-mix-item b{color:var(--gold); font-weight:700; margin-right:4px;}
 
+  .cons-x{text-align:right; width:1%; white-space:nowrap;}
+  .cons-toggle{font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); background:transparent; border:1px solid var(--steel-soft); padding:6px 10px; cursor:pointer; display:inline-flex; gap:6px; align-items:center;}
+  .cons-toggle:hover{border-color:var(--gold); background:rgba(198,161,91,.08);}
+  .cons-toggle i{font-style:normal; transition:transform .18s; display:inline-block;}
+  .cons-toggle[aria-expanded="true"] i{transform:rotate(180deg);}
+  .cons-row.open td{background:var(--panel-2);}
+  .cons-detail td{padding:0 !important; background:var(--panel-2); border-top:0 !important;}
+  .cons-detail-in{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; padding:12px 16px 16px 60px;}
+  .cons-chip{display:flex; flex-direction:column; gap:2px; min-width:118px; padding:9px 14px; background:var(--void); border:1px solid var(--steel); border-top:2px solid var(--gold);}
+  .cons-chip .cn{font-family:var(--mono); font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; color:var(--paper-dim);}
+  .cons-chip .cn em{font-style:normal; color:var(--gold); margin-left:6px;}
+  .cons-chip .cr{font-family:var(--display); font-size:1.5rem; line-height:1.1; color:var(--paper);}
+  .cons-chip.none{border-top-color:var(--steel-soft);} .cons-chip.none .cr{font-family:var(--mono); font-size:.8rem; color:var(--paper-dim);}
+  .cons-spread{align-self:center; font-family:var(--mono); font-size:.66rem; letter-spacing:.08em; color:var(--paper-dim); text-transform:uppercase;}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  @media (max-width:700px){ .cons-detail-in{padding:10px 10px 14px; gap:8px;} .cons-chip{min-width:calc(50% - 4px); flex:1 1 calc(50% - 4px);} .cons-toggle span{display:none;} .cons-toggle{padding:6px 9px;} }
+  .stats-fresh{display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:0 0 14px; padding:11px 14px; background:var(--panel); border:1px solid var(--steel); border-left:3px solid var(--gold); font-family:var(--mono); font-size:.74rem; color:var(--paper-dim); line-height:1.4;}
+  .stats-fresh .sf-k{color:var(--void); background:var(--gold); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; padding:3px 8px; font-weight:700;}
+  .stats-fresh b{color:var(--paper);}
+  .req-inbox .lbl{display:flex; align-items:center; gap:10px;}
+  .req-badge{font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; background:var(--gold); color:var(--void); padding:3px 8px; font-weight:700; text-transform:uppercase;}
+  .req-list{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
+  .req-item{background:var(--void); border:1px solid var(--steel); border-left:3px solid var(--gold); padding:10px 12px; font-family:var(--mono); font-size:.76rem; color:var(--paper-dim);}
+  .req-item.done{opacity:.6; border-left-color:var(--steel-soft);}
+  .req-main b{color:var(--paper); font-size:.9rem;} .req-sc{margin-left:8px; color:var(--gold);}
+  .req-note{margin-top:6px; color:var(--paper); line-height:1.45; white-space:pre-wrap; word-break:break-word;}
+  .req-meta{margin-top:6px; font-size:.66rem; letter-spacing:.06em;}
+  .req-act{display:flex; gap:8px; margin-top:8px;} .req-act .btn{padding:6px 12px; font-size:.68rem;}
+  .cb-howto{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline; margin:-6px 0 16px; padding:11px 14px; background:var(--panel); border:1px solid var(--steel); border-left:3px solid var(--gold); font-family:var(--mono); font-size:.7rem; color:var(--paper-dim); line-height:1.5;}
+  .cb-howto-t{color:var(--gold); letter-spacing:.14em; text-transform:uppercase; font-size:.64rem; flex:0 0 100%;}
+  .cb-howto-i b{color:var(--paper); font-weight:700;}
+  @media (max-width:700px){ .cb-howto{font-size:.68rem; gap:6px;} .cb-howto-i{flex:0 0 100%;} }
   .cb-row{
     --tc:var(--gold);
     display:grid; grid-template-columns:26px 64px 58px minmax(0,1fr) 40px 38px; gap:14px; align-items:center;
@@ -3092,6 +3124,7 @@
     <div class="header-row"><div class="eyebrow" id="statsEyebrow">2026-27 Season</div></div>
     <h2 class="section-title">Advanced Stats</h2>
     <p class="section-sub" id="statsSub">Advanced analytics for every prospect we have them for, listed in Big Board order. Click any column to re-rank the players by that stat. Click it again to flip the order, and a third time to go back to Big Board order.</p>
+    <div class="stats-fresh" id="statsFresh" role="status"></div>
     <div class="filter-row" id="statsSeasonRow" style="margin-bottom:14px;"><button class="chip active" data-s="2026-27" onclick="statsSeasonSet('2026-27', this)">2026-27</button><button class="chip" data-s="2025-26" onclick="statsSeasonSet('2025-26', this)">2025-26</button></div>
     <div class="player-search-row"><input type="text" id="statsSearch" placeholder="Search players by name..." autocomplete="off" oninput="statsQuery=this.value; renderStatsView()"></div>
     <div class="filter-row" id="statsPosRow" style="margin-bottom:14px;"><button class="chip active" onclick="statsPosSet('All', this)">All</button><button class="chip" onclick="statsPosSet('PG', this)">PG</button><button class="chip" onclick="statsPosSet('SG', this)">SG</button><button class="chip" onclick="statsPosSet('SF', this)">SF</button><button class="chip" onclick="statsPosSet('PF', this)">PF</button><button class="chip" onclick="statsPosSet('C', this)">C</button></div>
@@ -3200,6 +3233,12 @@
           <div class="lbl" id="cbMyBoardCount">My Board</div>
           <div class="cb-mix" id="cbMix"></div>
           <div class="cb-view-toggle" id="cbViewToggle"></div>
+        </div>
+        <div class="cb-howto" role="note" aria-label="Ways to reorder your board">
+          <span class="cb-howto-t">Three ways to move players</span>
+          <span class="cb-howto-i"><b>⠿ Drag</b> a player by the handle. Hold near the top or bottom of the screen to scroll.</span>
+          <span class="cb-howto-i"><b>▲ ▼ Arrows</b> nudge a player up or down one spot.</span>
+          <span class="cb-howto-i"><b># Type a rank</b> in the number box to jump straight to a spot.</span>
         </div>
         <div id="cbList"></div>
       </div>
@@ -3370,7 +3409,7 @@
   </div>
 </footer>
 
-<script src="/photos.js?v=8a2da2fd"></script>
+<script src="/photos.js?v=12626ce4"></script>
 <script>
 /* ================= DATA ================= */
 const players = [
@@ -3644,7 +3683,10 @@ const players = [
 {rk:136, id:202, name:"Vince Iwuchukwu", school:"Georgetown", pos:"C", cls:"5th Year", hs:"7'1\"", wt:257, age:23, hometown:"Imo State, Nigeria", summary:"Iwuchukwu is a 7'1\", 257-pound center who began at USC, spent a year at St. John's, and has been at Georgetown since 2025. His career has been disrupted by a cardiac arrest in 2022, which is why he was granted an extra year of eligibility. He averaged 11.4 points and 6.0 rebounds in 24 minutes at Georgetown, shooting 53.8% from the field, and he is a rim protector with real size and a good touch near the basket. The concerns are durability, as he has needed a medical procedure that is expected to sideline him for six to eight weeks this season, plus foul trouble and a limited offensive range outside the paint.", strengths:["7'1\" frame with real rim protection and a good touch at the rim", "Efficient finisher, 53.8% from the field in 2025-26", "Productive in limited minutes, 11.4 points in 24 minutes"], weaknesses:["Availability, with a medical procedure keeping him out six to eight weeks this season", "Limited range and offensive skill away from the basket"], comps:["Traditional rim-running, shot-blocking center"], stats:{ppg:"11.4", rpg:"6.0", apg:"0.6", fg:"53.8%"}, seasons:[{"yr": "Freshman", "gp": 14, "ppg": 5.4, "rpg": 2.5, "apg": "N/A", "stl": "N/A", "blk": 0.9, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Sophomore", "gp": 34, "ppg": 2.7, "rpg": 1.7, "apg": "N/A", "stl": "N/A", "blk": 0.5, "to": "N/A", "min": 7.2, "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Senior", "gp": "N/A", "ppg": 11.4, "rpg": 6.0, "apg": 0.6, "stl": "N/A", "blk": "N/A", "to": "N/A", "min": 24.0, "fg": 53.8, "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], highlights:[], enteringDraft:true},
 {rk:137, id:203, name:"Dior Johnson", school:"UCF", pos:"PG", cls:"Senior", hs:"6'3\"", wt:185, age:22, hometown:"Kingston, NY", summary:"Johnson is a 6'3\" point guard who was a five-star recruit in the 2022 class before an unusual path that took him through a junior college. He was a first team NJCAA All-American at Clarendon, averaging 29.7 points, then played at UCF where he averaged 3.0 points. Last season at Tarleton State he averaged 24.0 points, 3.2 rebounds and 1.6 assists while shooting 51.8% from the field, 53.8% from three and 84.9% from the line, and was WAC Sixth Man of the Year with a 27-point game against Mississippi Valley State. He is an explosive scorer, and he is back at UCF for his final year. The concerns are the level of competition, a small sample on threes, and his pass-first game.", strengths:["Explosive scorer, 24.0 points in 26 minutes at Tarleton State", "Efficient shooter, 51.8% from the field and 84.9% at the line", "Proven at every level, NJCAA first team All-American"], weaknesses:["Competition level at Tarleton State was far lower", "Limited playmaking and a small shooting sample"], comps:["Instant-offense scoring guard"], stats:{ppg:"24.0", rpg:"3.2", apg:"1.6", fg:"51.8%"}, seasons:[{"yr": "Sophomore", "gp": 34, "ppg": 3.0, "rpg": 0.9, "apg": 0.9, "stl": 0.3, "blk": "N/A", "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Junior", "gp": 20, "ppg": 24.0, "rpg": 3.2, "apg": 1.6, "stl": 1.1, "blk": 0.1, "to": "N/A", "min": 26.2, "fg": 51.8, "tpt": 53.8, "tpa": "N/A", "ft": 84.9, "fta": "N/A"}], highlights:[], enteringDraft:true},
 {rk:138, id:204, name:"Rashad King", school:"Northeastern", pos:"SG/SF", cls:"5th Year", hs:"6'6\"", wt:217, age:23, hometown:"Evans, GA", summary:"King is a 6'6\" guard who was an All-CAA first team selection at Northeastern in 2024-25, averaging 18.5 points, 6.1 rebounds and 3.3 assists while playing 36.5 minutes a game, and he then spent last season at LSU in a reserve role averaging 5.8 points. He returns to Northeastern for his final year. He is a big guard with a physical frame who attacks the rim, rebounds, and finishes games, with 14 games of 20 points or more in his best year. He prepped at Air Force Prep Academy. The questions are shooting, as he shot 29.5% from three and 39.4% from the field at LSU, and the drop-off in his role and efficiency against high-major competition.", strengths:["6'6\" guard with strength who rebounds well, 6.1 per game in 2024-25", "Proven high-volume creator, 18.5 points and 3.3 assists", "Defensive activity, led Northeastern with 46 steals"], weaknesses:["Three-point shooting, 29.5% at LSU", "Efficiency and role shrank against high-major competition"], comps:["Big, physical wing guard, downhill scorer"], stats:{ppg:"5.8", rpg:"2.1", apg:"1.2", fg:"39.4%"}, seasons:[{"yr": "Sophomore", "gp": 31, "ppg": 8.3, "rpg": 3.2, "apg": 2.6, "stl": 1.2, "blk": 0.4, "to": 1.3, "min": 27.8, "fg": 44.9, "tpt": 34.0, "tpa": 1.7, "ft": 85.2, "fta": 2.0}, {"yr": "Junior", "gp": 32, "ppg": 18.5, "rpg": 6.1, "apg": 3.3, "stl": 1.4, "blk": "N/A", "to": "N/A", "min": 36.5, "fg": 44.9, "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Senior", "gp": 32, "ppg": 5.8, "rpg": 2.1, "apg": 1.2, "stl": 0.7, "blk": 0.2, "to": "N/A", "min": 18.6, "fg": 39.4, "tpt": 29.5, "tpa": "N/A", "ft": 78.6, "fta": "N/A"}], highlights:[], enteringDraft:true},
-{rk:139, id:205, name:"Mekhi Mason", school:"San Jos\u00e9 State", pos:"SG/SF", cls:"Senior", hs:"6'4\"", wt:202, age:22, hometown:"Gilbert, AZ", summary:"Mason is a 6'4\" guard from Arizona Compass Prep who started his career at Rice, where he made the C-USA All-Freshman team and averaged 14.0 points as a sophomore, then moved to Washington and Wake Forest. At Wake Forest he averaged 7.4 points and made 46 threes in 34 games, and at Washington he shot around 40% from three. Wake Forest called him a sharpshooting guard. He is an off-ball wing who can shoot and move, with a chance to initiate in some situations. He has cut his turnover rate in each season. He joins San José State for his final year, and the concerns are lower usage and creation at the high-major level.", strengths:["Proven shooter, around 40% from three at Washington", "Experience at four programs with a clean turnover trend", "Size for an off-ball guard at 6'4\" and 202 pounds"], weaknesses:["Limited shot creation and playmaking", "Production fell from his 14.0-point year at Rice"], comps:["Off-ball shooting guard, 3-and-D wing"], stats:{ppg:"7.4", rpg:"2.6", apg:"1.4", fg:"N/A"}, seasons:[{"yr": "Freshman", "gp": "N/A", "ppg": 9.9, "rpg": 3.1, "apg": 1.9, "stl": 0.8, "blk": 0.3, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Sophomore", "gp": "N/A", "ppg": 14.0, "rpg": 4.0, "apg": 2.8, "stl": 0.9, "blk": 0.5, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Junior", "gp": 31, "ppg": 9.9, "rpg": 2.1, "apg": 1.4, "stl": 1.0, "blk": 0.3, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": 40.0, "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Senior", "gp": 34, "ppg": 7.4, "rpg": 2.6, "apg": 1.4, "stl": 0.9, "blk": 0.2, "to": "N/A", "min": 20.1, "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], highlights:[], enteringDraft:true}
+{rk:139, id:205, name:"Mekhi Mason", school:"San Jos\u00e9 State", pos:"SG/SF", cls:"Senior", hs:"6'4\"", wt:202, age:22, hometown:"Gilbert, AZ", summary:"Mason is a 6'4\" guard from Arizona Compass Prep who started his career at Rice, where he made the C-USA All-Freshman team and averaged 14.0 points as a sophomore, then moved to Washington and Wake Forest. At Wake Forest he averaged 7.4 points and made 46 threes in 34 games, and at Washington he shot around 40% from three. Wake Forest called him a sharpshooting guard. He is an off-ball wing who can shoot and move, with a chance to initiate in some situations. He has cut his turnover rate in each season. He joins San José State for his final year, and the concerns are lower usage and creation at the high-major level.", strengths:["Proven shooter, around 40% from three at Washington", "Experience at four programs with a clean turnover trend", "Size for an off-ball guard at 6'4\" and 202 pounds"], weaknesses:["Limited shot creation and playmaking", "Production fell from his 14.0-point year at Rice"], comps:["Off-ball shooting guard, 3-and-D wing"], stats:{ppg:"7.4", rpg:"2.6", apg:"1.4", fg:"N/A"}, seasons:[{"yr": "Freshman", "gp": "N/A", "ppg": 9.9, "rpg": 3.1, "apg": 1.9, "stl": 0.8, "blk": 0.3, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Sophomore", "gp": "N/A", "ppg": 14.0, "rpg": 4.0, "apg": 2.8, "stl": 0.9, "blk": 0.5, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Junior", "gp": 31, "ppg": 9.9, "rpg": 2.1, "apg": 1.4, "stl": 1.0, "blk": 0.3, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": 40.0, "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Senior", "gp": 34, "ppg": 7.4, "rpg": 2.6, "apg": 1.4, "stl": 0.9, "blk": 0.2, "to": "N/A", "min": 20.1, "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], highlights:[], enteringDraft:true},
+{"rk": 186, "id": 206, "name": "Tim Ibukunoluwa", "school": "Siena", "pos": "SF/PF", "cls": "Freshman", "hs": "6'8\"", "wt": 215, "age": 19, "hometown": "Perth, Australia", "summary": "Ibukunoluwa is a 6'8\", 215-pound wing from Perth, Australia who arrived at Siena after two seasons with the Willeton Tigers in NBL1 West, where he was named the 2025 Western Australian Basketball League Finals MVP after a 30-point, 17-rebound title game. With a 6'11\" wingspan, he is a versatile forward who can grab a rebound, push the ball up the floor and finish the play himself. He has been one of the most productive freshmen in the country from the opening night: through his first three games he averaged 24.3 points and 11.0 rebounds on 61.9% shooting with two double-doubles, including a perfect 12-for-12 night for 30 points against Princeton. He then put up 28 points, 12 rebounds and four blocks to lead a 19-point comeback over Brown. He turned 19 on November 14. The questions are the jump in competition and the jumper: he started just 2-of-10 from three and has turned the ball over about four times a game in a very high-usage role. The scoring volume, size and rebounding are real, and his scouting profile will depend on how that production holds up against stronger opponents.", "strengths": ["Productive scorer and rebounder from day one, 24.3 points and 11.0 rebounds through three games", "Size for a wing at 6'8\" and 215 pounds with a 6'11\" wingspan", "Finishes efficiently around the rim, 61.9% from the field early", "Can rebound and push the ball in transition", "Proven winner in Australia, 2025 WABL Finals MVP"], "weaknesses": ["Perimeter shooting is unproven, 2-of-10 from three early", "High turnover rate in a heavy usage role", "MAAC competition is a step down from the level he will face at the next stage", "Small sample size so far"], "comps": ["Versatile scoring wing with rebounding and pace-pushing ability"], "stats": {"ppg": "24.3", "rpg": "11.0", "apg": "1.3", "fg": "61.9%"}, "seasons": [{"yr": "Freshman", "gp": 3, "ppg": 24.3, "rpg": 11.0, "apg": 1.3, "stl": 1.0, "blk": 0.0, "to": 4.0, "min": 32.0, "fg": 61.9, "tpt": 20.0, "tpa": "N/A", "ft": 73.1, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 187, "id": 207, "name": "Karter Knox", "school": "Louisville", "pos": "SF/SG", "cls": "Junior", "hs": "6'6\"", "wt": 220, "age": 21, "hometown": "Tampa, FL", "summary": "Knox is a 6'6\", 220-pound wing and a former five-star recruit who was ranked as high as No. 22 nationally in the 2024 class out of Overtime Elite. He originally committed to Kentucky before landing at Arkansas, where he averaged 7.8 points as a freshman and 8.1 points with 4.5 rebounds and 1.2 assists last season, shooting 46.0% overall and 37.7% from three. He missed February and March of 2025-26 after surgery to repair a torn meniscus, and entered the portal after Arkansas' Sweet 16 run, then committed to Louisville in April as part of a top-ranked transfer class. His brother Kevin Knox was the No. 9 pick in the 2018 NBA Draft. Knox has the size, strength and athleticism to guard multiple positions and can step out and hit threes, and Louisville gives him a chance at a bigger role than he had at Arkansas. The questions are consistency and shot creation: he has not yet averaged double figures, and his production has stayed around 8 points through two years.", "strengths": ["Strong 6'6\" frame with the size and athleticism to guard multiple positions", "Improved shooter, 37.7% from three and 46.0% overall last season", "Former five-star with high-level pedigree and NBA bloodlines", "Rebounds well for a wing, 4.5 per game last season"], "weaknesses": ["Has not averaged double figures in two college seasons", "Limited shot creation and playmaking, 1.2 assists per game", "Missed the end of last season after meniscus surgery", "Free throw shooting dipped to 72.7% from 80.6%"], "comps": ["Athletic two-way wing, scoring role player"], "stats": {"ppg": "8.1", "rpg": "4.5", "apg": "1.2", "fg": "46.0%"}, "seasons": [{"yr": "Freshman", "gp": 33, "ppg": 7.8, "rpg": 3.2, "apg": 1.1, "stl": 0.6, "blk": 0.4, "to": "N/A", "min": 23.7, "fg": 44.3, "tpt": 33.0, "tpa": "N/A", "ft": 80.6, "fta": "N/A"}, {"yr": "Sophomore", "gp": 22, "ppg": 8.1, "rpg": 4.5, "apg": 1.2, "stl": 0.7, "blk": 0.5, "to": "N/A", "min": 22.1, "fg": 46.0, "tpt": 37.7, "tpa": "N/A", "ft": 72.7, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 188, "id": 208, "name": "Adrian Wooley", "school": "Louisville", "pos": "SG", "cls": "Junior", "hs": "6'4\"", "wt": 200, "age": 21, "hometown": "Tuscaloosa, AL", "summary": "Wooley is a 6'4\", 200-pound guard from Tuscaloosa, Alabama who was Conference USA Freshman of the Year at Kennesaw State, averaging 18.8 points, 5.2 rebounds and 3.6 assists on 51.2% shooting and 42.2% from three, with a 32-point game. He transferred to Louisville last year and moved into a smaller role, averaging 8.7 points, 3.9 rebounds and 1.8 assists in 22.5 minutes across 35 games while shooting 44.7% overall, 36.2% from three and 75.7% at the line. He showed what he can do with more minutes when Mikel Brown Jr. was out: 11.4 points per game over seven games without Brown, including 21 points on 9-for-14 shooting against Cal and the go-ahead three against SMU in the ACC tournament. He chose to return for 2026-27 and is Pat Kelsey's lone scholarship holdover, averaging 13.5 points, 3.5 assists and 3.0 steals through his first two games. The case for him is a proven scorer in a bigger role. The questions are how his efficiency holds up against ACC length and whether the Kennesaw State production travels to a high-level team.", "strengths": ["Proven scorer, CUSA Freshman of the Year with 18.8 points per game", "Can shoot it, 42.2% from three as a freshman and 36.2% last season", "Productive when given minutes, 11.4 points per game in seven games without Mikel Brown", "Pressure-tested, hit a go-ahead three in the ACC tournament", "Active defender, 3.0 steals per game early this season"], "weaknesses": ["Role shrank at Louisville, 8.7 points in 22.5 minutes", "Size is average for a guard at 6'4\" and 200 pounds", "Needs to prove his Kennesaw State production translates to the ACC", "Turnover-prone at times, 3.3 per game as a freshman"], "comps": ["Scoring combo guard, instant offense off the bench"], "stats": {"ppg": "8.7", "rpg": "3.9", "apg": "1.8", "fg": "44.7%"}, "seasons": [{"yr": "Freshman", "gp": 33, "ppg": 18.8, "rpg": 5.2, "apg": 3.6, "stl": 1.4, "blk": 0.1, "to": 3.3, "min": 33.6, "fg": 51.2, "tpt": 42.2, "tpa": "N/A", "ft": 76.9, "fta": "N/A"}, {"yr": "Sophomore", "gp": 35, "ppg": 8.7, "rpg": 3.9, "apg": 1.8, "stl": 0.7, "blk": 0.1, "to": "N/A", "min": 22.5, "fg": 44.7, "tpt": 36.2, "tpa": "N/A", "ft": 75.7, "fta": "N/A"}], "highlights": [], "enteringDraft": false}
 ];
 
 // Players flagged `hidden:true` (e.g. ruled ineligible, pending a legal/eligibility appeal)
@@ -3800,7 +3842,7 @@ async function loadAndApplyMasterBoardRanking(){
       const ni = players.findIndex(x => x.id === currentProfileId);
       if(ni >= 0){
         openProfile(ni, true);
-        try{ history.replaceState({view:'profile', idx:ni, pid:currentProfileId}, '', '#player-' + currentProfileId); }catch(e){}
+        try{ history.replaceState({view:'profile', idx:ni, pid:currentProfileId}, '', playerHash(players[ni])); }catch(e){}
       }
     }
   } catch(e){ console.error('Could not load master board ranking', e); }
@@ -3899,6 +3941,7 @@ function playerAvatarOrInitials(name, className=""){
 
 
 const schoolLogoMap = {
+  "Siena":"https://a.espncdn.com/i/teamlogos/ncaa/500/2561.png",
   "Indiana":"https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
   "UNLV":"https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png",
   "Stanford":"https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
@@ -4026,7 +4069,7 @@ const schoolColor = {
   "Kentucky":"#0033A0","North Carolina":"#7BAFD4","Duke":"#00539B","Florida":"#0021A5","Illinois":"#E84A27",
   "Maryland":"#E03A3E","Miami":"#F47321","Missouri":"#F1B82D","Ohio State":"#BB0000","USC":"#990000",
   "UConn":"#0C2340","Oregon":"#154733","Dayton":"#CE1141","Pittsburgh":"#003594","Villanova":"#13294B","Slovenia (Pro)":"#0052A5","France (Pro)":"#0055A4",
-  "Alabama":"#9E1B32","Louisville":"#AD0000","Tennessee":"#FF8200","St. John's":"#BA0C2F","Texas":"#BF5700",
+  "Alabama":"#9E1B32","Siena":"#006B54","Louisville":"#AD0000","Tennessee":"#FF8200","St. John's":"#BA0C2F","Texas":"#BF5700",
   "Texas Tech":"#CC0000","Nebraska":"#E41C38","Iowa State":"#C8102E","Gonzaga":"#041E42","Vanderbilt":"#866D4B",
   "Florida State":"#782F40","Providence":"#8D9094","Georgia":"#BA0C2F","Houston":"#C8102E","UCLA":"#2774AE",
   "Texas A&M":"#500000","Purdue":"#CEB888","West Virginia":"#EAAA00","Utah State":"#0F2439","Michigan":"#FFCB05",
@@ -4494,7 +4537,7 @@ function profileStep(dir){
   const idx = players.indexOf(target);
   if(idx < 0) return;
   openProfile(idx, true);
-  try{ history.replaceState({view:'profile', idx, pid:(players[idx]||{}).id}, '', '#player-' + (players[idx]||{}).id); }catch(e){}
+  try{ history.replaceState({view:'profile', idx, pid:(players[idx]||{}).id}, '', playerHash(players[idx])); }catch(e){}
   window.scrollTo({top: 0, left: 0, behavior: 'instant'});
 }
 document.addEventListener('keydown', e => {
@@ -4655,7 +4698,7 @@ function openProfile(idx, fromHistory){
   `;
   showView('profile', true, true);
   if(!fromHistory){
-    history.pushState({view:'profile', idx, pid:p.id}, '', '#player-'+p.id);
+    history.pushState({view:'profile', idx, pid:p.id}, '', playerHash(p));
   }
   if(stockMarketVisible){
     fetchPriceHistory(p.id).then(history => {
@@ -4970,6 +5013,7 @@ function applyTrankAdv(pid, data, label){
   ADV_LIVE_LABEL[pid] = label || '2026-27';
   ADV_SOURCE[pid] = 'trank';
 }
+let advLatestAt = new Date(ADV_TRANK_BAKED_AT);   // when the newest weekly T-Rank numbers went in
 async function loadAdvStatsLive(){
   Object.keys(ADV_TRANK_BAKED).forEach(id => applyTrankAdv(+id, ADV_TRANK_BAKED[id], '2026-27'));
   try{
@@ -4978,12 +5022,31 @@ async function loadAdvStatsLive(){
     (data || []).forEach(row => {
       if(!row || !row.data) return;
       const isT = row.source === 'trank';
+      if(isT && row.updated_at){ const ud = new Date(row.updated_at); if(ud > advLatestAt) advLatestAt = ud; }
       if(isT){ if(ADV_TRANK_BAKED[row.player_id] && new Date(row.updated_at || 0) < new Date(ADV_TRANK_BAKED_AT)) return; applyTrankAdv(row.player_id, row.data, row.season_label); return; }
       if(ADV_SOURCE[row.player_id] === 'trank') return;
       SEASON_ADVANCED[row.player_id] = Object.assign({}, row.data);
       ADV_LIVE_LABEL[row.player_id] = row.season_label || 'Live';
     });
   } catch(e){ console.warn('Live advanced stats unavailable', e); }
+  try{ renderStatsFresh(); }catch(e){}
+}
+// "Last updated / check back" line on the Stats page. Dates are shown in Pacific time so a Saturday upload reads as Saturday everywhere in the US.
+function advFmtDay(d, withWeekday){
+  return new Intl.DateTimeFormat('en-US', { timeZone:'America/Los_Angeles', weekday: withWeekday ? 'long' : undefined, month:'short', day:'numeric' }).format(d);
+}
+// The next Saturday 1:00 PM Eastern that has not happened yet.
+function advNextSaturdayCut(now){
+  let t = new Date(Math.floor(now.getTime() / 900000) * 900000 + 900000);
+  for(let i = 0; i < 8 * 96; i++){ const p = advEtParts(t); if(p.weekday === 'Sat' && (+p.hour % 24) === 13 && p.minute === '00') return t; t = new Date(t.getTime() + 900000); }
+  return null;
+}
+function renderStatsFresh(){
+  const el = document.getElementById('statsFresh'); if(!el) return;
+  if(statsSeason !== '2026-27'){ el.innerHTML = '<span class="sf-k">Final</span><span>These are last season\'s final numbers. They do not change.</span>'; return; }
+  const now = new Date(), nxt = advNextSaturdayCut(now);
+  const next = (nxt ? '<span class="sf-n">Check back <b>' + advFmtDay(nxt, true) + '</b> for the next update.</span>' : '');
+  el.innerHTML = '<span class="sf-k">Updated</span><span class="sf-d"><b>' + advFmtDay(advLatestAt, false) + '</b></span>' + next;
 }
 /* ---- Weekly T-Rank advanced stats upload (owner only) ---- */
 function advOwner(){ return !!(currentUser && typeof MASTER_BOARD_USER_ID !== 'undefined' && currentUser.id === MASTER_BOARD_USER_ID); }
@@ -6734,6 +6797,26 @@ async function computeConsensusEntries(){
   return { consensusEntries, dedupedBoards, allowedProfiles };
 }
 
+let consensusDetailData = [];
+function toggleConsensusDetail(pid, btn){
+  const row = document.getElementById('consRow-' + pid);
+  if(!row) return;
+  const nxt = row.nextElementSibling;
+  if(nxt && nxt.classList.contains('cons-detail')){
+    nxt.remove(); row.classList.remove('open'); if(btn){ btn.setAttribute('aria-expanded','false'); }
+    return;
+  }
+  const cells = consensusDetailData.map(c => {
+    const r = c.pos[pid];
+    return `<div class="cons-chip ${r ? '' : 'none'}"><span class="cn">${cbEsc(c.name)}${c.tag ? `<em>${cbEsc(c.tag)}</em>` : ''}</span><span class="cr">${r ? '#' + r : 'Not ranked'}</span></div>`;
+  }).join('') || '<div class="cons-chip none"><span class="cn">No boards yet</span></div>';
+  const ranked = consensusDetailData.map(c => c.pos[pid]).filter(Boolean);
+  const spread = ranked.length > 1 ? `<div class="cons-spread">High #${Math.min(...ranked)} · Low #${Math.max(...ranked)}</div>` : '';
+  const tr = document.createElement('tr');
+  tr.className = 'cons-detail';
+  tr.innerHTML = `<td colspan="6"><div class="cons-detail-in">${cells}${spread}</div></td>`;
+  row.after(tr); row.classList.add('open'); if(btn){ btn.setAttribute('aria-expanded','true'); }
+}
 async function renderConsensusBoardPanel(){
   const body = document.getElementById('rankConsensusBody');
   if(!body) return;
@@ -6746,19 +6829,26 @@ async function renderConsensusBoardPanel(){
     }
     const { consensusEntries, dedupedBoards, allowedProfiles } = result;
     const contributingUsernames = dedupedBoards.map(b => allowedProfiles.find(sp => sp.id === b.user_id)?.username).filter(Boolean);
+    // Remember each contributor's board so a row can show where every one of them ranks that player.
+    consensusDetailData = dedupedBoards.map(b => {
+      const pr = allowedProfiles.find(sp => sp.id === b.user_id) || {};
+      const pos = {}; (b.player_order || []).forEach((pid, k) => { pos[pid] = k + 1; });
+      return { name: pr.username || 'Analyst', tag: pr.staff_tag || '', pos, size: (b.player_order || []).length };
+    }).sort((a, b) => a.name.localeCompare(b.name));
     body.innerHTML = `
       <p class="profile-empty" style="margin-bottom:16px;">Based on ${dedupedBoards.length} saved board${dedupedBoards.length===1?'':'s'}${contributingUsernames.length ? ' from ' + contributingUsernames.join(', ') : ''}.</p>
       <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
       <table class="rank-table" style="min-width:560px;">
-        <thead><tr><th>Rk</th><th>Prospect</th><th>Pos</th><th>School</th><th>Class</th></tr></thead>
+        <thead><tr><th>Rk</th><th>Prospect</th><th>Pos</th><th>School</th><th>Class</th><th class="cons-th-x"><span class="sr-only">Analyst ranks</span></th></tr></thead>
         <tbody>
           ${consensusEntries.map((entry, i) => `
-            <tr onclick="openProfile(${players.indexOf(entry.p)})" style="cursor:pointer;">
+            <tr class="cons-row" id="consRow-${entry.p.id}" onclick="openProfile(${players.indexOf(entry.p)})" style="cursor:pointer;">
               <td class="rknum">${i+1}</td>
               <td class="pname"><span class="rank-avatar">${playerAvatarHTML(entry.p.name)}</span>${entry.p.name}</td>
               <td>${entry.p.pos}</td>
               <td class="school">${schoolBadge(entry.p.school)}${entry.p.school}</td>
               <td class="school">${entry.p.cls}</td>
+              <td class="cons-x"><button type="button" class="cons-toggle" aria-expanded="false" aria-label="Show how each analyst ranks ${entry.p.name.replace(/"/g,'&quot;')}" onclick="event.stopPropagation(); toggleConsensusDetail(${entry.p.id}, this)"><span>Analysts</span><i>▾</i></button></td>
             </tr>`).join("")}
         </tbody>
       </table>
@@ -9268,8 +9358,8 @@ function cbTypeRank(idx, newValueRaw){
 
 let cbAutoScrollDirection = 0;   // -1 up, 0 idle, 1 down
 let cbAutoScrollRAF = null;
-const cbAutoScrollZone = 110;    // px from the viewport edge that starts scrolling
-const cbAutoScrollSpeed = 18;    // px per frame at full speed
+const cbAutoScrollZone = 170;    // px from the viewport edge that starts scrolling
+let cbAutoScrollT0 = 0, cbAutoScrollLast = 0;   // ramp-up clock: the longer you hold at the edge, the faster it goes
 let cbDrag = null;               // live drag state: the row follows the pointer, the rows around it slide out of the way
 function cbRowEls(){ return Array.from(document.querySelectorAll('#cbList .cb-row, #cbList .cb-trow')); }
 function cbPointerDown(e, idx){
@@ -9281,11 +9371,17 @@ function cbPointerDown(e, idx){
   if(!rowEl) return;
   // All measuring happens once, here. While dragging we only write transforms, so it stays smooth.
   const rows = cbRowEls(), sy = window.scrollY;
+  // Use the row's real position in the DOM, not the board index it was rendered with. If any saved player
+  // is no longer in the pool (hidden or removed), the two differ and the wrong row used to be lifted.
+  const domIdx = rows.indexOf(rowEl);
+  if(domIdx < 0) return;
+  idx = domIdx;
+  const ord = rows.map((r, i) => { const v = parseInt(r.getAttribute('data-idx'), 10); return isNaN(v) ? i : v; });
   const rects = rows.map(r => r.getBoundingClientRect());
   const tops = rects.map(r => r.top + sy), hts = rects.map(r => r.height);
   const step = idx < rows.length - 1 ? tops[idx + 1] - tops[idx] : (idx > 0 ? tops[idx] - tops[idx - 1] : hts[idx]);
   cbDragIdx = idx; cbPointerTargetIdx = idx;
-  cbDrag = { from: idx, rows, tops, hts, step, startY: e.clientY + sy, lastY: e.clientY, target: idx, raf: 0 };
+  cbDrag = { from: idx, rows, ord, tops, hts, step, startY: e.clientY + sy, lastY: e.clientY, target: idx, raf: 0 };
   rows.forEach((r, i) => { if(i === idx) r.classList.add('cb-lifted'); else r.classList.add('cb-shiftable'); });
   document.body.classList.add('cb-drag-active');
   try{ handle.setPointerCapture(e.pointerId); }catch(err){}
@@ -9336,9 +9432,10 @@ function cbDragCleanup(commit){
   d.rows.forEach(r => { r.style.transform = ''; r.classList.remove('cb-lifted', 'cb-shiftable'); });
   cbDrag = null; cbDragIdx = null; cbPointerTargetIdx = null;
   if(commit && d.target !== d.from){
-    const id = customBoardOrder[d.from];
-    customBoardOrder.splice(d.from, 1);
-    customBoardOrder.splice(d.target, 0, id);
+    const fromO = d.ord[d.from], toO = d.ord[d.target];
+    const id = customBoardOrder[fromO];
+    customBoardOrder.splice(fromO, 1);
+    customBoardOrder.splice(toO, 0, id);
     renderCustomBoardList();
     const msgEl = document.getElementById('cbMsg');
     if(msgEl) msgEl.textContent = '';
@@ -9347,22 +9444,31 @@ function cbDragCleanup(commit){
 function cbPointerUp(e){ cbDragCleanup(!(e && e.type === 'pointercancel')); }
 function cbUpdateAutoScrollDirection(clientY){
   const viewportH = window.innerHeight;
+  const prev = cbAutoScrollDirection;
   if(clientY < cbAutoScrollZone) cbAutoScrollDirection = -1;
   else if(clientY > viewportH - cbAutoScrollZone) cbAutoScrollDirection = 1;
   else cbAutoScrollDirection = 0;
-  if(cbAutoScrollDirection !== 0 && !cbAutoScrollRAF) cbRunAutoScroll();
+  if(cbAutoScrollDirection !== prev) cbAutoScrollT0 = 0;   // restart the ramp when direction changes or stops
+  if(cbAutoScrollDirection !== 0 && !cbAutoScrollRAF){ cbAutoScrollLast = 0; cbAutoScrollRAF = requestAnimationFrame(cbRunAutoScroll); }
 }
-function cbRunAutoScroll(){
+function cbRunAutoScroll(now){
   if(cbAutoScrollDirection === 0 || !cbDrag){ cbAutoScrollRAF = null; return; }
-  // Scroll faster the closer the pointer is to the edge.
+  if(!cbAutoScrollLast) cbAutoScrollLast = now;
+  if(!cbAutoScrollT0) cbAutoScrollT0 = now;
+  const dt = Math.min(48, now - cbAutoScrollLast) / 1000; cbAutoScrollLast = now;
+  // Speed depends on how close the pointer is to the edge AND how long it has been held there (ramps up over ~1.2s),
+  // so a long board can be crossed quickly but you can still ease in for short moves. Time based, so it is the same on any screen.
   const edge = cbAutoScrollDirection < 0 ? cbDrag.lastY : window.innerHeight - cbDrag.lastY;
-  const f = Math.max(0.25, Math.min(1, 1 - edge / cbAutoScrollZone));
-  window.scrollBy(0, cbAutoScrollSpeed * f * cbAutoScrollDirection);
+  const f = Math.max(0.15, Math.min(1.25, 1 - edge / cbAutoScrollZone));
+  const ramp = Math.min(1, (now - cbAutoScrollT0) / 1200);
+  const pxPerSec = (500 + 2900 * ramp) * f;
+  // 'instant' beats the page-wide scroll-behavior:smooth, which made this lag behind the pointer and feel glitchy.
+  window.scrollBy({ top: pxPerSec * dt * cbAutoScrollDirection, left: 0, behavior: 'instant' });
   cbDragFrame();
   cbAutoScrollRAF = requestAnimationFrame(cbRunAutoScroll);
 }
 function cbStopAutoScroll(){
-  cbAutoScrollDirection = 0;
+  cbAutoScrollDirection = 0; cbAutoScrollT0 = 0; cbAutoScrollLast = 0;
   if(cbAutoScrollRAF){ cancelAnimationFrame(cbAutoScrollRAF); cbAutoScrollRAF = null; }
 }
 
@@ -9673,19 +9779,25 @@ async function submitPlayerRequest(e){
   btn.disabled = true;
 
   try{
-    const res = await fetch('https://formspree.io/f/xrpzddwo', {
-      method: 'POST',
-      headers: {'Accept':'application/json', 'Content-Type':'application/json'},
-      body: JSON.stringify({
-        _subject: `Player Request: ${name}`,
-        playerName: name,
-        school: school,
-        note: note,
-        requestedBy: currentProfile ? currentProfile.username : 'unknown',
-        requestedByEmail: currentUser.email
-      })
+    // Requests go to a private inbox on the owner's profile (table player_requests, see player_requests.sql).
+    const { error: insErr } = await sb.from('player_requests').insert({
+      user_id: currentUser.id,
+      username: currentProfile ? currentProfile.username : null,
+      user_email: currentUser.email || null,
+      player_name: name,
+      school: school || null,
+      note: note || null
     });
-    if(!res.ok) throw new Error('Request failed');
+    if(insErr){
+      // If the inbox table has not been created yet, fall back to the old email form so a request is never lost.
+      console.warn('player_requests insert failed, using email fallback', insErr);
+      const res = await fetch('https://formspree.io/f/xrpzddwo', {
+        method: 'POST',
+        headers: {'Accept':'application/json', 'Content-Type':'application/json'},
+        body: JSON.stringify({ _subject: `Player Request: ${name}`, playerName: name, school: school, note: note, requestedBy: currentProfile ? currentProfile.username : 'unknown', requestedByEmail: currentUser.email })
+      });
+      if(!res.ok) throw new Error('Request failed');
+    }
     msgEl.textContent = 'Thanks! Your request has been sent.';
     msgEl.className = 'modal-msg success';
     setTimeout(closeRequestPlayerModal, 1400);
@@ -10832,7 +10944,7 @@ const D1_COLLEGE_TEAMS = ["Abilene Christian","Air Force","Akron","Alabama","Ala
   "Sacramento State","Sacred Heart","Saint Francis","Saint Joseph's","Saint Louis","Saint Mary's",
   "Saint Peter's","Sam Houston","Samford","San Diego","San Diego State","San Francisco",
   "San Jose State","Santa Clara","Savannah State","SE Louisiana","SE Missouri State","Seattle",
-  "Seton Hall","SFA","SIU Edwardsville","SMU","South Alabama","South Carolina","South Carolina State",
+  "Seton Hall","SFA","Siena","SIU Edwardsville","SMU","South Alabama","South Carolina","South Carolina State",
   "South Carolina Upstate","South Dakota","South Dakota State","South Florida","Southern",
   "Southern Illinois","Southern Indiana","Southern Miss","Southern Utah","St. Bonaventure",
   "St. John's","St. Thomas","Stanford","Stephen F. Austin","Stetson","Stonehill","Stony Brook",
@@ -11460,6 +11572,63 @@ async function runPublicProfileSearch(){
   }
 }
 
+
+/* ================= PLAYER REQUEST INBOX (owner only) ================= */
+let reqInboxRows = [];
+async function loadRequestInbox(){
+  if(!advOwner()) return;
+  const c = document.getElementById('profileModalContent'); if(!c) return;
+  let box = document.getElementById('reqInbox');
+  if(!box){
+    box = document.createElement('div'); box.id = 'reqInbox'; box.className = 'profile-section req-inbox';
+    const after = document.getElementById('advUploadBtn');
+    if(after && after.nextSibling) c.insertBefore(box, after.nextSibling); else c.insertBefore(box, c.firstChild);
+  }
+  box.innerHTML = '<div class="lbl">Player Requests</div><p class="profile-empty">Loading...</p>';
+  try{
+    const { data, error } = await sb.from('player_requests').select('*').order('created_at', { ascending:false }).limit(200);
+    if(error) throw error;
+    reqInboxRows = data || [];
+    renderRequestInbox();
+  }catch(e){
+    box.innerHTML = '<div class="lbl">Player Requests</div><p class="profile-empty">The inbox is not set up yet. Run player_requests.sql once in Supabase and requests will show up here. Until then they still reach your email.</p>';
+  }
+}
+function renderRequestInbox(){
+  const box = document.getElementById('reqInbox'); if(!box) return;
+  const open = reqInboxRows.filter(r => r.status !== 'done');
+  const done = reqInboxRows.filter(r => r.status === 'done');
+  const fmt = d => { try{ return new Date(d).toLocaleDateString('en-US', { month:'short', day:'numeric' }); }catch(e){ return ''; } };
+  const item = r => `<div class="req-item ${r.status === 'done' ? 'done' : ''}">
+      <div class="req-main"><b>${cbEsc(r.player_name || '')}</b>${r.school ? `<span class="req-sc">${cbEsc(r.school)}</span>` : ''}</div>
+      ${r.note ? `<div class="req-note">${cbEsc(r.note)}</div>` : ''}
+      <div class="req-meta">From ${cbEsc(r.username || 'a visitor')} · ${fmt(r.created_at)}</div>
+      <div class="req-act">
+        <button class="btn btn-ghost" onclick="requestInboxSet('${r.id}', '${r.status === 'done' ? 'new' : 'done'}')">${r.status === 'done' ? 'Reopen' : 'Mark done'}</button>
+        <button class="btn btn-ghost" onclick="requestInboxDelete('${r.id}')">Delete</button>
+      </div></div>`;
+  box.innerHTML = `<div class="lbl">Player Requests ${open.length ? `<span class="req-badge">${open.length} new</span>` : ''}</div>
+    ${reqInboxRows.length ? '' : '<p class="profile-empty">No requests yet. When someone requests a player, it lands here.</p>'}
+    <div class="req-list">${open.map(item).join('')}</div>
+    ${done.length ? `<button class="adv-toggle" style="margin-top:10px;" onclick="document.getElementById('reqDone').classList.toggle('open'); this.querySelector('.arrow').textContent = document.getElementById('reqDone').classList.contains('open') ? '▴' : '▾';"><span>Done (${done.length})</span><span class="arrow">▾</span></button>
+    <div class="adv-panel" id="reqDone"><div class="adv-panel-inner req-list">${done.map(item).join('')}</div></div>` : ''}`;
+}
+async function requestInboxSet(id, status){
+  try{
+    const { error } = await sb.from('player_requests').update({ status }).eq('id', id);
+    if(error) throw error;
+    const r = reqInboxRows.find(x => String(x.id) === String(id)); if(r) r.status = status;
+    renderRequestInbox();
+  }catch(e){ console.warn('Could not update request', e); }
+}
+async function requestInboxDelete(id){
+  try{
+    const { error } = await sb.from('player_requests').delete().eq('id', id);
+    if(error) throw error;
+    reqInboxRows = reqInboxRows.filter(x => String(x.id) !== String(id));
+    renderRequestInbox();
+  }catch(e){ console.warn('Could not delete request', e); }
+}
 async function openProfileModal(){
   if(!currentUser || !currentProfile) return;
   document.getElementById('profileModal').classList.add('open');
@@ -11491,6 +11660,7 @@ async function openProfileModal(){
 
   renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownFollowingCount);
   loadStaffActivity();
+  if(advOwner()){ try{ loadRequestInbox(); }catch(e){} }
   if(advOwner()){ try{ const c = document.getElementById('profileModalContent'); if(c && !document.getElementById('advUploadBtn')){ const bt = document.createElement('button'); bt.id = 'advUploadBtn'; bt.className = 'btn btn-ghost'; bt.style.cssText = 'margin:0 0 12px;'; bt.textContent = 'Upload advanced stats'; bt.onclick = () => openAdvUpload(false); c.insertBefore(bt, c.firstChild); } }catch(e){} maybeAdvUploadPrompt(); }
 }
 
@@ -12941,6 +13111,7 @@ function statsSeasonSet(sn, btn){
   statsSeason = sn; statsSort = { k: null, dir: 1 };
   document.querySelectorAll('#statsSeasonRow .chip').forEach(c => c.classList.toggle('active', c === btn));
   const e = document.getElementById('statsEyebrow'); if(e) e.textContent = sn + ' Season';
+  renderStatsFresh();
   renderStatsView();
 }
 function statsSortBy(k){
@@ -12986,6 +13157,7 @@ function renderStatsView(){
   const groups = STATS_GROUPS.map(g => ({ name: g.name, cols: g.cols.filter(c => hasCol(c.k)) })).filter(g => g.cols.length);
   const cols = groups.flatMap(g => g.cols);
   if(statsSort.k && !cols.some(c => c.k === statsSort.k)) statsSort = { k: null, dir: 1 };
+  renderStatsFresh();
   const sub = document.getElementById('statsSub'); if(sub) sub.textContent = statsSeason === '2026-27' ? 'This season\'s advanced analytics from Bart Torvik\'s T-Rank, updated weekly, shown for every prospect we have them for in Big Board order. Only stats available for every player are listed. Click any column to re-rank the players by that stat. Click it again to flip the order.' : 'Last season\'s advanced analytics for every prospect we have them for, listed in Big Board order. Click any column to re-rank the players by that stat. Click it again to flip the order.';
   if(!rows.length){ box.innerHTML = '<p class="profile-empty">No advanced stats available yet.</p>'; return; }
   const good = {};
@@ -13611,15 +13783,33 @@ setInterval(loadUpcomingGames, 30 * 60 * 1000);
 })();
 
 /* ================= DEEP LINKS (#player-ID, #article-N, #rankings ...) ================= */
+/* ================= PLAYER LINKS: #calebholt instead of #player-4 ================= */
+function playerSlugBase(name){
+  return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+function playerSlug(p){
+  if(!p) return '';
+  const base = playerSlugBase(p.name);
+  // two players with the same name get the id added so every link still points to one person
+  const dupe = players.some(x => x.id !== p.id && x.id < p.id && playerSlugBase(x.name) === base);
+  return dupe ? base + p.id : base;
+}
+function playerHash(p){ return p ? '#' + playerSlug(p) : '#home'; }
+function playerIdxFromSlug(h){
+  const key = String(h || '').toLowerCase();
+  if(!key || !/^[a-z0-9]+$/.test(key)) return -1;
+  return players.findIndex(p => playerSlug(p) === key);
+}
 function routeFromHash(h){
   h = String(h || '').replace(/^#/, '');
   if(!h || h === 'home') return;
   let m;
-  if((m = /^player-(\d+)$/.exec(h))){
+  if((m = /^player-(\d+)$/.exec(h))){   // old links (#player-4) keep working
     const idx = players.findIndex(x => x.id === Number(m[1]));
     if(idx >= 0) openProfile(idx);
     return;
   }
+  { const pidx = playerIdxFromSlug(h); if(pidx >= 0){ openProfile(pidx); return; } }
   if((m = /^article-(\d+)$/.exec(h))){
     if(typeof openArticleDetail === 'function') openArticleDetail(Number(m[1]));
     return;
