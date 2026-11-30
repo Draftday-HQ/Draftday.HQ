@@ -1698,6 +1698,27 @@
   .req-note{margin-top:6px; color:var(--paper); line-height:1.45; white-space:pre-wrap; word-break:break-word;}
   .req-meta{margin-top:6px; font-size:.66rem; letter-spacing:.06em;}
   .req-act{display:flex; gap:8px; margin-top:8px;} .req-act .btn{padding:6px 12px; font-size:.68rem;}
+  .gsync-toast{position:fixed; left:16px; bottom:16px; z-index:9000; max-width:min(420px,calc(100vw - 32px)); background:var(--panel); border:1px solid var(--gold); border-left:3px solid var(--gold); color:var(--paper); font-family:var(--mono); font-size:.72rem; padding:10px 14px; opacity:0; transform:translateY(8px); transition:opacity .2s, transform .2s; pointer-events:none;}
+  .gsync-toast.show{opacity:1; transform:none;}
+  .gsync-miss{margin-top:10px; display:flex; flex-direction:column; gap:6px; font-family:var(--mono); font-size:.72rem; color:var(--paper-dim);}
+  .gsync-mt{color:var(--gold); letter-spacing:.06em;} .gsync-mi{background:var(--void); border:1px solid var(--steel); padding:7px 10px; line-height:1.45;}
+  .gsync-mi b{color:var(--paper);} .gsync-mi span{margin-left:6px; color:var(--gold);} .gsync-mi em{display:block; font-style:normal; margin-top:3px;}
+  .cons-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  .cons-table{min-width:560px;}
+  .cons-search-row{margin:0 0 14px;}
+  @media (max-width:700px){
+    .cons-wrap{overflow-x:hidden;}
+    .cons-table{min-width:0; width:100%; table-layout:auto;}
+    .cons-table .cons-hide-m{display:none;}
+    .cons-table td, .cons-table th{padding:12px 8px;}
+    .cons-table .rknum{font-size:1.15rem; width:1%;}
+    .cons-table .pname{font-size:.98rem; gap:10px; line-height:1.15; min-width:0;}
+    .cons-table .school{font-size:.62rem; line-height:1.3; word-break:break-word; max-width:84px;}
+    .cons-detail td{max-width:100vw;}
+    .cons-detail-in{padding:10px 8px 14px !important; gap:8px !important;}
+    .cons-chip{min-width:0 !important; flex:1 1 calc(50% - 4px) !important; box-sizing:border-box;}
+    .cons-toggle{padding:7px 10px;}
+  }
   .cb-howto{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline; margin:-6px 0 16px; padding:11px 14px; background:var(--panel); border:1px solid var(--steel); border-left:3px solid var(--gold); font-family:var(--mono); font-size:.7rem; color:var(--paper-dim); line-height:1.5;}
   .cb-howto-t{color:var(--gold); letter-spacing:.14em; text-transform:uppercase; font-size:.64rem; flex:0 0 100%;}
   .cb-howto-i b{color:var(--paper); font-weight:700;}
@@ -3651,7 +3672,7 @@ const players = [
 {"rk": 159, "id": 159, "name": "Jaden Toombs", "school": "SMU", "pos": "C", "cls": "Sophomore", "hs": "6'10\"", "wt": 230, "age": 19, "hometown": "Amarillo, TX", "summary": "Toombs is a 6'10\", 230-pound center and an athletic finishing big with rim-running upside. As a freshman he averaged 8.3 points, 4.6 rebounds and 1.1 assists, led SMU at 56.8 percent from the field on 169 attempts, had three double-doubles and scored in double figures 11 times. He is an active defender with 17 blocks and 14 steals in 27 games. His shooting range and free throw numbers are unproven, so he is mainly a rim-based big, and his role was mostly off the bench with only five starts.", "strengths": ["Efficient finisher at 56.8 percent from the field, the best mark on the team", "Productive in limited minutes, with 3 double-doubles and 11 double-figure games as a freshman", "Active defender with 17 blocks and 14 steals in 27 games"], "weaknesses": ["Missed the first seven games of his freshman year with an injury", "Role was mostly off the bench, with only 5 starts last season", "Shooting range and free throw numbers are unproven, so he is mainly a rim-based big"], "comps": ["Athletic finishing big with rim-running upside"], "stats": {"ppg": "8.3", "rpg": "4.6", "apg": "1.1", "fg": "56.8"}, "seasons": [{"yr": "Freshman", "gp": 27, "ppg": 8.3, "rpg": 4.6, "apg": 1.1, "stl": 0.5, "blk": 0.6, "min": "N/A", "fg": 56.8, "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], "highlights": [{"yr": "Highlights", "videoId": "MuuJ7n0u2NM"}], "enteringDraft": false},
 {"rk": 160, "id": 160, "name": "Adonis Ratliff", "school": "USC", "pos": "PF", "cls": "Freshman", "hs": "6'11\"", "wt": "N/A", "age": 18, "hometown": "Atlanta, GA", "summary": "Adonis is the perimeter-skilled half of the Ratliff twins: a fluid 6'11\" power forward who plays more like a wing than a big. He shoots at a high volume for his size with real three-point range, handles the ball well enough to put it on the floor and drive downhill in the half court, and scores at all three levels. He also rebounds on both ends and blocks shots, so he is a two-way presence with versatility on both ends. The concerns are physical: he is lean and needs to add weight to handle the contact of college frontcourts.", "strengths": ["Shoots at a high volume with real three-point range for a 6'11\" forward", "Perimeter-oriented ball skills: can drive downhill toward the rim in the half court", "Two-way rebounder with shot-blocking ability, versatile on both ends"], "weaknesses": ["Lean frame that needs added weight for physical frontcourt matchups", "Freshman with no college track record yet"], "comps": ["Perimeter-skilled stretch four with a twin brother, Darius"], "stats": {"ppg": "N/A", "rpg": "N/A", "apg": "N/A", "fg": "N/A"}, "highlights": [{"yr": "Game One", "xId": "2118371340709142809", "xUrl": "https://x.com/Burt3030/status/2118371340709142809"}], "enteringDraft": true},
 {"rk": 161, "id": 161, "name": "Darius Ratliff", "school": "USC", "pos": "C", "cls": "Freshman", "hs": "7'0\"", "wt": "N/A", "age": 18, "hometown": "Atlanta, GA", "summary": "Darius is the interior half of the Ratliff twins: a fluid, long 7-footer with touch who fits the modern big mold. He hits pick-and-pop threes, crashes the offensive glass, cuts into the paint and finishes at the rim, and he is comfortable playing physically around the basket. He is an excellent range rebounder, and his mobility and length let him protect the rim and defend in space. Scouts like his basketball IQ and his ability to play both inside and out. The concerns are that he is very thin and needs to stay healthy.", "strengths": ["Pick-and-pop shooting touch and finishing at the rim from a 7-footer", "Excellent range rebounder who crashes the offensive glass", "Mobile, long rim protector with a high basketball IQ"], "weaknesses": ["Very thin frame that needs strength added", "Durability has been a question, so staying healthy matters", "Freshman with no college track record yet"], "comps": ["Modern, mobile big with a twin brother, Adonis"], "stats": {"ppg": "N/A", "rpg": "N/A", "apg": "N/A", "fg": "N/A"}, "highlights": [{"yr": "Game One", "xId": "2117621032550838652", "xUrl": "https://x.com/Frankie_Vision/status/2117621032550838652"}], "enteringDraft": true},
-{hidden:true, matchupOnly:true, matchupLabel:"2028 CLASS", gameSlot:1, "rk": 162, "id": 162, "name": "Davion Thompson", "school": "Arkansas", "pos": "PG", "cls": "Freshman", "hs": "6'2\"", "wt": 190, "age": "N/A", "hometown": "Bolingbrook, IL", "summary": "Thompson is a 6'2\" lead guard whose game is built on tempo and handle. He changes speed and direction under control, escapes pressure with a single move, and sets the pace of the half court without letting defenders rush him. Going downhill he absorbs contact and finishes at the rim with touch over defenders. He hurts defenses from several levels: pull-up jumpers off the bounce and threes from behind the arc, which gives him real spacing value as a ball handler. He is a playmaker when he runs the offense, getting teammates open, and he can also play off the ball. He plays with composure and a calm, smooth feel for the game. The questions are size and strength: he is on the smaller side for a lead guard, so how he finishes and defends against bigger, more physical college guards is the test. Defense has not been broadly evaluated by scouts yet.", "strengths": ["Elite change-of-direction handle who escapes pressure and controls tempo", "Pull-up and three-point shooting that stretches defenses off the dribble", "Finishes through contact with touch over defenders", "Composed playmaker who can also play off the ball"], "weaknesses": ["Undersized for a lead guard against bigger college backcourts", "Defense and strength are not well documented yet", "Freshman with no college track record yet"], "comps": ["Smooth, shot-making lead guard"], "stats": {"ppg": "N/A", "rpg": "N/A", "apg": "N/A", "fg": "N/A"}, "highlights": [{"yr": "vs Virginia", "xId": "2119633244903588300", "xUrl": "https://x.com/zachkifer15/status/2119633244903588300"}], "enteringDraft": true},
+{"rk": 162, "id": 162, "name": "Davion Thompson", "school": "Arkansas", "pos": "PG", "cls": "Freshman", "hs": "6'2\"", "wt": 190, "age": "N/A", "hometown": "Bolingbrook, IL", "summary": "Thompson is a 6'2\" lead guard whose game is built on tempo and handle. He changes speed and direction under control, escapes pressure with a single move, and sets the pace of the half court without letting defenders rush him. Going downhill he absorbs contact and finishes at the rim with touch over defenders. He hurts defenses from several levels: pull-up jumpers off the bounce and threes from behind the arc, which gives him real spacing value as a ball handler. He is a playmaker when he runs the offense, getting teammates open, and he can also play off the ball. He plays with composure and a calm, smooth feel for the game. The questions are size and strength: he is on the smaller side for a lead guard, so how he finishes and defends against bigger, more physical college guards is the test. Defense has not been broadly evaluated by scouts yet.", "strengths": ["Elite change-of-direction handle who escapes pressure and controls tempo", "Pull-up and three-point shooting that stretches defenses off the dribble", "Finishes through contact with touch over defenders", "Composed playmaker who can also play off the ball"], "weaknesses": ["Undersized for a lead guard against bigger college backcourts", "Defense and strength are not well documented yet", "Freshman with no college track record yet"], "comps": ["Smooth, shot-making lead guard"], "stats": {"ppg": "N/A", "rpg": "N/A", "apg": "N/A", "fg": "N/A"}, "highlights": [{"yr": "vs Virginia", "xId": "2119633244903588300", "xUrl": "https://x.com/zachkifer15/status/2119633244903588300"}], "enteringDraft": true},
 {"rk": 163, "id": 163, "name": "Toni Bryant", "school": "Missouri", "pos": "PF", "cls": "Freshman", "hs": "6'9\"", "wt": 215, "age": "N/A", "hometown": "Zephyrhills, FL", "summary": "Bryant is an explosive 6'9\" power forward who wins with his legs. He is quick off the floor, balanced and strong, and can keep up with guards in transition, which makes him a constant lob threat and a good screener. His scoring is strongest inside: he finishes above the rim, spins off defenders from the mid-post and powers through contact, though his touch and non-dunk finishing still need work. Face-up and turnaround jumpers give him some mid-range scoring, and he is solid on catch-and-shoot threes. He takes a lot of off-the-dribble threes, which are slower and easier to contest, and his release point varies from shot to shot. The handle is limited and he is not a primary creator, creating mostly from the post. Passing is his weakest skill, as he can hold the ball on the perimeter and turn it over when he drives. He is strong on the offensive glass, though his defensive box-outs are inconsistent. His best defensive skill is rim protection, using his athleticism and varied shot blocking, including backboard pins. He is more conservative on the perimeter, forces few steals and sometimes fouls by jumping at pump fakes.", "strengths": ["Explosive finisher and lob threat above the rim", "Rim protection with varied shot blocking", "Strong offensive rebounder and effective screener", "Solid catch-and-shoot three-point shooter"], "weaknesses": ["Limited handle and passing, not a primary creator", "Shot mechanics and release point vary", "Touch and non-dunk finishing need work", "Defensive box-outs and shot selection are inconsistent"], "comps": ["Athletic, rim-running power forward"], "stats": {"ppg": "N/A", "rpg": "N/A", "apg": "N/A", "fg": "N/A"}, "highlights": [{"yr": "Game One", "xId": "2118443715899601207", "xUrl": "https://x.com/poemlt/status/2118443715899601207"}, {"yr": "vs Marquette", "xId": "2122091228946968915", "xUrl": "https://x.com/ojury_007/status/2122091228946968915"}], "enteringDraft": true},
 {"rk": 164, "id": 164, "name": "Cole Cloer", "school": "Alabama", "pos": "SF/SG", "cls": "Sophomore", "hs": "6'8\"", "wt": 190, "age": "N/A", "hometown": "Hillsborough, NC", "summary": "Cloer is a 6'8\" scoring wing with a good feel for the game. He is a shot-maker from the outside who scores from behind the arc with ease, and he is at his best when he attacks quickly off the bounce and scores from multiple levels. He can get to the rim and finish strong, then makes the right play when defenders collapse, so he is a decision-maker as well as a scorer. He has a gear that lets him cover ground in a hurry. Alabama's staff praises his basketball IQ and his scoring, and his game has upside left. Defense has not been widely scouted, and at about 190 pounds he is a lean frame who will need to add strength for the college level.", "strengths": ["Shot-making from outside with confidence", "Attacks off the bounce and scores at multiple levels", "High basketball IQ and sound decision-making", "Quick, ground-covering athlete"], "weaknesses": ["Lean frame that needs added strength", "Defense not well documented yet", "Freshman with no college track record yet"], "comps": ["Scoring wing with feel"], "stats": {"ppg": "N/A", "rpg": "N/A", "apg": "N/A", "fg": "N/A"}, "highlights": [{"yr": "Preseason 26-27", "xId": "2117662278015160426", "xUrl": "https://x.com/TideTruther/status/2117662278015160426"}], "enteringDraft": true},
 {"rk": 165, "id": 165, "name": "Larry Johnson", "school": "McNeese", "pos": "SG/SF", "cls": "Sophomore", "hs": "6'4\"", "wt": 200, "age": 21, "hometown": "Savannah, GA", "summary": "Johnson is a downhill slasher at his core, a 6'4\" wing whose game is built on attacking the rim. He pressures the basket off the bounce, plays through contact, and finishes above the rim, with the kind of explosive leaping his high school coach compared to Zion Williamson. He makes reads off the dribble rather than just putting his head down, which gives him some playmaking to go with his scoring, and he is a legitimate scorer at multiple levels rather than only a straight-line driver. He was a standout defender in high school, and his athleticism shows up on that end with active hands. The outside shot is the piece still being built: he has worked on his range, but the three-point numbers have lagged behind the rest of his scoring.", "strengths": ["Explosive athlete who finishes above the rim", "Pressures the rim and plays through contact", "Reads the floor off the dribble", "Active, disruptive defender"], "weaknesses": ["Three-point shot still inconsistent", "Limited playmaking volume so far", "Rim-attacking game relies on athleticism"], "comps": ["Explosive slashing wing"], "stats": {"ppg": "17.4", "rpg": "5.5", "apg": "1.4", "fg": "49.2%"}, "highlights": [{"yr": "vs UAB", "xId": "2117468176292192592", "xUrl": "https://x.com/ojury_007/status/2117468176292192592"}], "enteringDraft": true},
@@ -3686,7 +3707,10 @@ const players = [
 {rk:139, id:205, name:"Mekhi Mason", school:"San Jos\u00e9 State", pos:"SG/SF", cls:"Senior", hs:"6'4\"", wt:202, age:22, hometown:"Gilbert, AZ", summary:"Mason is a 6'4\" guard from Arizona Compass Prep who started his career at Rice, where he made the C-USA All-Freshman team and averaged 14.0 points as a sophomore, then moved to Washington and Wake Forest. At Wake Forest he averaged 7.4 points and made 46 threes in 34 games, and at Washington he shot around 40% from three. Wake Forest called him a sharpshooting guard. He is an off-ball wing who can shoot and move, with a chance to initiate in some situations. He has cut his turnover rate in each season. He joins San José State for his final year, and the concerns are lower usage and creation at the high-major level.", strengths:["Proven shooter, around 40% from three at Washington", "Experience at four programs with a clean turnover trend", "Size for an off-ball guard at 6'4\" and 202 pounds"], weaknesses:["Limited shot creation and playmaking", "Production fell from his 14.0-point year at Rice"], comps:["Off-ball shooting guard, 3-and-D wing"], stats:{ppg:"7.4", rpg:"2.6", apg:"1.4", fg:"N/A"}, seasons:[{"yr": "Freshman", "gp": "N/A", "ppg": 9.9, "rpg": 3.1, "apg": 1.9, "stl": 0.8, "blk": 0.3, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Sophomore", "gp": "N/A", "ppg": 14.0, "rpg": 4.0, "apg": 2.8, "stl": 0.9, "blk": 0.5, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Junior", "gp": 31, "ppg": 9.9, "rpg": 2.1, "apg": 1.4, "stl": 1.0, "blk": 0.3, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": 40.0, "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Senior", "gp": 34, "ppg": 7.4, "rpg": 2.6, "apg": 1.4, "stl": 0.9, "blk": 0.2, "to": "N/A", "min": 20.1, "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], highlights:[], enteringDraft:true},
 {"rk": 186, "id": 206, "name": "Tim Ibukunoluwa", "school": "Siena", "pos": "SF/PF", "cls": "Freshman", "hs": "6'8\"", "wt": 215, "age": 19, "hometown": "Perth, Australia", "summary": "Ibukunoluwa is a 6'8\", 215-pound wing from Perth, Australia who arrived at Siena after two seasons with the Willeton Tigers in NBL1 West, where he was named the 2025 Western Australian Basketball League Finals MVP after a 30-point, 17-rebound title game. With a 6'11\" wingspan, he is a versatile forward who can grab a rebound, push the ball up the floor and finish the play himself. He has been one of the most productive freshmen in the country from the opening night: through his first three games he averaged 24.3 points and 11.0 rebounds on 61.9% shooting with two double-doubles, including a perfect 12-for-12 night for 30 points against Princeton. He then put up 28 points, 12 rebounds and four blocks to lead a 19-point comeback over Brown. He turned 19 on November 14. The questions are the jump in competition and the jumper: he started just 2-of-10 from three and has turned the ball over about four times a game in a very high-usage role. The scoring volume, size and rebounding are real, and his scouting profile will depend on how that production holds up against stronger opponents.", "strengths": ["Productive scorer and rebounder from day one, 24.3 points and 11.0 rebounds through three games", "Size for a wing at 6'8\" and 215 pounds with a 6'11\" wingspan", "Finishes efficiently around the rim, 61.9% from the field early", "Can rebound and push the ball in transition", "Proven winner in Australia, 2025 WABL Finals MVP"], "weaknesses": ["Perimeter shooting is unproven, 2-of-10 from three early", "High turnover rate in a heavy usage role", "MAAC competition is a step down from the level he will face at the next stage", "Small sample size so far"], "comps": ["Versatile scoring wing with rebounding and pace-pushing ability"], "stats": {"ppg": "24.3", "rpg": "11.0", "apg": "1.3", "fg": "61.9%"}, "seasons": [{"yr": "Freshman", "gp": 3, "ppg": 24.3, "rpg": 11.0, "apg": 1.3, "stl": 1.0, "blk": 0.0, "to": 4.0, "min": 32.0, "fg": 61.9, "tpt": 20.0, "tpa": "N/A", "ft": 73.1, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
 {"rk": 187, "id": 207, "name": "Karter Knox", "school": "Louisville", "pos": "SF/SG", "cls": "Junior", "hs": "6'6\"", "wt": 220, "age": 21, "hometown": "Tampa, FL", "summary": "Knox is a 6'6\", 220-pound wing and a former five-star recruit who was ranked as high as No. 22 nationally in the 2024 class out of Overtime Elite. He originally committed to Kentucky before landing at Arkansas, where he averaged 7.8 points as a freshman and 8.1 points with 4.5 rebounds and 1.2 assists last season, shooting 46.0% overall and 37.7% from three. He missed February and March of 2025-26 after surgery to repair a torn meniscus, and entered the portal after Arkansas' Sweet 16 run, then committed to Louisville in April as part of a top-ranked transfer class. His brother Kevin Knox was the No. 9 pick in the 2018 NBA Draft. Knox has the size, strength and athleticism to guard multiple positions and can step out and hit threes, and Louisville gives him a chance at a bigger role than he had at Arkansas. The questions are consistency and shot creation: he has not yet averaged double figures, and his production has stayed around 8 points through two years.", "strengths": ["Strong 6'6\" frame with the size and athleticism to guard multiple positions", "Improved shooter, 37.7% from three and 46.0% overall last season", "Former five-star with high-level pedigree and NBA bloodlines", "Rebounds well for a wing, 4.5 per game last season"], "weaknesses": ["Has not averaged double figures in two college seasons", "Limited shot creation and playmaking, 1.2 assists per game", "Missed the end of last season after meniscus surgery", "Free throw shooting dipped to 72.7% from 80.6%"], "comps": ["Athletic two-way wing, scoring role player"], "stats": {"ppg": "8.1", "rpg": "4.5", "apg": "1.2", "fg": "46.0%"}, "seasons": [{"yr": "Freshman", "gp": 33, "ppg": 7.8, "rpg": 3.2, "apg": 1.1, "stl": 0.6, "blk": 0.4, "to": "N/A", "min": 23.7, "fg": 44.3, "tpt": 33.0, "tpa": "N/A", "ft": 80.6, "fta": "N/A"}, {"yr": "Sophomore", "gp": 22, "ppg": 8.1, "rpg": 4.5, "apg": 1.2, "stl": 0.7, "blk": 0.5, "to": "N/A", "min": 22.1, "fg": 46.0, "tpt": 37.7, "tpa": "N/A", "ft": 72.7, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
-{"rk": 188, "id": 208, "name": "Adrian Wooley", "school": "Louisville", "pos": "SG", "cls": "Junior", "hs": "6'4\"", "wt": 200, "age": 21, "hometown": "Tuscaloosa, AL", "summary": "Wooley is a 6'4\", 200-pound guard from Tuscaloosa, Alabama who was Conference USA Freshman of the Year at Kennesaw State, averaging 18.8 points, 5.2 rebounds and 3.6 assists on 51.2% shooting and 42.2% from three, with a 32-point game. He transferred to Louisville last year and moved into a smaller role, averaging 8.7 points, 3.9 rebounds and 1.8 assists in 22.5 minutes across 35 games while shooting 44.7% overall, 36.2% from three and 75.7% at the line. He showed what he can do with more minutes when Mikel Brown Jr. was out: 11.4 points per game over seven games without Brown, including 21 points on 9-for-14 shooting against Cal and the go-ahead three against SMU in the ACC tournament. He chose to return for 2026-27 and is Pat Kelsey's lone scholarship holdover, averaging 13.5 points, 3.5 assists and 3.0 steals through his first two games. The case for him is a proven scorer in a bigger role. The questions are how his efficiency holds up against ACC length and whether the Kennesaw State production travels to a high-level team.", "strengths": ["Proven scorer, CUSA Freshman of the Year with 18.8 points per game", "Can shoot it, 42.2% from three as a freshman and 36.2% last season", "Productive when given minutes, 11.4 points per game in seven games without Mikel Brown", "Pressure-tested, hit a go-ahead three in the ACC tournament", "Active defender, 3.0 steals per game early this season"], "weaknesses": ["Role shrank at Louisville, 8.7 points in 22.5 minutes", "Size is average for a guard at 6'4\" and 200 pounds", "Needs to prove his Kennesaw State production translates to the ACC", "Turnover-prone at times, 3.3 per game as a freshman"], "comps": ["Scoring combo guard, instant offense off the bench"], "stats": {"ppg": "8.7", "rpg": "3.9", "apg": "1.8", "fg": "44.7%"}, "seasons": [{"yr": "Freshman", "gp": 33, "ppg": 18.8, "rpg": 5.2, "apg": 3.6, "stl": 1.4, "blk": 0.1, "to": 3.3, "min": 33.6, "fg": 51.2, "tpt": 42.2, "tpa": "N/A", "ft": 76.9, "fta": "N/A"}, {"yr": "Sophomore", "gp": 35, "ppg": 8.7, "rpg": 3.9, "apg": 1.8, "stl": 0.7, "blk": 0.1, "to": "N/A", "min": 22.5, "fg": 44.7, "tpt": 36.2, "tpa": "N/A", "ft": 75.7, "fta": "N/A"}], "highlights": [], "enteringDraft": false}
+{"rk": 188, "id": 208, "name": "Adrian Wooley", "school": "Louisville", "pos": "SG", "cls": "Junior", "hs": "6'4\"", "wt": 200, "age": 21, "hometown": "Tuscaloosa, AL", "summary": "Wooley is a 6'4\", 200-pound guard from Tuscaloosa, Alabama who was Conference USA Freshman of the Year at Kennesaw State, averaging 18.8 points, 5.2 rebounds and 3.6 assists on 51.2% shooting and 42.2% from three, with a 32-point game. He transferred to Louisville last year and moved into a smaller role, averaging 8.7 points, 3.9 rebounds and 1.8 assists in 22.5 minutes across 35 games while shooting 44.7% overall, 36.2% from three and 75.7% at the line. He showed what he can do with more minutes when Mikel Brown Jr. was out: 11.4 points per game over seven games without Brown, including 21 points on 9-for-14 shooting against Cal and the go-ahead three against SMU in the ACC tournament. He chose to return for 2026-27 and is Pat Kelsey's lone scholarship holdover, averaging 13.5 points, 3.5 assists and 3.0 steals through his first two games. The case for him is a proven scorer in a bigger role. The questions are how his efficiency holds up against ACC length and whether the Kennesaw State production travels to a high-level team.", "strengths": ["Proven scorer, CUSA Freshman of the Year with 18.8 points per game", "Can shoot it, 42.2% from three as a freshman and 36.2% last season", "Productive when given minutes, 11.4 points per game in seven games without Mikel Brown", "Pressure-tested, hit a go-ahead three in the ACC tournament", "Active defender, 3.0 steals per game early this season"], "weaknesses": ["Role shrank at Louisville, 8.7 points in 22.5 minutes", "Size is average for a guard at 6'4\" and 200 pounds", "Needs to prove his Kennesaw State production translates to the ACC", "Turnover-prone at times, 3.3 per game as a freshman"], "comps": ["Scoring combo guard, instant offense off the bench"], "stats": {"ppg": "8.7", "rpg": "3.9", "apg": "1.8", "fg": "44.7%"}, "seasons": [{"yr": "Freshman", "gp": 33, "ppg": 18.8, "rpg": 5.2, "apg": 3.6, "stl": 1.4, "blk": 0.1, "to": 3.3, "min": 33.6, "fg": 51.2, "tpt": 42.2, "tpa": "N/A", "ft": 76.9, "fta": "N/A"}, {"yr": "Sophomore", "gp": 35, "ppg": 8.7, "rpg": 3.9, "apg": 1.8, "stl": 0.7, "blk": 0.1, "to": "N/A", "min": 22.5, "fg": 44.7, "tpt": 36.2, "tpa": "N/A", "ft": 75.7, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 189, "id": 209, "name": "Blue Cain", "school": "Georgia", "pos": "SG", "cls": "Senior", "hs": "6'5\"", "wt": 195, "age": 22, "hometown": "Knoxville, TN", "summary": "Cain is a 6'5\", 195-pound shooting guard from Knoxville, Tennessee who played at Knoxville Catholic and then IMG Academy before committing to Georgia. He has started 74 straight games for the Bulldogs dating back to his freshman season, and he returned for a fourth year in Athens after leading the team in scoring last season at 13.1 points with 5.1 rebounds, 2.6 assists and 1.4 steals on 46.8% shooting from the field. He is a well-rounded guard who contributes in every category: second on the team in points, rebounds, assists and steals as a junior. He is one of four starters back for Mike White, who rebuilt the rest of the roster around him. His scoring has climbed every year, from 7.4 points as a freshman to 9.6 as a sophomore to 13.1 last season, and the next step is proving that production holds up against stronger competition while improving as a perimeter shooter, where he has been in the mid 30s from three for most of his career.", "strengths": ["Productive across the stat sheet, 13.1 points, 5.1 rebounds, 2.6 assists and 1.4 steals last season", "Good size for a guard at 6'5\" and rebounds well for the position", "Durable and experienced, 74 consecutive starts", "Efficient scorer inside the arc, 46.8% from the field last season", "Steady improvement every year in a major conference"], "weaknesses": ["Three-point percentage has been in the mid 30s for most of his career", "Older prospect, a fourth-year senior at 22", "Not a primary shot creator or high-volume playmaker", "Needs to show he can produce against top-end competition"], "comps": ["Do-it-all combo guard, two-way role player"], "stats": {"ppg": "13.1", "rpg": "5.1", "apg": "2.6", "fg": "46.8%"}, "seasons": [{"yr": "Freshman", "gp": 37, "ppg": 7.4, "rpg": 2.5, "apg": 0.8, "stl": 0.8, "blk": 0.2, "to": 0.7, "min": 20.8, "fg": 40.4, "tpt": 35.0, "tpa": "N/A", "ft": 66.7, "fta": "N/A"}, {"yr": "Sophomore", "gp": 33, "ppg": 9.6, "rpg": "N/A", "apg": "N/A", "stl": "N/A", "blk": "N/A", "to": "N/A", "min": 27.0, "fg": 41.5, "tpt": 34.1, "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Junior", "gp": 33, "ppg": 13.1, "rpg": 5.1, "apg": 2.6, "stl": 1.4, "blk": "N/A", "to": "N/A", "min": "N/A", "fg": 46.8, "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 190, "id": 210, "name": "Anthony Felesi", "school": "Oklahoma State", "pos": "SG/SF", "cls": "Freshman", "hs": "6'5\"", "wt": 205, "age": "N/A", "hometown": "Orem, UT", "summary": "Felesi is a 6'5\", 205-pound guard and a top-40 prospect in the 2026 class who signed with Oklahoma State in April after prepping at Utah Prep in Hurricane, Utah. He chose the Cowboys over Gonzaga, Louisville, USC, UCLA and others, and his commitment lifted Oklahoma State's class to No. 4 nationally. He is described as a high-production player with top-level defense, a physical wing-sized guard who can score and defend multiple positions. As a freshman in Steve Lutz's rotation, the focus is how quickly his size and defense translate to a Big 12 role and whether his jumper and shot creation develop enough to project as a scorer. He is a long-term prospect with a few years to improve, and his stats are added here as his games are played.", "strengths": ["Size for a guard at 6'5\" and 205 pounds", "Top-level defender who can guard multiple positions", "High-production scorer in high school", "Four-star pedigree, top-40 in the 2026 class", "Landed in a top-ranked class with the support of a strong supporting cast"], "weaknesses": ["Young prospect adjusting to the college level", "Jumper and shot creation still developing", "Limited college sample so far"], "comps": ["Physical two-way wing guard"], "stats": {"ppg": "N/A", "rpg": "N/A", "apg": "N/A", "fg": "N/A"}, "seasons": [], "highlights": [], "enteringDraft": false},
+{"rk": 191, "id": 211, "name": "Mantas Juzenas", "school": "Saint Mary's", "pos": "SF/SG", "cls": "Sophomore", "hs": "6'6\"", "wt": 215, "age": 20, "hometown": "Kaunas, Lithuania", "summary": "Juzenas is a 6'6\", 215-pound wing from Kaunas, Lithuania who came up through BC Zalgiris Kaunas, playing for the club's second team in the NKL, Lithuania's second tier, and in the Adidas Next Generation Tournament, where he made the Dubai all-tournament team. He joined Saint Mary's in 2025 and played a limited role as a freshman, averaging 2.1 points in 5.7 minutes over 26 games while shooting 51.4% from the field. The case for him is his size and his international track record: he was an All-Tournament Team selection at the 2025 U20 European Championship, where he averaged 11.7 points in seven games for Lithuania. He is a long, versatile wing who can shoot and handle the ball for his size, and with Saint Mary's he is working to turn that profile into a bigger role in Randy Bennett's rotation. He turned 20 on November 16.", "strengths": ["Size and length for a wing at 6'6\" and 215 pounds", "Strong international pedigree, Zalgiris Kaunas system and Lithuania youth national teams", "All-Tournament Team at the 2025 U20 European Championship", "Efficient in limited minutes, 51.4% from the field as a freshman"], "weaknesses": ["Very limited college role so far, 5.7 minutes per game as a freshman", "Needs to show his production translates to a bigger college role", "Strength and consistency still developing"], "comps": ["Skilled European wing with size"], "stats": {"ppg": "2.1", "rpg": "1.5", "apg": "0.3", "fg": "51.4%"}, "seasons": [{"yr": "Freshman", "gp": 26, "ppg": 2.1, "rpg": 1.5, "apg": 0.3, "stl": "N/A", "blk": "N/A", "to": "N/A", "min": 5.7, "fg": 51.4, "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], "highlights": [], "enteringDraft": false}
 ];
 
 // Players flagged `hidden:true` (e.g. ruled ineligible, pending a legal/eligibility appeal)
@@ -6016,14 +6040,25 @@ function nameKey(n){
   return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z\s]/g, ' ')
     .split(/\s+/).filter(t => t && !['jr', 'sr', 'ii', 'iii', 'iv', 'v'].includes(t)).join(' ');
 }
+// Hand-fixes for ESPN spellings that no rule can guess: 'school|espn name' -> our player name.
+const GAME_NAME_ALIASES = {};
 function matchProspect(school, displayName){
   const k = nameKey(displayName), roster = players.concat(matchupOnlyPlayers).filter(p => p.school === school);
+  const al = GAME_NAME_ALIASES[school + '|' + k];
+  if(al){ const a = roster.find(p => p.name === al); if(a) return a; }
   let hit = roster.find(p => nameKey(p.name) === k);
   if(hit) return hit;
-  const parts = k.split(' '), first = parts[0], last = parts[parts.length - 1];
-  const loose = roster.filter(p => { const q = nameKey(p.name).split(' '); return q[q.length - 1] === last && (q[0] === first || q[0][0] === first[0]); });
-  return loose.length === 1 ? loose[0] : null;
+  const parts = k.split(' '), first = parts[0] || '', last = parts[parts.length - 1] || '';
+  if(!first || !last) return null;
+  // same last name and a first name that starts the same way (Tim / Timothy, Alex / Alexander, AJ / A.J.)
+  const loose = roster.filter(p => { const q = nameKey(p.name).split(' '), qf = q[0] || '', ql = q[q.length - 1] || '';
+    return ql === last && (qf === first || qf[0] === first[0] || qf.startsWith(first) || first.startsWith(qf)); });
+  if(loose.length === 1) return loose[0];
+  // last name inside a compound name (hyphenated or two-part) with the same first initial
+  const alt = roster.filter(p => { const nk = nameKey(p.name); return (' ' + nk + ' ').includes(' ' + last + ' ') && (nk.split(' ')[0] || '')[0] === first[0]; });
+  return alt.length === 1 ? alt[0] : null;
 }
+const gameUnmatched = {};   // school -> names ESPN listed that matched none of our prospects
 function parseGameBox(json){
   const out = {};
   const teams = (json && json.boxscore && json.boxscore.players) || [];
@@ -6036,7 +6071,12 @@ function parseGameBox(json){
     const num = (arr, k) => { const i = ix(k); const v = i < 0 ? NaN : parseFloat(arr[i]); return isNaN(v) ? 0 : v; };
     const made = (arr, k) => { const i = ix(k); const m = i < 0 ? null : String(arr[i]).match(/(\d+)-(\d+)/); return m ? [+m[1], +m[2]] : [0, 0]; };
     (blk.athletes || []).forEach(a => {
-      const p = matchProspect(school, a.athlete && a.athlete.displayName); if(!p) return;
+      const p = matchProspect(school, a.athlete && a.athlete.displayName);
+      if(!p){
+        const nm = a.athlete && a.athlete.displayName;
+        if(nm && !a.didNotPlay && (a.stats || []).length){ (out._u = out._u || []).push([school, nm]); }
+        return;
+      }
       const st = a.stats || [];
       if(a.didNotPlay || !st.length){ out[p.id] = { dnp: true, school }; return; }
       const [fgm, fga] = made(st, 'FG'), [tpm, tpa] = made(st, '3PT'), [ftm, fta] = made(st, 'FT');
@@ -6046,16 +6086,24 @@ function parseGameBox(json){
   });
   return out;
 }
+// A saved box score only holds the prospects we knew about when it was saved, so the saved copy is tied to the
+// current prospect list. Add a player and every box score is read again, which is how new players get their games.
+function ddRosterSig(){
+  const t = players.concat(matchupOnlyPlayers).map(p => p.id + ':' + p.name + ':' + p.school).sort().join('|');
+  let h = 5381; for(let i = 0; i < t.length; i++){ h = ((h << 5) + h + t.charCodeAt(i)) | 0; }
+  return (h >>> 0).toString(36) + '_' + players.length;
+}
 async function getGameBox(g, force){
   const c = gameBoxCache[g.id];
-  if(c && !force && (c.final || Date.now() - c.at < 25000)) return c.data;
-  if(g.state === 'post'){ try{ const l = JSON.parse(localStorage.getItem('dd_box_' + g.id) || 'null'); if(l){ gameBoxCache[g.id] = { at: Date.now(), final: true, data: l }; return l; } }catch(e){} }
+  if(c && !force && c.sig === ddRosterSig() && (c.final || Date.now() - c.at < 25000)) return c.data;
+  const sig = ddRosterSig();
+  if(g.state === 'post' && !force){ try{ const l = JSON.parse(localStorage.getItem('dd_box2_' + sig + '_' + g.id) || 'null'); if(l){ gameBoxCache[g.id] = { at: Date.now(), final: true, sig, data: l }; return l; } }catch(e){} }
   try{
     const r = await fetch(COLLEGE_SUMMARY_URL + '?event=' + encodeURIComponent(g.id));
     if(!r.ok) throw new Error('summary ' + r.status);
     const data = parseGameBox(await r.json());
-    gameBoxCache[g.id] = { at: Date.now(), final: g.state === 'post', data };
-    if(g.state === 'post'){ try{ localStorage.setItem('dd_box_' + g.id, JSON.stringify(data)); }catch(e){} }
+    gameBoxCache[g.id] = { at: Date.now(), final: g.state === 'post', sig, data };
+    if(g.state === 'post'){ try{ localStorage.setItem('dd_box2_' + sig + '_' + g.id, JSON.stringify(data)); }catch(e){} }
     return data;
   }catch(e){ return c ? c.data : null; }
 }
@@ -6184,10 +6232,21 @@ function applyGameLogsToPlayers(){
     (by[l.player_id] = by[l.player_id] || []).push(l);
   });
   players.concat(matchupOnlyPlayers).forEach(p => {
-    p.seasons = (p.seasons || []).filter(x => x.yr !== CUR_SEASON_LABEL);
+    // A hand-entered row for the current season (labelled 2026-27 or with the player's current class, e.g. "Freshman" for a
+    // freshman) is only a placeholder. It shows until real box scores exist, then the game-by-game row replaces it, so
+    // a profile never shows two different lines for the same season.
+    if(!p.__seasonsBase){
+      p.__seasonsBase = (p.seasons || []).slice();
+      p.__bakedCur = p.__seasonsBase.find(x => x.yr === CUR_SEASON_LABEL) || p.__seasonsBase.find(x => x.yr === p.cls) || null;
+    }
+    p.seasons = p.__seasonsBase.filter(x => x !== p.__bakedCur && x.yr !== CUR_SEASON_LABEL);
     const L = by[p.id];
     if(!p.__baseStats) p.__baseStats = { ...p.stats };
-    if(!L || !L.length){ p.stats = { ...p.__baseStats }; return; }
+    if(!L || !L.length){
+      p.stats = { ...p.__baseStats };
+      if(p.__bakedCur) p.seasons.push(p.__bakedCur);
+      return;
+    }
     const n = L.length, sum = k => L.reduce((a, l) => a + (Number(l[k]) || 0), 0), avg = k => Math.round(sum(k) / n * 10) / 10;
     const pct = (m, a) => sum(a) ? Math.round(sum(m) / sum(a) * 1000) / 10 : 0;
     const row = { yr: CUR_SEASON_LABEL, gp: n, ppg: avg('pts'), rpg: avg('reb'), apg: avg('ast'), stl: avg('stl'), blk: avg('blk'), to: avg('tov'), min: avg('min'),
@@ -6204,45 +6263,105 @@ function canSyncGameLogs(){
   return STAFF_TRACKED_EMAILS.includes(String(currentUser.email || '').toLowerCase());
 }
 let gameSyncRunning = false;
-async function maybeSyncGameLogs(){
+const DD_SYNC_VERSION = 'v2';
+const gameSyncState = { running:false, msg:'', done:0, total:0, rows:0, missing:[], lastRun:0, schoolsSeen:{} };
+function gameSyncSay(msg, done){
+  gameSyncState.msg = msg;
+  const box = document.getElementById('gsyncStatus'); if(box) box.textContent = msg;
+  let t = document.getElementById('gsyncToast');
+  if(!t){ t = document.createElement('div'); t.id = 'gsyncToast'; t.className = 'gsync-toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(gameSyncSay._t);
+  if(done) gameSyncSay._t = setTimeout(() => t.classList.remove('show'), 6500);
+}
+async function ddPool(items, n, fn){
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while(i < items.length){ const k = i++; try{ await fn(items[k], k); }catch(e){ console.warn('sync step failed', e); } } }));
+}
+// Reads every final game since the season opened for every prospect on the site, past days included, and saves each box score.
+// Runs for the owner and staff. Everyone else then reads the saved rows.
+async function maybeSyncGameLogs(opts){
+  opts = opts || {};
   if(gameSyncRunning || !canSyncGameLogs()) return;
-  gameSyncRunning = true;
+  gameSyncRunning = true; gameSyncState.running = true;
   try{
-    // Catch up on any days between the season start and the loaded window.
-    let games = upcomingGamesCache.slice();
-    const winStart = new Date(); winStart.setDate(winStart.getDate() - GAMES_DAYS_BACK);
-    const start = new Date(SEASON_START + 'T12:00:00');
-    for(let d = new Date(start); d < winStart; d.setDate(d.getDate() + 1)){
-      const k = gameDayKey(d); let done = false;
-      try{ done = localStorage.getItem('dd_synced_' + k) === '1'; }catch(e){}
-      if(done) continue;
-      const j = await fetchCollegeDay(new Date(d)); if(!j) continue;
-      games.push(...parseCollegeScoreboard(j));
-      try{ localStorage.setItem('dd_synced_' + k, '1'); }catch(e){}
-    }
+    const sig = ddRosterSig();
+    let rebuild = !!opts.rebuild;
+    try{ if(localStorage.getItem('dd_rebuilt_' + DD_SYNC_VERSION + '_' + sig) !== '1') rebuild = true; }catch(e){}
+    // drop saved copies made for an older prospect list
+    try{ Object.keys(localStorage).forEach(k => { if(k.indexOf('dd_box_') === 0 || k.indexOf('dd_synced_') === 0 || (k.indexOf('dd_box2_') === 0 && k.indexOf('dd_box2_' + sig + '_') !== 0) || (k.indexOf('dd_day2_') === 0 && k.indexOf('dd_day2_' + sig + '_') !== 0)) localStorage.removeItem(k); }); }catch(e){}
+    gameSyncSay('Game logs: finding every game since ' + SEASON_START + '...');
+    const days = [], today = new Date(); today.setHours(12, 0, 0, 0);
+    for(let d = new Date(SEASON_START + 'T12:00:00'); d <= today; d.setDate(d.getDate() + 1)) days.push(new Date(d));
+    const dayGames = {};
+    await ddPool(days, 4, async d => {
+      const k = gameDayKey(d), ck = 'dd_day2_' + sig + '_' + k, old = (today - d) > 2 * 86400000;
+      if(old && !opts.rebuild){ try{ const c = JSON.parse(localStorage.getItem(ck) || 'null'); if(c){ dayGames[k] = c.map(g => ({ ...g, when: new Date(g.when) })); return; } }catch(e){} }
+      const j = await fetchCollegeDay(new Date(d)); if(!j) return;
+      const list = parseCollegeScoreboard(j).filter(g => g.state === 'post');
+      dayGames[k] = list;
+      if(old){ try{ localStorage.setItem(ck, JSON.stringify(list)); }catch(e){} }
+    });
+    const seenG = new Set(), games = [];
+    Object.keys(dayGames).sort().forEach(k => dayGames[k].forEach(g => { if(!seenG.has(g.id) && gameDayKey(g.when) >= SEASON_START){ seenG.add(g.id); games.push(g); } }));
+    gameSyncState.total = games.length; gameSyncState.done = 0;
     const have = new Set(gameLogs.map(l => l.event_id + ':' + l.player_id));
     const haveDay = new Set(gameLogs.map(l => l.player_id + ':' + String(l.game_date).slice(0, 10)));
-    const rows = [];
-    for(const g of games.filter(x => x.state === 'post' && gameDayKey(x.when) >= SEASON_START)){
+    const rows = [], rowDay = new Set(), schools = {};
+    for(const key of Object.keys(gameUnmatched)) delete gameUnmatched[key];
+    await ddPool(games, 5, async g => {
       const box = await getGameBox(g);
-      if(!box) continue;
+      gameSyncState.done++;
+      if(gameSyncState.done % 10 === 0 || gameSyncState.done === games.length) gameSyncSay('Game logs: reading box scores ' + gameSyncState.done + ' of ' + games.length + '...');
+      if(!box) return;
+      [g.home, g.away].forEach(sc => { if(sc) schools[sc] = true; });
+      (box._u || []).forEach(u => { (gameUnmatched[u[0]] = gameUnmatched[u[0]] || new Set()).add(u[1]); });
       Object.keys(box).forEach(pid => {
-        const r = box[pid]; if(!r || r.dnp || have.has(g.id + ':' + pid) || haveDay.has(pid + ':' + gameDayKey(g.when))) return;
+        if(pid === '_u') return;
+        const r = box[pid]; if(!r || r.dnp) return;
+        const dk = pid + ':' + gameDayKey(g.when);
+        if(rowDay.has(dk)) return;
+        if(!rebuild && (have.has(g.id + ':' + pid) || haveDay.has(dk))) return;
         const opp = r.school === g.home ? g.away : g.home;
         rows.push({ event_id: String(g.id), player_id: Number(pid), game_date: gameDayKey(g.when), team: r.school, opponent: opp, min: r.min, pts: r.pts, reb: r.reb, oreb: r.oreb,
           ast: r.ast, stl: r.stl, blk: r.blk, tov: r.tov, pf: r.pf, fgm: r.fgm, fga: r.fga, tpm: r.tpm, tpa: r.tpa, ftm: r.ftm, fta: r.fta });
-        have.add(g.id + ':' + pid); haveDay.add(pid + ':' + gameDayKey(g.when));
+        rowDay.add(dk);
       });
+    });
+    gameSyncState.schoolsSeen = schools;
+    let saved = 0, failed = false;
+    for(let i = 0; i < rows.length; i += 400){
+      const chunk = rows.slice(i, i + 400);
+      const { error } = await sb.from('game_logs').upsert(chunk, { onConflict: 'event_id,player_id' });
+      if(error){ console.warn('Could not save box scores', error.message || error); failed = true; break; }
+      saved += chunk.length;
     }
-    if(rows.length){
-      const { error } = await sb.from('game_logs').upsert(rows, { onConflict: 'event_id,player_id' });
-      if(error){ console.warn('Could not save box scores', error.message || error); }
-      else { gameLogs = gameLogs.concat(rows); applyGameLogsToPlayers(); console.info('Saved ' + rows.length + ' box score lines'); }
+    if(saved){
+      const keep = new Map(); gameLogs.forEach(l => keep.set(l.event_id + ':' + l.player_id, l));
+      rows.slice(0, saved).forEach(r => keep.set(r.event_id + ':' + r.player_id, r));
+      gameLogs = Array.from(keep.values());
+      applyGameLogsToPlayers();
     }
-  }catch(e){ console.warn('Box score sync failed', e); }
-  gameSyncRunning = false;
+    if(!failed){ try{ localStorage.setItem('dd_rebuilt_' + DD_SYNC_VERSION + '_' + sig, '1'); }catch(e){} }
+    // prospects at schools that have played, with no games found: usually an ESPN spelling we should alias
+    const logged = new Set(gameLogs.filter(l => l.game_date >= SEASON_START && Number(l.min) > 0).map(l => Number(l.player_id)));
+    gameSyncState.missing = players.concat(matchupOnlyPlayers).filter(p => schools[p.school] && !logged.has(Number(p.id))).map(p => ({ name: p.name, school: p.school, maybe: Array.from(gameUnmatched[p.school] || []) }));
+    gameSyncState.rows = saved; gameSyncState.lastRun = Date.now();
+    gameSyncSay(failed ? 'Game logs: could not save to the database. Check the game_logs permissions.' : 'Game logs up to date: ' + games.length + ' games read, ' + saved + ' lines saved' + (gameSyncState.missing.length ? ', ' + gameSyncState.missing.length + ' prospects with no games found.' : '.'), true);
+    try{ renderGameSyncPanel(); }catch(e){}
+  }catch(e){ console.warn('Box score sync failed', e); gameSyncSay('Game logs: sync stopped (' + (e && e.message || e) + ')', true); }
+  gameSyncRunning = false; gameSyncState.running = false;
 }
-
+// Owner tools: see what the sync did and re-run it on demand.
+function renderGameSyncPanel(){
+  const c = document.getElementById('profileModalContent'); if(!c || !canSyncGameLogs()) return;
+  let box = document.getElementById('gsyncBox');
+  if(!box){ box = document.createElement('div'); box.id = 'gsyncBox'; box.className = 'profile-section gsync-box'; const r = document.getElementById('reqInbox') || document.getElementById('advUploadBtn'); if(r && r.nextSibling) c.insertBefore(box, r.nextSibling); else c.insertBefore(box, c.firstChild); }
+  const st = gameSyncState;
+  const miss = st.missing.length ? `<div class="gsync-miss"><div class="gsync-mt">No games found for ${st.missing.length} ${st.missing.length === 1 ? 'prospect' : 'prospects'} at schools that have played:</div>${st.missing.map(m => `<div class="gsync-mi"><b>${cbEsc(m.name)}</b> <span>${cbEsc(m.school)}</span>${m.maybe.length ? `<em>ESPN lists: ${m.maybe.slice(0, 6).map(cbEsc).join(', ')}</em>` : ''}</div>`).join('')}<p class="profile-empty">Send me this list and I will fix the spellings. A freshman who has not played yet will also show here.</p></div>` : '';
+  box.innerHTML = `<div class="lbl">Game logs</div><p class="profile-empty" id="gsyncStatus">${cbEsc(st.msg || 'Game logs sync automatically each time you open the site.')}</p>
+    <button class="btn btn-ghost" ${st.running ? 'disabled' : ''} onclick="maybeSyncGameLogs({rebuild:true}).then(renderGameSyncPanel)">${st.running ? 'Syncing...' : 'Re-sync every game'}</button>${miss}`;
+}
 async function loadUpcomingGames(){
   const wrap = document.getElementById('upcomingGamesBody');
   if(!wrap) return;
@@ -6798,6 +6917,21 @@ async function computeConsensusEntries(){
 }
 
 let consensusDetailData = [];
+// Search box above the consensus table. Ranks stay the consensus ranks; rows that do not match are just hidden.
+function filterConsensusRows(){
+  const inp = document.getElementById('consSearchInput'); if(!inp) return;
+  const q = inp.value.trim().toLowerCase();
+  const terms = q.split(/\s+/).filter(Boolean);
+  let shown = 0;
+  document.querySelectorAll('#rankConsensusBody tr.cons-row').forEach(row => {
+    const hay = row.textContent.toLowerCase().replace(/analysts/g, '');
+    const ok = terms.every(t => hay.indexOf(t) !== -1);
+    row.style.display = ok ? '' : 'none';
+    const nx = row.nextElementSibling; if(nx && nx.classList.contains('cons-detail')) nx.style.display = ok ? '' : 'none';
+    if(ok) shown++;
+  });
+  const nm = document.getElementById('consNoMatch'); if(nm) nm.style.display = (terms.length && !shown) ? '' : 'none';
+}
 function toggleConsensusDetail(pid, btn){
   const row = document.getElementById('consRow-' + pid);
   if(!row) return;
@@ -6837,17 +6971,21 @@ async function renderConsensusBoardPanel(){
     }).sort((a, b) => a.name.localeCompare(b.name));
     body.innerHTML = `
       <p class="profile-empty" style="margin-bottom:16px;">Based on ${dedupedBoards.length} saved board${dedupedBoards.length===1?'':'s'}${contributingUsernames.length ? ' from ' + contributingUsernames.join(', ') : ''}.</p>
-      <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
-      <table class="rank-table" style="min-width:560px;">
-        <thead><tr><th>Rk</th><th>Prospect</th><th>Pos</th><th>School</th><th>Class</th><th class="cons-th-x"><span class="sr-only">Analyst ranks</span></th></tr></thead>
+      <div class="player-search-row cons-search-row">
+        <input type="text" id="consSearchInput" placeholder="Search the consensus board by name, school or position..." oninput="filterConsensusRows()" autocomplete="off" aria-label="Search the consensus board">
+      </div>
+      <p class="profile-empty cons-nomatch" id="consNoMatch" style="display:none;">No prospects on the consensus board match that search.</p>
+      <div class="cons-wrap">
+      <table class="rank-table cons-table">
+        <thead><tr><th>Rk</th><th>Prospect</th><th class="cons-hide-m">Pos</th><th>School</th><th class="cons-hide-m">Class</th><th class="cons-th-x"><span class="sr-only">Analyst ranks</span></th></tr></thead>
         <tbody>
           ${consensusEntries.map((entry, i) => `
             <tr class="cons-row" id="consRow-${entry.p.id}" onclick="openProfile(${players.indexOf(entry.p)})" style="cursor:pointer;">
               <td class="rknum">${i+1}</td>
               <td class="pname"><span class="rank-avatar">${playerAvatarHTML(entry.p.name)}</span>${entry.p.name}</td>
-              <td>${entry.p.pos}</td>
+              <td class="cons-hide-m">${entry.p.pos}</td>
               <td class="school">${schoolBadge(entry.p.school)}${entry.p.school}</td>
-              <td class="school">${entry.p.cls}</td>
+              <td class="school cons-hide-m">${entry.p.cls}</td>
               <td class="cons-x"><button type="button" class="cons-toggle" aria-expanded="false" aria-label="Show how each analyst ranks ${entry.p.name.replace(/"/g,'&quot;')}" onclick="event.stopPropagation(); toggleConsensusDetail(${entry.p.id}, this)"><span>Analysts</span><i>▾</i></button></td>
             </tr>`).join("")}
         </tbody>
@@ -11661,6 +11799,7 @@ async function openProfileModal(){
   renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownFollowingCount);
   loadStaffActivity();
   if(advOwner()){ try{ loadRequestInbox(); }catch(e){} }
+  if(canSyncGameLogs()){ try{ renderGameSyncPanel(); }catch(e){} }
   if(advOwner()){ try{ const c = document.getElementById('profileModalContent'); if(c && !document.getElementById('advUploadBtn')){ const bt = document.createElement('button'); bt.id = 'advUploadBtn'; bt.className = 'btn btn-ghost'; bt.style.cssText = 'margin:0 0 12px;'; bt.textContent = 'Upload advanced stats'; bt.onclick = () => openAdvUpload(false); c.insertBefore(bt, c.firstChild); } }catch(e){} maybeAdvUploadPrompt(); }
 }
 
