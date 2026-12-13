@@ -1480,7 +1480,32 @@
   .rank-table tr{cursor:pointer; transition:background .2s;}
   .rank-table tr:hover td{background:var(--panel);}
   .rank-table .rknum{font-family:var(--display); font-weight:400; font-size:1.4rem; color:var(--gold);}
-  .rank-table .pname{font-family:var(--display); font-weight:400; font-size:1.1rem; display:flex; align-items:center; gap:14px; padding-left:0;}
+  .rank-table .pname{font-family:var(--display); font-weight:400; font-size:1.1rem; padding-left:0; vertical-align:middle;}
+  .rank-table td{vertical-align:middle;}
+  .pn-in{display:flex; align-items:center; gap:14px; min-width:0;}
+  .pn-txt{display:flex; flex-direction:column; min-width:0; line-height:1.15;}
+  .pn-sub{display:none; font-family:var(--mono); font-size:.62rem; letter-spacing:.06em; color:var(--paper-dim); text-transform:uppercase; margin-top:3px; font-weight:400;}
+  .tm-cell{display:flex; align-items:center;}
+  .tm-txt{display:flex; flex-direction:column; line-height:1.25;}
+  .tm-name,.tm-via{white-space:nowrap;}
+  .tm-name{font-family:var(--mono); font-size:.75rem; text-transform:uppercase; color:var(--paper-dim);}
+  .tm-via{font-family:var(--mono); font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); opacity:.9;}
+  .tm-via{display:inline-flex; align-items:center; gap:5px;}
+  .tm-trade{display:inline-block; font-weight:800; font-size:.56rem; letter-spacing:.12em; text-transform:uppercase; color:#0b0b0b; background:var(--gold); border-radius:3px; padding:1px 5px; line-height:1.35;}
+  @media (max-width:700px){
+    .rank-table{min-width:0 !important; width:100%;}
+    .rank-table th{padding:10px 6px; font-size:.58rem;}
+    .rank-table td{padding:9px 6px;}
+    .rank-table th:first-child, .rank-table td:first-child{padding-left:10px; width:38px;}
+    .rank-table .hide-m{display:none;}
+    .rank-table .rknum{font-size:1.15rem;}
+    .rank-table .pname{font-size:1rem;}
+    .pn-in{gap:10px;}
+    .pn-sub{display:block;}
+    .rank-table .rank-avatar{width:40px; height:40px; min-width:40px; max-width:40px; margin-left:0;}
+    .rank-table .nba-badge{width:28px; height:28px; margin-right:7px;}
+    .tm-name{font-size:.66rem;} .tm-via{font-size:.54rem;}
+  }
   .rank-avatar{
     width:54px; height:54px; min-width:54px; max-width:54px; flex-shrink:0; border-radius:50%; display:flex; align-items:center; justify-content:center;
     font-family:var(--display); font-weight:400; font-size:1.15rem; color:var(--gold);
@@ -2399,6 +2424,53 @@
     .dp-row:hover{transform:none;}
   }
 
+
+
+  /* ===== Media (videos tied to players) ===== */
+  .media-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:6px;}
+  .media-card{background:var(--panel); border:1px solid var(--steel-soft); border-radius:10px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column;}
+  .media-card:hover{border-color:var(--gold);}
+  .media-thumb{position:relative; aspect-ratio:16/9; background:#000;}
+  .media-thumb video{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;}
+  .media-thumb .media-play{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:2rem; color:#fff; background:rgba(0,0,0,.25);}
+  .media-info{padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px;}
+  .media-info h4{margin:0; font-size:.98rem; line-height:1.25;}
+  .media-meta{font-size:.72rem; color:var(--paper-dim);}
+  .media-tags{display:flex; flex-wrap:wrap; gap:5px;}
+  .media-tag{font-size:.68rem; border:1px solid var(--steel-soft); border-radius:999px; padding:2px 8px; color:var(--paper); background:transparent; cursor:pointer;}
+  .media-tag:hover{border-color:var(--gold); color:var(--gold);}
+  .media-del{align-self:flex-start; background:none; border:0; color:#e0705f; font-size:.72rem; cursor:pointer; padding:0;}
+  .media-form{background:var(--panel); border:1px solid var(--steel-soft); border-radius:10px; padding:14px; margin:0 0 18px; display:grid; gap:10px; max-width:640px;}
+  .media-form input[type=text],.media-form textarea{width:100%;}
+  .media-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .media-chip{background:var(--gold); color:#0b0b0b; border-radius:999px; padding:2px 6px 2px 10px; font-size:.72rem; font-weight:700; display:inline-flex; gap:6px; align-items:center;}
+  .media-chip button{background:none; border:0; cursor:pointer; font-weight:800; color:#0b0b0b; padding:0;}
+  .media-player-box video{width:100%; max-height:70vh; background:#000; border-radius:8px;}
+
+  /* ===== Half-court depth chart ===== */
+  .court-wrap{container-type:inline-size; width:100%; max-width:min(980px, max(420px, calc(100vh - 330px))); margin:14px auto 0;}
+  .court{position:relative; width:100%; aspect-ratio:1000/1010; border-radius:14px; overflow:hidden; background:#b98a4e; box-shadow:0 0 0 2px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.45);}
+  .court svg.court-lines{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .court-logo{position:absolute; left:50%; top:89%; width:16%; transform:translate(-50%,-50%); opacity:.96; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); pointer-events:none;}
+  .court-node{position:absolute; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; text-align:center; width:24%; z-index:2;}
+  .court-face{position:relative; width:clamp(46px,9.6cqw,92px); height:clamp(46px,9.6cqw,92px); border-radius:50%; background:#1a1a1a; border:3px solid var(--gold); box-shadow:0 4px 12px rgba(0,0,0,.5); overflow:visible;}
+  .court-face .cf-in{position:absolute; inset:0; border-radius:50%; overflow:hidden; display:flex; align-items:flex-end; justify-content:center; background:radial-gradient(circle at 50% 30%, #3a3a3a, #151515);}
+  .court-face img{width:100%; height:100%; object-fit:cover; object-position:50% 12%; display:block; border-radius:0; border:0; box-shadow:none;}
+  .court-face .initials,.court-face .player-photo{width:100% !important; height:100% !important; border-radius:0 !important; font-size:clamp(.8rem,2.4cqw,1.3rem) !important; display:flex; align-items:center; justify-content:center;}
+  .court-face .cf-pos{position:absolute; right:-6px; bottom:-4px; background:var(--gold); color:#0b0b0b; font-family:var(--mono); font-weight:800; font-size:clamp(.5rem,1.3cqw,.68rem); border-radius:999px; padding:1px 6px; line-height:1.3; letter-spacing:.04em;}
+  .court-face.rk{border-color:#fff;}
+  .court-name{margin-top:6px; max-width:100%; background:rgba(10,10,10,.8); color:#fff; font-weight:700; font-size:clamp(.58rem,1.9cqw,.98rem); line-height:1.15; padding:3px 8px; border-radius:6px; display:inline-flex; align-items:center; gap:5px; justify-content:center; flex-wrap:wrap;}
+  .court-bk{margin-top:4px; display:flex; flex-direction:column; gap:2px; align-items:stretch; max-width:100%;}
+  .court-bk div{background:rgba(10,10,10,.62); color:#e8e8e8; font-size:clamp(.5rem,1.5cqw,.76rem); line-height:1.2; padding:1px 7px; border-radius:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .court-bk div b{color:var(--gold); font-family:var(--mono); font-weight:700; margin-right:4px;}
+  .court-empty{color:rgba(255,255,255,.75); font-size:clamp(.55rem,1.6cqw,.8rem); margin-top:4px; font-style:italic;}
+  .inj{display:inline-block; font-family:var(--mono); font-weight:800; font-size:.82em; line-height:1; padding:2px 4px; border-radius:3px; color:#fff; vertical-align:middle;}
+  .inj-O{background:#c0392b;} .inj-Q{background:#d68910;} .inj-D{background:#a93226;}
+  .court-note{font-size:.7rem; color:var(--paper-dim); margin:10px 0 0; text-align:center;}
+  .court-extra{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; margin:12px 0 0;}
+  .court-extra .lbl{font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper-dim);}
+  .court-extra .chip{border:1px solid var(--steel-soft); border-radius:999px; padding:3px 10px; font-size:.74rem; color:var(--paper);}
+
   /* ===== Adjustable depth chart ===== */
   .depth-top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 16px; padding-right:36px;}
   .depth-top h2{margin:0;}
@@ -2900,9 +2972,10 @@
       <button data-view="stats" onclick="showView('stats')">Stats</button>
       <button data-view="stock" id="navStockDesktop" onclick="showView('stock')">Prospect Market</button>
       <div class="nav-dropdown">
-        <button data-view="articles" onclick="showView('articles')">Articles</button>
+        <button data-view="articles" onclick="showView('articles')">Articles &amp; Media</button>
         <div class="nav-dropdown-menu">
           <a href="javascript:void(0)" onclick="showView('articles'); showArticlesSub('articles');">Articles</a>
+          <a href="javascript:void(0)" onclick="showView('articles'); showArticlesSub('media');">Media</a>
         </div>
       </div>
       <div class="nav-dropdown">
@@ -2941,9 +3014,10 @@
     </div>
     <button data-view="stats" onclick="mobileNavigate('stats')">Stats</button>
     <button data-view="stock" id="navStockMobile" onclick="mobileNavigate('stock')">Prospect Market</button>
-    <button onclick="toggleMobileSubmenu('articlesSubmenu')">Articles</button>
+    <button onclick="toggleMobileSubmenu('articlesSubmenu')">Articles &amp; Media</button>
     <div class="mobile-submenu" id="articlesSubmenu" style="display:none;">
       <a href="javascript:void(0)" onclick="closeMobileNav(); showView('articles'); showArticlesSub('articles');">Articles</a>
+      <a href="javascript:void(0)" onclick="closeMobileNav(); showView('articles'); showArticlesSub('media');">Media</a>
     </div>
     <button onclick="toggleMobileSubmenu('customboardSubmenu')">Custom Board</button>
     <div class="mobile-submenu" id="customboardSubmenu" style="display:none;">
@@ -3140,7 +3214,7 @@
       <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
       <table class="rank-table" style="min-width:560px;">
         <thead>
-          <tr><th>Rk</th><th>Prospect</th><th>Pos</th><th>School</th><th>Class</th></tr>
+          <tr><th>Rk</th><th>Prospect</th><th class="hide-m">Pos</th><th class="hide-m">School</th><th class="hide-m">Class</th></tr>
         </thead>
         <tbody id="rankTableBody"></tbody>
       </table>
@@ -3154,7 +3228,7 @@
       <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
       <table class="rank-table" style="min-width:560px;">
         <thead>
-          <tr><th>Rk</th><th>Prospect</th><th>Pos</th><th>School</th><th>Class</th></tr>
+          <tr><th>Rk</th><th>Prospect</th><th class="hide-m">Pos</th><th class="hide-m">School</th><th class="hide-m">Class</th></tr>
         </thead>
         <tbody id="draftBoardTableBody"></tbody>
       </table>
@@ -3229,10 +3303,18 @@
 <div class="view" id="view-articles">
   <section>
     <div class="eyebrow">Reporting &amp; Analysis</div>
-    <h2 class="section-title">Articles</h2>
-    <p class="section-sub">Scouting breakdowns, draft-night mechanics, and the stories behind the stock watch.</p>
+    <h2 class="section-title">Articles &amp; Media</h2>
+    <p class="section-sub">Scouting breakdowns, draft-night mechanics, and film on the prospects we cover.</p>
+    <div class="chip-row" style="margin-bottom:18px;">
+      <button class="chip active" id="artSubArticles" onclick="showArticlesSub('articles')">Articles</button>
+      <button class="chip" id="artSubMedia" onclick="showArticlesSub('media')">Media</button>
+    </div>
     <div id="articlesMainPanel">
       <div class="article-grid" id="articleGrid"></div>
+    </div>
+    <div id="mediaMainPanel" style="display:none;">
+      <div id="mediaUploadArea"></div>
+      <div class="media-grid" id="mediaGrid"><p class="profile-empty">Loading media...</p></div>
     </div>
   </section>
 </div>
@@ -3475,7 +3557,7 @@
         <div class="lbl">Coverage</div>
         <a onclick="showView('players')" href="javascript:void(0)">Player Profiles</a>
         <a onclick="showView('rankings')" href="javascript:void(0)">Rankings</a>
-        <a onclick="showView('articles')" href="javascript:void(0)">Articles</a>
+        <a onclick="showView('articles')" href="javascript:void(0)">Articles &amp; Media</a>
       </div>
       <div class="foot-col">
         <div class="lbl">Draft Day HQ</div>
@@ -3499,7 +3581,7 @@
   </div>
 </footer>
 
-<script src="/photos.js?v=4943fa7a"></script>
+<script src="/photos.js?v=972cbf77"></script>
 <script>
 /* ================= DATA ================= */
 const players = [
@@ -3785,7 +3867,18 @@ const players = [
 {"rk": 193, "id": 213, "name": "Chase McCarty", "school": "Houston", "pos": "SF/PF", "cls": "Sophomore", "hs": "6'5\"", "wt": 225, "age": 20, "hometown": "Madison, AL", "summary": "McCarty is a 6'5\", 225-pound forward from Madison, Alabama who came up through IMG Academy and has grown from a depth piece into a starter in Kelvin Sampson's rotation. He is a strong, physical forward who is most dangerous as a spot-up shooter, where he can punish teams that sag off him, and he plays hard on the glass and on defense. He broke out late last season with a 20-point, six-three game at Oklahoma State and has carried that into a larger role this year. The questions are how much he can create for himself off the dribble and whether his shot-making stays efficient against top competition.", "strengths": ["Physical forward at 6'5\" and 225 pounds", "Dangerous spot-up shooter, hit six threes in a game last season", "Rebounds and defends with energy", "Starter in a Houston team that values toughness"], "weaknesses": ["Limited self-creation off the dribble", "Shooting percentages are still streaky", "Few passing reps, 0.5 assists per game"], "comps": ["Physical forward who thrives as a floor-spacer and defender"], "stats": {"ppg": "9.8", "rpg": "5.0", "apg": "0.5", "fg": "41.3%"}, "seasons": [{"yr": "Freshman", "gp": "N/A", "ppg": 4.1, "rpg": 2.5, "apg": 0.2, "stl": 0.4, "blk": 0.3, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Sophomore", "gp": 6, "ppg": 9.8, "rpg": 5.0, "apg": 0.5, "stl": 1.5, "blk": 0.5, "to": 1.2, "min": 23.3, "fg": 41.3, "tpt": 34.6, "tpa": "N/A", "ft": 85.7, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
 {"rk": 194, "id": 214, "name": "Mercy Miller", "school": "Houston", "pos": "SG", "cls": "Junior", "hs": "6'4\"", "wt": 200, "age": 21, "hometown": "Los Angeles, CA", "summary": "Miller is a 6'4\", 200-pound combo guard from Los Angeles who has spent his first two seasons as a reserve on Houston's deep, defense-first rosters. He is a smooth shot-maker with good size for the position who can score from the perimeter and get hot in short bursts, and he has been a quiet contributor on the glass and in the passing lanes. He has not started a game at Houston, so the scouting question is whether he can sustain production in a bigger role, particularly his three-point accuracy and decision-making with the ball.", "strengths": ["Good size for a guard at 6'4\" and 200 pounds", "Scoring pop off the bench, six double-digit games last season", "Improved efficiency, 48.2% from the field last season", "Plays in a winning, defense-first system"], "weaknesses": ["Has not started a game in his Houston career", "Limited minutes, 11.9 per game last season", "Needs to prove he can create in a larger role"], "comps": ["Bench scoring guard with size and shot-making ability"], "stats": {"ppg": "5.0", "rpg": "1.8", "apg": "0.5", "fg": "48.2%"}, "seasons": [{"yr": "Freshman", "gp": 22, "ppg": 2.7, "rpg": 1.9, "apg": 0.4, "stl": 0.3, "blk": 0.1, "to": "N/A", "min": "N/A", "fg": 25.4, "tpt": 17.9, "tpa": "N/A", "ft": 71.9, "fta": "N/A"}, {"yr": "Sophomore", "gp": 36, "ppg": 5.0, "rpg": 1.8, "apg": 0.5, "stl": 0.6, "blk": 0.2, "to": "N/A", "min": 11.9, "fg": 48.2, "tpt": 34.0, "tpa": "N/A", "ft": 73.2, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
 {"rk": 195, "id": 216, "name": "Jake Hall", "school": "New Mexico", "pos": "SG", "cls": "Sophomore", "hs": "6'4\"", "wt": "N/A", "age": "N/A", "hometown": "Carlsbad, CA", "summary": "Hall is a 6'4\" guard from Carlsbad, California who won Mountain West Freshman of the Year at New Mexico, averaging 16.3 points, 3.2 rebounds and 1.6 assists. He has carried that into a bigger role as a sophomore, where he is one of the most productive guards in the country by advanced numbers: a 131.8 offensive rating on a 31.8% usage rate, with a 63.2% true shooting mark. He scores at volume without turning the ball over (6.3% turnover rate) and is a real source of offense on a team built around him. The questions are on the defensive end, where his numbers are average, and how his playmaking for others grows as a primary option.", "strengths": ["High-volume scorer with a 31.8% usage rate and 63.2% true shooting", "Takes care of the ball for a primary option, with a 6.3% turnover rate", "Mountain West Freshman of the Year with a proven scoring track record", "Good size for a guard at 6'4\""], "weaknesses": ["Defensive impact is only average, with a 104.7 defensive rating and a 0.3 DBPM", "Modest rebounding for his role, with a 9.4% defensive rebound rate", "Passing production (15.8% assist rate) trails his scoring load"], "comps": ["Scoring guard who carries a high-usage offense efficiently"], "stats": {"ppg": "16.3", "rpg": "3.2", "apg": "1.6", "fg": "N/A"}, "seasons": [{"yr": "Freshman", "gp": "N/A", "ppg": 16.3, "rpg": 3.2, "apg": 1.6, "stl": 0.8, "blk": "N/A", "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], "highlights": [], "enteringDraft": false},
-{"rk": 197, "id": 217, "name": "Tyler Tejada", "school": "Cincinnati", "pos": "SF/PF", "cls": "Senior", "hs": "6'9\"", "wt": 230, "age": 21, "hometown": "Teaneck, NJ", "summary": "Tejada is a 6'9\", 230-pound forward from Teaneck, New Jersey who spent three seasons at Towson before transferring to Cincinnati for his final year of eligibility. He was the 2025 Coastal Athletic Association Player of the Year and averaged 17.7 points, 5.5 rebounds and 2.3 assists as a junior. Now in the Big 12, he is putting up a 140.5 offensive rating on a 23.4% usage rate with a 68.0% true shooting mark, a step up in efficiency against better competition. The questions are how his skill set projects at the NBA level for a senior with limited ball-handling reps, and whether the three-point shot (29.1% last season) becomes a consistent weapon.", "strengths": ["Proven high-level scorer and former CAA Player of the Year", "Size at 6'9\" and 230 pounds with the ability to play on the wing or at power forward", "Efficient in the Big 12, with a 140.5 offensive rating and 68.0% true shooting", "Reliable free throw shooter, 88.2% last season"], "weaknesses": ["Three-point shooting was inconsistent, 29.1% last season", "Senior with one year of eligibility left, so less projection than younger prospects", "Low assist rate (17.3%) for a player of his usage"], "comps": ["Big, scoring forward who can play multiple positions"], "stats": {"ppg": "17.7", "rpg": "5.5", "apg": "2.3", "fg": "43.2%"}, "seasons": [{"yr": "Junior (Towson)", "gp": 32, "ppg": 17.7, "rpg": 5.5, "apg": 2.3, "stl": 0.8, "blk": 0.4, "to": "N/A", "min": 35.4, "fg": 43.2, "tpt": 29.1, "tpa": "N/A", "ft": 88.2, "fta": "N/A"}], "highlights": [], "enteringDraft": false}
+{"rk": 197, "id": 217, "name": "Tyler Tejada", "school": "Cincinnati", "pos": "SF/PF", "cls": "Senior", "hs": "6'9\"", "wt": 230, "age": 21, "hometown": "Teaneck, NJ", "summary": "Tejada is a 6'9\", 230-pound forward from Teaneck, New Jersey who spent three seasons at Towson before transferring to Cincinnati for his final year of eligibility. He was the 2025 Coastal Athletic Association Player of the Year and averaged 17.7 points, 5.5 rebounds and 2.3 assists as a junior. Now in the Big 12, he is putting up a 140.5 offensive rating on a 23.4% usage rate with a 68.0% true shooting mark, a step up in efficiency against better competition. The questions are how his skill set projects at the NBA level for a senior with limited ball-handling reps, and whether the three-point shot (29.1% last season) becomes a consistent weapon.", "strengths": ["Proven high-level scorer and former CAA Player of the Year", "Size at 6'9\" and 230 pounds with the ability to play on the wing or at power forward", "Efficient in the Big 12, with a 140.5 offensive rating and 68.0% true shooting", "Reliable free throw shooter, 88.2% last season"], "weaknesses": ["Three-point shooting was inconsistent, 29.1% last season", "Senior with one year of eligibility left, so less projection than younger prospects", "Low assist rate (17.3%) for a player of his usage"], "comps": ["Big, scoring forward who can play multiple positions"], "stats": {"ppg": "17.7", "rpg": "5.5", "apg": "2.3", "fg": "43.2%"}, "seasons": [{"yr": "Junior (Towson)", "gp": 32, "ppg": 17.7, "rpg": 5.5, "apg": 2.3, "stl": 0.8, "blk": 0.4, "to": "N/A", "min": 35.4, "fg": 43.2, "tpt": 29.1, "tpa": "N/A", "ft": 88.2, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 198, "id": 218, "name": "Darren Harris", "school": "Indiana", "pos": "SG/SF", "cls": "Junior", "hs": "6'5\"", "wt": 195, "age": 21, "hometown": "Herndon, VA", "summary": "Harris is a 6'5\", 195-pound wing guard who spent two seasons on the Duke bench before transferring to Indiana in April 2026. He arrived at Duke in 2024 as a top-40 recruit out of St. Paul VI and an All-EYBL first-teamer with Team Takeover, but never played more than 9.7 minutes a game in Durham and averaged 3.3 points in 9.6 minutes over 36 games last season. The Hoosiers handed him real minutes, and the tape is a shooter and secondary scorer who spaces the floor, hits catch-and-shoot threes on the wing and can get a hot streak going quickly. Two years of daily practice against Duke's rosters is the foundation he is building on. The unknown is whether the production holds against a full Big Ten schedule now that he is the one being game-planned for. 2026-27 so far: he scored 7 points on 1-for-7 shooting in the opener against Eastern Illinois, then set a career high with 23 points against Bellarmine on Nov. 5 (15 of them in the first half, including three early threes), and followed with 20 points against Syracuse on Nov. 9 in an 83-80 win, scoring 14 of them in the second half, including three free throws with 1:14 left to give Indiana the lead for good. The question for a draft evaluation is consistency and shot selection over a full-season sample, since he had never carried a rotation role before this year.", "strengths": ["Size for a wing guard at 6'5\" and 195 pounds, with experience in a Duke program culture", "Confident shooter who has shown he can get hot, 3-of-6 from three in the first half against Bellarmine", "Late-game poise, made three straight free throws to take the lead against Syracuse"], "weaknesses": ["Very small sample: 3.3 points in 9.6 minutes per game at Duke last year", "Efficiency swings game to game, 1-for-7 in the opener before the 23-point night", "Limited playmaking and creation history, mostly an off-ball role so far"], "comps": ["Off-ball shooting wing, catch-and-shoot spacer"], "stats": {"ppg": "3.3", "rpg": "0.8", "apg": "0.4", "fg": "N/A"}, "seasons": [{"yr": "Sophomore (Duke)", "gp": 36, "ppg": 3.3, "rpg": 0.8, "apg": 0.4, "stl": 0.3, "blk": 0.0, "to": "N/A", "min": 9.6, "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 199, "id": 219, "name": "Ivan Juric", "school": "Penn State", "pos": "C", "cls": "Sophomore", "hs": "7'0\"", "wt": 250, "age": 20, "hometown": "Zagreb, Croatia", "summary": "Juric is a 7-foot, 250-pound center from Zagreb, Croatia, who played his high school ball at Sunrise Christian Academy in Kansas before arriving at Penn State. As a freshman he averaged 10.2 points and 5.3 rebounds in 26.4 minutes over 30 games on 57.7% shooting, then re-signed with the Nittany Lions in April 2026 and was the only player with a real role who stayed through a full roster turnover. He is a big who lives at the rim: he runs the floor, finishes at the rim and cleans the glass. The skill ceiling comes from the rest of the game: his three-point shot (28.3% last year) and free throws (66.1%) are works in progress, he committed about two turnovers a game, and he has to avoid fouls against stronger Big Ten centers. Penn State projects near the bottom of the Big Ten, which will give him a large role and a lot of usage, and also means the tape will be taken in the context of a rebuilding roster. 2026-27 so far: through his first five games he is averaging about 15.8 points and 12.6 rebounds in 26.2 minutes on 60.6% shooting, including 14 points and nine rebounds in a 90-59 win over Sacred Heart. His best game last year came against stronger competition, with 20 points in a 74-72 loss to Michigan.", "strengths": ["True 7-footer with real strength at 250 pounds, plus mobility to run the floor and finish above the rim", "Efficient finisher, 57.7% from the field as a freshman and about 60% early this year", "Rebounding production has jumped, roughly 12.6 per game through five games", "Re-signed and is the centerpiece of Penn State's rebuild, a big usage role to prove himself"], "weaknesses": ["Perimeter shooting is unproven, 28.3% from three and 66.1% at the line last year", "Turnovers (1.9 per game last year, higher early this season) and foul trouble against physical bigs", "Rim protection numbers are modest (0.2 blocks last season) for a 7-footer"], "comps": ["Mobile, rim-running 7-foot center"], "stats": {"ppg": "10.2", "rpg": "5.3", "apg": "0.8", "fg": "57.7%"}, "seasons": [{"yr": "Freshman", "gp": 30, "ppg": 10.2, "rpg": 5.3, "apg": 0.8, "stl": 0.4, "blk": 0.2, "to": 1.9, "min": 26.4, "fg": 57.7, "tpt": 28.3, "tpa": "N/A", "ft": 66.1, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 200, "id": 220, "name": "Jayden Reid", "school": "Memphis", "pos": "PG", "cls": "Senior", "hs": "5'10\"", "wt": 170, "age": 22, "hometown": "Freeport, NY", "summary": "Reid is a 5'10\" senior point guard who is on his third school: two seasons at South Florida (AAC All-Rookie team in 2023-24, then 12.6 points and 3.6 assists in 2024-25), one at Northwestern, and now Memphis. He came out of Long Island Lutheran as a three-star recruit and a top-160 player in the 2023 class. He is a true lead guard who sets the table, runs pick-and-roll and creates against pressure. He averaged a career-best 5.0 assists at Northwestern (171 assists against 63 turnovers over 34 games, 28 starts) and 10.1 points, and his scoring comes in bursts, with a season-high 25 against Virginia on Nov. 21, 2025. The major questions for scouts are size and efficiency: at 5'10\" he has to be a high-end shooter and defender to stick, and he shot 39.0% from the field and 31.7% from three last season. 2026-27 so far has been the best stretch of his career. He scored 26 in Memphis' 80-76 opening upset of No. 18 Iowa State in Sioux Falls, hitting a three with 38 seconds left, and then scored 32 with seven assists and three steals in an 89-88 win over VCU, making two free throws with five seconds left. Through those two games he was averaging 29.0 points on 53.1% shooting and 45.5% from three, and he was named American Conference Player of the Week.", "strengths": ["Lead-guard feel and passing, 5.0 assists per game last season", "Clutch shot-making, a late three against Iowa State and two free throws with five seconds left against VCU", "Active hands, 1.8 steals per game at South Florida", "Four-year Division I veteran with starting experience at South Florida and Northwestern"], "weaknesses": ["5'10\" height and 170-pound frame limit him defensively and at the rim, a major NBA hurdle", "Efficiency has been inconsistent (39.0% FG, 31.7% 3PT last season)", "Early 2026-27 numbers come from a two-game sample and are likely to cool"], "comps": ["Small, pass-first lead guard with scoring bursts"], "stats": {"ppg": "10.1", "rpg": "1.4", "apg": "5.0", "fg": "39.0%"}, "seasons": [{"yr": "Freshman (USF)", "gp": 31, "ppg": 6.8, "rpg": 2.3, "apg": 3.1, "stl": 1.2, "blk": 0.0, "to": "N/A", "min": 23.1, "fg": 43.5, "tpt": 46.3, "tpa": "N/A", "ft": 75.9, "fta": "N/A"}, {"yr": "Sophomore (USF)", "gp": 31, "ppg": 12.6, "rpg": 2.6, "apg": 3.6, "stl": 1.8, "blk": 0.0, "to": "N/A", "min": 29.2, "fg": 39.6, "tpt": 36.5, "tpa": "N/A", "ft": 78.7, "fta": "N/A"}, {"yr": "Junior (Northwestern)", "gp": 34, "ppg": 10.1, "rpg": 1.4, "apg": 5.0, "stl": 1.0, "blk": 0.1, "to": 1.9, "min": 25.8, "fg": 39.0, "tpt": 31.7, "tpa": 3.0, "ft": 82.0, "fta": 2.9}], "highlights": [], "enteringDraft": false},
+{"rk": 201, "id": 221, "name": "Magoon Gwath", "school": "DePaul", "pos": "C", "cls": "Senior", "hs": "7'0\"", "wt": 221, "age": 21, "hometown": "Euless, TX", "summary": "Gwath is a 7-foot, 221-pound center who was the 2025 Mountain West Defensive Player of the Year and Freshman of the Year at San Diego State, then transferred to DePaul in April 2026 as a top-100 portal player (No. 81 nationally). He was born in Texas, holds South Sudanese nationality and played at Veritas Prep in Malibu. He is a rim protector first, with a long, mobile frame that erases shots (2.6 blocks per game as a freshman, 1.5 last year in fewer minutes) and a handy floor-spacing skill: he shot 43.5% from three last season and 37.8% as a freshman. He runs the floor, finishes lobs and covers ground in drop coverage. The recurring concern is health, he missed a long stretch with a hip issue and an undisclosed absence at San Diego State, and he needs to add strength to bang with Big East bigs. He has stayed on NBA radars because 7-footers who protect the rim and shoot are rare. 2026-27 so far: he opened with 19 points and six rebounds against West Georgia (6-for-12 from the field, 2-for-5 from three), had a 10-of-13 shooting night with three made threes, and blocked five shots in back-to-back games against Oregon (Nov. 27) and Houston (Nov. 30). He is on the Kareem Abdul-Jabbar Award watch list.", "strengths": ["Elite size and rim protection, 2.1 blocks per game across two seasons and a Mountain West DPOY", "Stretch ability for a 7-footer, 43.5% from three last season", "Efficient finisher around the rim, 51.9% from the field last season", "Showing a bigger offensive role at DePaul, 19 points in the opener"], "weaknesses": ["Durability, missed time with a hip issue and other absences at San Diego State", "Needs more strength against physical Big East bigs, 221 pounds on a 7-foot frame", "Limited passing and playmaking (0.3 assists last season)"], "comps": ["Rim-protecting, floor-spacing 7-footer"], "stats": {"ppg": "8.9", "rpg": "4.3", "apg": "0.3", "fg": "51.9%"}, "seasons": [{"yr": "Freshman (SDSU)", "gp": 26, "ppg": 8.5, "rpg": 5.2, "apg": 0.7, "stl": 0.4, "blk": 2.6, "to": 1.5, "min": 24.9, "fg": 50.6, "tpt": 37.8, "tpa": "N/A", "ft": 63.0, "fta": "N/A"}, {"yr": "Sophomore (SDSU)", "gp": 25, "ppg": 8.9, "rpg": 4.3, "apg": 0.3, "stl": 0.4, "blk": 1.5, "to": 1.5, "min": 19.1, "fg": 51.9, "tpt": 43.5, "tpa": "N/A", "ft": 60.6, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 202, "id": 222, "name": "Pavle Backo", "school": "Mega Superbet (Serbia)", "pos": "C", "cls": "International", "hs": "6'11\"", "wt": "N/A", "age": 19, "hometown": "Serbia", "summary": "Backo is a 19-year-old Serbian center (born July 11, 2007) who plays for Mega Superbet in Belgrade and is a long-time product of the Mega pipeline, represented by Misko Raznatovic. He is one of the most decorated young big men in Europe: back-to-back MVP of the ABA Junior League final tournament (2025 and 2026), Finals MVP and Center of the Year of the ABA U19 League in 2026, an All-Tournament Team pick at the 2025 Istanbul Next Generation tournament and an all-tournament selection at the 2025 U18 EuroBasket with Serbia (he averaged 16.7 points and 5.8 rebounds in national-team play). He plays an active, skilled center game: he runs the floor, finishes around the rim, makes a quick pick-and-pop jumper (38.0% from three last season on modest volume), and shows a better feel and touch than most bigs his age. SI described him as the more pro-ready of Mega's two young centers. With OKK Beograd in the Serbian KLS in 2025-26 he averaged 12.3 points and 4.4 rebounds in 19.5 minutes on 54.1% shooting, 80.6% at the line and 1.2 blocks. He declared for the 2026 NBA Draft in April and is back with Mega this season, and early 2026-27 production is 12.0 points and 4.2 rebounds in 20.8 minutes over five games. Eurohoops called him a textbook draft-and-stash target. The big swing factors are strength against pro bigs, rim protection consistency and how his shot translates to higher-level European competition.", "strengths": ["Skilled, well-rounded center with touch (80.6% FT, 38.0% 3PT last season)", "Proven winner at the junior level, twice ABA Junior League MVP and U19 Finals MVP", "Good size at 6'11\" with solid mobility and a motor", "Already producing in Serbia's top league as a teenager, 12.3 points in 19.5 minutes"], "weaknesses": ["Needs more strength and weight to hold up against professional bigs", "Rim protection and rebounding are solid but not elite (1.2 blocks, 4.4 rebounds last season)", "His sample against top senior competition is still limited"], "comps": ["Skilled, pick-and-pop Euro center"], "stats": {"ppg": "12.3", "rpg": "4.4", "apg": "1.2", "fg": "54.1%"}, "seasons": [{"yr": "2025-26 (OKK Beograd, Serbian KLS)", "gp": 25, "ppg": 12.3, "rpg": 4.4, "apg": 1.2, "stl": 0.2, "blk": 1.2, "to": 1.8, "min": 19.5, "fg": 54.1, "tpt": 38.0, "tpa": 2.0, "ft": 80.6, "fta": 2.5}], "highlights": [], "enteringDraft": false},
+{"rk": 203, "id": 223, "name": "Kanaan Carlyle", "school": "Florida Atlantic", "pos": "SG/PG", "cls": "Senior", "hs": "6'3\"", "wt": 182, "age": 22, "hometown": "Atlanta, GA", "summary": "Carlyle is a 6'3\", 182-pound scoring guard on his third school. He played three high school seasons at Milton, joined Overtime Elite for his senior year, won gold with USA Basketball at the 2022 FIBA U18 Americas, and picked Stanford over Baylor and Auburn. As a freshman at Stanford he averaged 11.5 points, 2.7 rebounds and 2.7 assists, then went to Indiana where he was a bench piece (4.0 points in 25 games, six starts) before landing at Florida Atlantic in 2025. At FAU he became the lead guard and top scorer: 14.3 points, 3.8 rebounds and 2.9 assists in 31.1 minutes over 28 starts, with 85.4% free throw shooting and 58 made threes, leading the team with 400 points and earning an American Conference Player of the Week award. He is a scorer who attacks off the dribble, makes pull-up jumpers and gets to the line, with scoring spikes of 26 points against Wichita State (March 7), 25 against UAB, 24 against Loyola Marymount and 22 against Temple and George Mason. The questions are efficiency (40.7% from the field and 32.2% from three last season) and whether he can be a real playmaker at 6'3\" instead of a volume scorer. FAU announced in April that he is returning for his senior season in 2026-27.", "strengths": ["Proven shot creator and primary scorer, 14.3 points per game and team-high 400 points", "Excellent free throw shooter, 85.4%, with shot-making range", "Multiple 20+ point games against American Conference competition", "Experience at Stanford, Indiana and FAU, plus USA Basketball gold at the U18 level"], "weaknesses": ["Shooting efficiency, 40.7% FG and 32.2% 3PT last season", "Only average playmaking for a lead guard (2.9 assists)", "Lean frame and limited rim finishing against bigger defenders", "Defensive impact is modest (1.0 steals, 0.1 blocks)"], "comps": ["Scoring combo guard, pull-up creator"], "stats": {"ppg": "14.3", "rpg": "3.8", "apg": "2.9", "fg": "40.7%"}, "seasons": [{"yr": "Freshman (Stanford)", "gp": "N/A", "ppg": 11.5, "rpg": 2.7, "apg": 2.7, "stl": "N/A", "blk": "N/A", "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Sophomore (Indiana)", "gp": 25, "ppg": 4.0, "rpg": 1.6, "apg": 1.2, "stl": 0.5, "blk": 0.2, "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Junior (FAU)", "gp": 28, "ppg": 14.3, "rpg": 3.8, "apg": 2.9, "stl": 1.0, "blk": 0.1, "to": "N/A", "min": 31.1, "fg": 40.7, "tpt": 32.2, "tpa": "N/A", "ft": 85.4, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 204, "id": 224, "name": "Mouhamed Faye", "school": "Paris Basketball (France)", "pos": "C", "cls": "International", "hs": "6'10\"", "wt": 225, "age": 21, "hometown": "Dakar, Senegal", "summary": "Mouhamed \"Momo\" Faye (born Feb. 5, 2005, Dakar) is a Senegalese center who plays for Paris Basketball in the EuroLeague and French LNB Elite. He did not take basketball seriously until 2018, left Senegal at 16 for Reggiana's youth team in Italy, debuted with the senior team in 2023-24 and was named the best player under 22 in Italy's Serie A. Entering the 2025 draft he was a projected second-round pick with a 7'5\" wingspan, and ESPN ranked him 54th; he withdrew and signed with Paris to play EuroLeague basketball. He is an old-school, interior center whose value is defense and finishing: a strong, mobile rim protector who switches, covers ground, sets hard screens, runs the floor for lobs and dunks, and does almost all his scoring around the basket, with a high motor and a knack for staying out of foul trouble for a young big. He averaged 5.0 points, 5.3 rebounds and 1.0 blocks in 16.7 minutes across 78 games last season, shooting 69.7% from the field, though his free throws (52.9%) and lack of a perimeter game limit the offensive ceiling. In spring 2026 North Carolina pursued him, but he stayed in Paris and signed again on Aug. 10, 2026. This season he is averaging 6.3 points, 4.5 rebounds and 1.2 blocks in 17.2 minutes over 13 EuroLeague games on 81.8% shooting, plus 6.4 points and 5.1 rebounds in LNB Elite play. SI's read last year was that he is a defense-first project still a few seasons from NBA readiness.", "strengths": ["Elite measurables, 6'10\" with a 7'5\" wingspan and strong frame at about 225 pounds", "Rim protection and defensive versatility, 1.0 to 1.3 blocks in limited minutes", "Highly efficient finisher, 69.7% last season and above 80% in EuroLeague so far this year", "Polished feel for his age: low foul rate, hard screener, strong rebounder, competing in EuroLeague"], "weaknesses": ["Limited offensive skill, nearly all scoring comes within a few feet of the rim and he has no three-point shot", "Free throw shooting (52.9% last season, 58.8% this year) is a concern", "Minutes are limited (about 17 per game) and his age (21) means less projection"], "comps": ["Defense-first, rim-running center"], "stats": {"ppg": "5.0", "rpg": "5.3", "apg": "0.3", "fg": "69.7%"}, "seasons": [{"yr": "2025-26 (Paris, all comps)", "gp": 78, "ppg": 5.0, "rpg": 5.3, "apg": 0.3, "stl": 0.5, "blk": 1.0, "to": 0.9, "min": 16.7, "fg": 69.7, "tpt": 0.0, "tpa": "N/A", "ft": 52.9, "fta": "N/A"}, {"yr": "2026-27 (Paris, EuroLeague)", "gp": 13, "ppg": 6.3, "rpg": 4.5, "apg": 1.0, "stl": 0.4, "blk": 1.2, "to": 0.8, "min": 17.2, "fg": 81.8, "tpt": 0.0, "tpa": 0.0, "ft": 58.8, "fta": 1.3}], "highlights": [], "enteringDraft": false},
+{"rk": 205, "id": 225, "name": "Isiah Harwell", "school": "Gonzaga", "pos": "SG/SF", "cls": "Sophomore", "hs": "6'6\"", "wt": 220, "age": 19, "hometown": "Pocatello, ID", "summary": "Harwell is a 6'6\", 220-pound wing from Pocatello, Idaho, who played at Wasatch Academy in Utah and averaged 14.9 points and 4.7 rebounds as a junior. He committed to Houston over offers from Gonzaga and others, but averaged only 3.6 points and 2.0 rebounds in 13.8 minutes over 32 games as a freshman, shooting 27.9% from the field and 27.1% from three. He then entered the portal and the 2026 draft at the same time, transferred to Gonzaga and withdrew from the draft. He is a strong, explosive athlete who runs the wing and finishes above the rim in transition, and the pitch is that the frame and athleticism of a long-term NBA wing are there if the jumper and skill level follow. Babcock Hoops' preseason scouting note was that he plays in the NBA at some point, but the question was the role. The 2026-27 start suggests the jump is happening: he scored 14 against LSU in an 80-81 loss, then had a career-best 22 points and five rebounds on 4-for-6 from three in Gonzaga's 109-68 win over New Mexico State on Nov. 7, including a steal and thunderous dunk.", "strengths": ["Athleticism and size for a wing, 6'6\" and 220 pounds with transition finishing", "Flashes of three-point shooting, 4-of-6 against New Mexico State", "Long runway: only 19 years old with a recruiting pedigree", "Transition plays, including a steal-and-dunk against New Mexico State"], "weaknesses": ["Freshman efficiency was poor, 27.9% FG, 27.1% 3PT, 61.3% FT", "Limited role and production at Houston (3.6 points in 13.8 minutes)", "Ball handling and shot creation are still developing"], "comps": ["Athletic scoring wing with shooting upside"], "stats": {"ppg": "3.6", "rpg": "2.0", "apg": "0.5", "fg": "27.9%"}, "seasons": [{"yr": "Freshman (Houston)", "gp": 32, "ppg": 3.6, "rpg": 2.0, "apg": 0.5, "stl": 0.6, "blk": 0.3, "to": "N/A", "min": 13.8, "fg": 27.9, "tpt": 27.1, "tpa": 2.7, "ft": 61.3, "fta": 1.0}], "highlights": [], "enteringDraft": false},
+{"rk": 206, "id": 226, "name": "Derrion Reid", "school": "Oklahoma", "pos": "PF/SF", "cls": "Junior", "hs": "6'8\"", "wt": 226, "age": 20, "hometown": "Grovetown, GA", "summary": "Reid is a 6'8\", 226-pound forward from Grovetown, Georgia, who spent a fifth year at Prolific Prep, was a 2024 McDonald's All-American and won gold at the 2024 FIBA U18 AmeriCup (10.3 points and 7.7 rebounds). He started at Alabama (6.0 points in 14.1 minutes as a freshman), then moved to Oklahoma where he started all 37 games and averaged 11.7 points, 4.4 rebounds and 1.1 assists in 27.5 minutes while shooting 50.9% from the field, 35.8% from three and 76.1% from the line. He returned to Norman for 2026-27. He is a strong, athletic forward who scores around the rim, runs the floor, rebounds and defends multiple positions, with flashes of stretching the floor; his best games included 22 points on 9-of-12 shooting against Stetson and 19 points with 11 rebounds at Texas A&M. The questions are shot creation and skill: he is not a high-usage creator, his passing is limited, and his steal and block numbers (0.5 and 0.2) are low for his athletic profile. He needs to keep the three-point shot consistent to project as a combo forward. 2026-27 so far: 17 points in an 84-57 win over Mississippi Valley State on Nov. 6, 10 points against North Alabama, and 10 points with six rebounds in a comeback win over Campbell as Oklahoma reached 4-1.", "strengths": ["Strong frame and athleticism at 6'8\" and 226 pounds", "Efficient scorer, 50.9% FG and 35.8% 3PT last season", "Versatile defender who can switch across forward spots", "Pedigree: McDonald's All-American, USA U18 gold medalist, started all 37 games as a sophomore"], "weaknesses": ["Limited shot creation and passing (1.1 assists)", "Weak defensive playmaking numbers (0.5 steals, 0.2 blocks)", "Three-point volume is low and his skill level is tied to being a combo forward"], "comps": ["Strong, versatile combo forward"], "stats": {"ppg": "11.7", "rpg": "4.4", "apg": "1.1", "fg": "50.9%"}, "seasons": [{"yr": "Freshman (Alabama)", "gp": 24, "ppg": 6.0, "rpg": 2.8, "apg": 0.7, "stl": 0.2, "blk": 0.2, "to": 0.8, "min": 14.1, "fg": 45.0, "tpt": 26.3, "tpa": "N/A", "ft": 57.9, "fta": "N/A"}, {"yr": "Sophomore (Oklahoma)", "gp": 37, "ppg": 11.7, "rpg": 4.4, "apg": 1.1, "stl": 0.5, "blk": 0.2, "to": 1.0, "min": 27.5, "fg": 50.9, "tpt": 35.8, "tpa": "N/A", "ft": 76.1, "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 207, "id": 227, "name": "Roman Domon", "school": "Murray State", "pos": "SF/PF", "cls": "Sophomore", "hs": "6'9\"", "wt": 225, "age": "N/A", "hometown": "Amiens, France", "summary": "Domon is a 6'9\", 225-pound guard-forward from Amiens, France, who played in France in 2024-25 (29 games, 55% from the field and 76% at the line in 18 minutes per game). As a freshman he was the Missouri Valley Conference Freshman of the Year and Sixth Man of the Year, a third-team All-MVC pick and an All-Freshman team selection, averaging 14.1 points (sixth in the MVC) and 5.1 rebounds (15th) with 467 points, the second-most for a freshman in Murray State history behind only Cam Payne. He had five 20-point games and scored in double figures 24 times, including a 29-point effort at Northern Iowa that no Murray State freshman had matched since Payne. He is a big wing who scores in several ways: he gets to the line, makes some threes and uses his size on drives, and he is a skilled scorer for his age. The concern is the level of competition in the MVC and whether the three-point shot and playmaking (about 1.6 assists) can grow into a real wing skill set. 2026-27 so far: 22 points in the 94-64 season-opening win over Tennessee State, 23 points in the first Baha Mar game, and 26 points (17 in the first half) in a 70-53 win over Wisconsin on Nov. 20.", "strengths": ["Size and skill for a guard-forward at 6'9\" and 225 pounds", "Proven scorer at a young age, 14.1 points on a major freshman award sweep", "Gets to the line and finishes (13 FTs made in a 29-point game)", "Early 2026-27 production against high-major teams (26 points against Wisconsin)"], "weaknesses": ["Competition level in the MVC and limited experience against high-major defenses", "Shooting efficiency from three is unproven at volume", "Playmaking and ball handling are still developing"], "comps": ["Big, skilled scoring wing"], "stats": {"ppg": "14.1", "rpg": "5.1", "apg": "1.6", "fg": "N/A"}, "seasons": [{"yr": "Freshman", "gp": 33, "ppg": 14.1, "rpg": 5.1, "apg": 1.6, "stl": "N/A", "blk": "N/A", "to": "N/A", "min": "N/A", "fg": "N/A", "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}], "highlights": [], "enteringDraft": false},
+{"rk": 208, "id": 228, "name": "Ben Hammond", "school": "Virginia Tech", "pos": "PG", "cls": "Junior", "hs": "5'11\"", "wt": 170, "age": "N/A", "hometown": "Manassas, VA", "summary": "Hammond is a 5'11\", 170-pound point guard from Manassas, Virginia, who chose Virginia Tech over Tennessee and is now in his third season with the Hokies. As a freshman he averaged 9.2 points and 4.0 assists in 25.9 minutes. As a sophomore he averaged 13.2 points, 2.3 rebounds, 3.2 assists and 2.0 steals in 31.4 minutes over 32 games on 43.8% shooting. He led the team in minutes and three-point percentage and ranked among the ACC leaders in free-throw percentage (86.5%) and assist-to-turnover ratio. He scored 19 points against then-No. 20 Clemson, 17 of them in the second half, in a 76-66 win. He returned to Blacksburg for his junior season and is the engine of the Hokies' offense this year: 18.9 points, 3.1 rebounds and 4.9 assists a game through 11 games on 45.4% from the field and 43.1% from three, including 32 points on 9-of-16 shooting against Iowa, 24 points against Oklahoma State and 10 assists against Maryland Eastern Shore. He is a crafty, quick guard with a real scoring burst, but he is small by NBA standards and has to prove he can finish and defend against bigger guards at the high-major level.", "strengths": ["Quick, crafty lead guard who scores at all three levels and creates for teammates", "Elite free-throw shooter (86.5% last season) and a dangerous three-point shooter (above 43% this season)", "Strong assist-to-turnover numbers for a primary ball handler", "Big-game scoring: 32 points against Iowa and 24 against Oklahoma State this season", "Active hands on defense, averaging 2.0 steals as a sophomore"], "weaknesses": ["Undersized at 5'11\" and 170 pounds, which limits finishing and defense against bigger guards", "Overall efficiency is inconsistent (1-of-9 against West Virginia)", "Rebounding and defensive versatility are limited by size", "Will need elite production and efficiency to stand out as a small guard"], "comps": ["Small, shifty lead guard who wins with shooting, tempo and creation"], "stats": {"ppg": "18.9", "rpg": "3.1", "apg": "4.9", "fg": "45.4%"}, "seasons": [{"yr": "Freshman", "gp": "N/A", "ppg": 9.2, "rpg": 1.2, "apg": 4.0, "stl": "N/A", "blk": "N/A", "to": "N/A", "min": 25.9, "fg": 38.4, "tpt": "N/A", "tpa": "N/A", "ft": "N/A", "fta": "N/A"}, {"yr": "Sophomore", "gp": 32, "ppg": 13.2, "rpg": 2.3, "apg": 3.2, "stl": 2.0, "blk": 0.1, "to": "N/A", "min": 31.4, "fg": 43.8, "tpt": "N/A", "tpa": "N/A", "ft": 86.5, "fta": "N/A"}], "highlights": [], "enteringDraft": false}
 ];
 
 // Players flagged `hidden:true` (e.g. ruled ineligible, pending a legal/eligibility appeal)
@@ -4041,6 +4134,8 @@ function playerAvatarOrInitials(name, className=""){
 
 const schoolLogoMap = {
   "Siena":"https://a.espncdn.com/i/teamlogos/ncaa/500/2561.png",
+  "Murray State":"https://a.espncdn.com/i/teamlogos/ncaa/500/93.png",
+  "Florida Atlantic":"https://a.espncdn.com/i/teamlogos/ncaa/500/2226.png",
   "Indiana":"https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
   "UNLV":"https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png",
   "Stanford":"https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
@@ -4177,10 +4272,10 @@ const schoolColor = {
   "Michigan State":"#18453B","NC State":"#CC0000","Colorado State":"#1E4D2B","Auburn":"#0C2340","Mississippi State":"#660000",
   "Wisconsin":"#C5050C","Cal Poly":"#154734","Boston College":"#98002E","Virginia":"#E57200", "Middle Tennessee":"#0066CC", "Wyoming":"#492F24", "Syracuse":"#D44500", "Virginia Tech":"#861F41", "Notre Dame":"#C99700",
   "Switzerland":"#D52B1E","France":"#0055A4","Baskonia (Spain)":"#CF152D","Nanterre 92 (France)":"#067934",
-  "New Mexico":"#BA0C2F","Arizona State":"#8C1D40","Cincinnati":"#E00122","Georgetown":"#041E42","LSU":"#461D7C","McNeese":"#00539F","Northeastern":"#CC0000","Oklahoma State":"#FF7300","Saint Mary's":"#CC0033","San José State":"#0055A2","UCF":"#FFC904","VCU":"#F8B800","Wake Forest":"#9E7E38","Cedevita Olimpija (Slovenia)":"#009B48","Trento (Italy)":"#BFC3C9","Melbourne United (Australia)":"#0054FF"
+  "New Mexico":"#BA0C2F","Arizona State":"#8C1D40","Cincinnati":"#E00122","Georgetown":"#041E42","LSU":"#461D7C","McNeese":"#00539F","Northeastern":"#CC0000","Oklahoma State":"#FF7300","Saint Mary's":"#CC0033","San José State":"#0055A2","UCF":"#FFC904","VCU":"#F8B800","Wake Forest":"#9E7E38","Cedevita Olimpija (Slovenia)":"#009B48","Trento (Italy)":"#BFC3C9","Melbourne United (Australia)":"#0054FF","Murray State":"#ECAB00","Florida Atlantic":"#003366","Mega Superbet (Serbia)":"#0C4076","Paris Basketball (France)":"#0055A4"
 };
 function accentFor(school){ return schoolColor[school] || "#7d828c"; }   // unknown school: neutral, never the site gold
-const flagMap = { "Baskonia (Spain)":"🇸🇮", "Nanterre 92 (France)":"🇫🇷", "Cedevita Olimpija (Slovenia)":"🇫🇷" };
+const flagMap = { "Baskonia (Spain)":"🇸🇮", "Nanterre 92 (France)":"🇫🇷", "Cedevita Olimpija (Slovenia)":"🇫🇷", "Mega Superbet (Serbia)":"🇷🇸", "Paris Basketball (France)":"🇫🇷" };
 function schoolBadge(school, colored){
   if(schoolLogoMap[school]) return schoolLogo(school, "school-logo-badge");
   if(flagMap[school]) return `<span class="flag" title="${school}">${flagMap[school]}</span>`;
@@ -4278,7 +4373,7 @@ function centerHeroFan(){
     });
   }catch(e){ return; }
   const cur = parseFloat(getComputedStyle(fan).getPropertyValue('--fan-nudge')) || 0;
-  const dx = window.innerWidth / 2 - (L + R) / 2;
+  const dx = window.innerWidth / 2 - (L + R) / 2 - 14;
   if(isFinite(dx)) fan.style.setProperty('--fan-nudge', (cur + dx).toFixed(1) + 'px');
 }
 (function(){
@@ -4768,6 +4863,12 @@ function openProfile(idx, fromHistory){
           </div>
         </div>
         </div>
+        <div id="profileMediaWrap-${p.id}" style="display:none; margin-top:10px;">
+          <button class="adv-toggle open" id="mediaToggle" onclick="document.getElementById('mediaPanel').classList.toggle('open'); this.classList.toggle('open');">
+            <span>Media</span><span class="arrow">▾</span>
+          </button>
+          <div class="adv-panel open" id="mediaPanel"><div class="adv-panel-inner"><div class="media-grid" id="profileMediaGrid-${p.id}"></div></div></div>
+        </div>
         <div id="tfInline"></div>
         <div class="profile-complex-only">
         <div class="lbl" style="margin-top:24px;">Player Archetype</div>
@@ -4841,8 +4942,150 @@ function openProfile(idx, fromHistory){
   }
   loadComments('player', p.id);
   loadPlayerNotes(p.id);
+  loadProfileMedia(p.id);
   repositionProfileSidePanel();
   renderTeamFitPanel(p);
+}
+
+
+/* ================= MEDIA (staff upload videos, tied to players) ================= */
+let mediaCache = [];
+let mediaTagIds = [];
+function mediaEsc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function fetchMedia(playerId){
+  let q = sb.from('player_media').select('*').order('created_at', { ascending:false });
+  if(playerId != null) q = q.contains('player_ids', [playerId]);
+  const { data, error } = await q;
+  if(error) throw error;
+  return data || [];
+}
+function mediaCardHTML(m){
+  const tags = (m.player_ids || []).map(id => { const pl = players.find(x => x.id === id); return pl ? `<button class="media-tag" onclick="event.stopPropagation(); mediaOpenPlayer(${id})">${mediaEsc(pl.name)}</button>` : ''; }).join('');
+  const isF = !!(currentUser && currentUser.email && FOUNDER_EMAILS.map(e => e.toLowerCase()).includes(currentUser.email.toLowerCase()));
+  const canDel = isContentEditor() && currentUser && (isF || m.author_id === currentUser.id);
+  const d = new Date(m.created_at); const when = isNaN(d) ? '' : d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+  return `<div class="media-card" onclick="openMediaPlayer(${m.id})">
+    <div class="media-thumb"><video src="${mediaEsc(m.video_url)}#t=0.5" preload="metadata" muted playsinline></video><div class="media-play">&#9654;</div></div>
+    <div class="media-info"><h4>${mediaEsc(m.title)}</h4>
+      <div class="media-meta">${mediaEsc(m.author_name || 'Draft Day HQ')}${when ? ' &middot; ' + when : ''}</div>
+      ${tags ? `<div class="media-tags">${tags}</div>` : ''}
+      ${canDel ? `<button class="media-del" onclick="event.stopPropagation(); deleteMedia(${m.id})">Delete</button>` : ''}
+    </div></div>`;
+}
+function mediaOpenPlayer(id){
+  const pl = players.find(x => x.id === id); if(!pl) return;
+  document.getElementById('mediaPlayerModal')?.remove();
+  try{ const i = players.indexOf(pl); if(typeof openProfile === 'function') openProfile(i); }catch(e){}
+}
+async function loadMediaPage(){
+  const grid = document.getElementById('mediaGrid'); if(!grid) return;
+  renderMediaUploadForm();
+  try{
+    mediaCache = await fetchMedia(null);
+    grid.innerHTML = mediaCache.length ? mediaCache.map(mediaCardHTML).join('') : '<p class="profile-empty">No videos yet. Check back soon.</p>';
+  }catch(e){ grid.innerHTML = '<p class="profile-empty">Media is unavailable right now.</p>'; }
+}
+async function loadProfileMedia(playerId){
+  const wrap = document.getElementById('profileMediaWrap-' + playerId);
+  const grid = document.getElementById('profileMediaGrid-' + playerId);
+  if(!wrap || !grid) return;
+  try{
+    const rows = await fetchMedia(playerId);
+    if(!document.getElementById('profileMediaGrid-' + playerId)) return;
+    rows.forEach(r => { if(!mediaCache.find(x => x.id === r.id)) mediaCache.push(r); });
+    if(!rows.length){ wrap.style.display = 'none'; return; }
+    wrap.style.display = '';
+    grid.innerHTML = rows.map(mediaCardHTML).join('');
+  }catch(e){ wrap.style.display = 'none'; }
+}
+function openMediaPlayer(id){
+  const m = mediaCache.find(x => x.id === id); if(!m) return;
+  document.getElementById('mediaPlayerModal')?.remove();
+  const ov = document.createElement('div');
+  ov.className = 'modal-overlay open'; ov.id = 'mediaPlayerModal';
+  ov.onclick = e => { if(e.target === ov){ ov.remove(); } };
+  const tags = (m.player_ids || []).map(pid => { const pl = players.find(x => x.id === pid); return pl ? `<button class="media-tag" onclick="document.getElementById('mediaPlayerModal').remove(); mediaOpenPlayer(${pid})">${mediaEsc(pl.name)}</button>` : ''; }).join('');
+  ov.innerHTML = `<div class="modal-box media-player-box" style="max-width:900px; width:94vw;">
+    <button class="modal-close" onclick="document.getElementById('mediaPlayerModal').remove()">&times;</button>
+    <h2 style="margin:0 0 10px; font-size:1.2rem;">${mediaEsc(m.title)}</h2>
+    <video src="${mediaEsc(m.video_url)}" controls autoplay playsinline></video>
+    ${m.description ? `<p style="margin:10px 0 0; color:var(--paper-dim);">${mediaEsc(m.description)}</p>` : ''}
+    ${tags ? `<div class="media-tags" style="margin-top:10px;">${tags}</div>` : ''}</div>`;
+  document.body.appendChild(ov);
+  try{ bringModalToFront(ov); }catch(e){}
+}
+function renderMediaUploadForm(){
+  const el = document.getElementById('mediaUploadArea'); if(!el) return;
+  if(!isContentEditor() || !currentUser){ el.innerHTML = ''; return; }
+  if(el.dataset.ready === '1') return;
+  el.dataset.ready = '1';
+  mediaTagIds = [];
+  el.innerHTML = `<div class="media-form">
+    <strong>Upload a video</strong>
+    <input type="text" id="mediaTitle" maxlength="120" placeholder="Title (for example: Tyran Stokes vs. Duke highlights)">
+    <textarea id="mediaDesc" rows="2" maxlength="400" placeholder="Short description (optional)"></textarea>
+    <input type="file" id="mediaFile" accept="video/*">
+    <div>
+      <input type="text" id="mediaPlayerInput" list="mediaPlayerList" placeholder="Tag a player (type a name, then pick it)" onchange="mediaAddTag(this)">
+      <datalist id="mediaPlayerList">${players.map(p => `<option value="${mediaEsc(p.name)}"></option>`).join('')}</datalist>
+    </div>
+    <div class="media-chips" id="mediaChips"></div>
+    <div><button class="btn btn-solid" id="mediaUploadBtn" onclick="uploadMedia()">Upload</button></div>
+    <div class="modal-msg" id="mediaMsg"></div>
+  </div>`;
+}
+function mediaRenderChips(){
+  const c = document.getElementById('mediaChips'); if(!c) return;
+  c.innerHTML = mediaTagIds.map(id => { const pl = players.find(x => x.id === id); return `<span class="media-chip">${mediaEsc(pl ? pl.name : id)}<button onclick="mediaRemoveTag(${id})" aria-label="Remove">&times;</button></span>`; }).join('');
+}
+function mediaAddTag(inp){
+  const pl = players.find(x => x.name.toLowerCase() === inp.value.trim().toLowerCase());
+  if(pl && !mediaTagIds.includes(pl.id)){ mediaTagIds.push(pl.id); mediaRenderChips(); }
+  if(pl) inp.value = '';
+}
+function mediaRemoveTag(id){ mediaTagIds = mediaTagIds.filter(x => x !== id); mediaRenderChips(); }
+async function uploadMedia(){
+  const msg = document.getElementById('mediaMsg'), btn = document.getElementById('mediaUploadBtn');
+  const title = document.getElementById('mediaTitle').value.trim();
+  const desc = document.getElementById('mediaDesc').value.trim();
+  const file = document.getElementById('mediaFile').files[0];
+  const say = (t, err) => { msg.textContent = t; msg.className = 'modal-msg' + (err ? ' error' : ''); };
+  if(!isContentEditor() || !currentUser) return say('Only founders and analysts can upload.', true);
+  if(!title) return say('Add a title.', true);
+  if(!file) return say('Choose a video file.', true);
+  if(!/^video\//.test(file.type)) return say('That file is not a video.', true);
+  if(!mediaTagIds.length) return say('Tag at least one player so it shows on their profile.', true);
+  btn.disabled = true; say('Uploading, this can take a minute for large videos...');
+  try{
+    const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
+    const path = currentUser.id + '/' + Date.now() + '.' + ext;
+    const up = await sb.storage.from('media').upload(path, file, { contentType: file.type, upsert: false });
+    if(up.error) throw up.error;
+    const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+    const authorName = (typeof currentProfile !== 'undefined' && currentProfile && currentProfile.username) ? currentProfile.username : (currentUser.email || '').split('@')[0];
+    const { error } = await sb.from('player_media').insert({ title, description: desc || null, video_path: path, video_url: url, player_ids: mediaTagIds, author_id: currentUser.id, author_name: authorName });
+    if(error){ await sb.storage.from('media').remove([path]); throw error; }
+    document.getElementById('mediaTitle').value = ''; document.getElementById('mediaDesc').value = ''; document.getElementById('mediaFile').value = '';
+    mediaTagIds = []; mediaRenderChips();
+    say('Uploaded.');
+    loadMediaPage();
+  }catch(e){
+    console.error('Media upload failed', e);
+    say('Could not upload: ' + (e.message || 'try again.'), true);
+  }
+  btn.disabled = false;
+}
+async function deleteMedia(id){
+  const m = mediaCache.find(x => x.id === id); if(!m) return;
+  if(!confirm('Delete this video? This cannot be undone.')) return;
+  try{
+    const { error } = await sb.from('player_media').delete().eq('id', id);
+    if(error) throw error;
+    if(m.video_path) await sb.storage.from('media').remove([m.video_path]).catch(() => {});
+    mediaCache = mediaCache.filter(x => x.id !== id);
+    loadMediaPage();
+    document.querySelectorAll('[id^="profileMediaGrid-"]').forEach(g => loadProfileMedia(parseInt(g.id.split('-')[1], 10)));
+  }catch(e){ alert('Could not delete: ' + (e.message || 'try again.')); }
 }
 
 /* ================= SEASON NOTES (founders + analysts write, everyone reads) ================= */
@@ -5062,10 +5305,10 @@ function renderRankings(){
     return `
     <tr data-player-id="${p.id}" onclick="openProfile(${i})">
       <td class="rknum">${p.rk}</td>
-      <td class="pname"><span class="rank-avatar">${playerAvatarHTML(p.name)}</span>${p.name}</td>
-      <td>${p.pos}</td>
-      <td class="school">${schoolBadge(p.school)}${p.school}</td>
-      <td class="school">${p.cls}</td>
+      <td class="pname"><div class="pn-in"><span class="rank-avatar">${playerAvatarHTML(p.name)}</span><span class="pn-txt">${p.name}<span class="pn-sub">${p.pos} \u00B7 ${p.school}</span></span></div></td>
+      <td class="hide-m">${p.pos}</td>
+      <td class="school hide-m">${schoolBadge(p.school)}${p.school}</td>
+      <td class="school hide-m">${p.cls}</td>
     </tr>`;
   }).join("") : `<tr><td colspan="5" style="text-align:center; padding:40px 0; font-family:var(--mono); color:var(--paper-dim);">No players match "${playerSearchTerm}".</td></tr>`;
   renderDraftBoard();
@@ -5090,10 +5333,10 @@ function renderDraftBoard(){
     return `
     <tr onclick="openProfile(${i})">
       <td class="rknum">${localIdx + 1}</td>
-      <td class="pname"><span class="rank-avatar">${playerAvatarHTML(p.name)}</span>${p.name}</td>
-      <td>${p.pos}</td>
-      <td class="school">${schoolBadge(p.school)}${p.school}</td>
-      <td class="school">${p.cls}</td>
+      <td class="pname"><div class="pn-in"><span class="rank-avatar">${playerAvatarHTML(p.name)}</span><span class="pn-txt">${p.name}<span class="pn-sub">${p.pos} \u00B7 ${p.school}</span></span></div></td>
+      <td class="hide-m">${p.pos}</td>
+      <td class="school hide-m">${schoolBadge(p.school)}${p.school}</td>
+      <td class="school hide-m">${p.cls}</td>
     </tr>`;
   }).join("");
 }
@@ -5697,7 +5940,12 @@ function openArticleDetail(idx, fromRefresh){
 }
 
 function showArticlesSub(which){
-  document.getElementById('articlesMainPanel').style.display = 'block';
+  const media = which === 'media';
+  document.getElementById('articlesMainPanel').style.display = media ? 'none' : 'block';
+  document.getElementById('mediaMainPanel').style.display = media ? 'block' : 'none';
+  document.getElementById('artSubArticles')?.classList.toggle('active', !media);
+  document.getElementById('artSubMedia')?.classList.toggle('active', media);
+  if(media) loadMediaPage();
 }
 
 // Upcoming prospect games. Primary source is the live college schedule (ESPN scoreboard, fetched in the
@@ -6276,18 +6524,26 @@ async function liveTick(){
 
 // ===== Season averages built from stored final box scores (table: game_logs) =====
 const CUR_SEASON_LABEL = '2026-27';
+const BAKED_GAME_LOGS = [[401917177,219,"2026-11-05","Penn State","Chattanooga",27,15,10,4,1,1,2,3,2,2,5,1,1,10,14],[401916287,218,"2026-11-05","Indiana","Bellarmine",22,23,1,1,0,0,0,2,1,6,11,5,10,6,8],[401920377,228,"2026-11-05","Virginia Tech","Mercer",26,16,2,0,4,5,0,0,1,5,11,2,7,4,4],[401906802,226,"2026-11-06","Oklahoma","Mississippi Valley State",28,17,5,3,0,2,0,0,1,8,14,1,5,0,0],[401920376,228,"2026-11-03","Virginia Tech","Coppin State",33,20,3,1,8,7,0,2,2,6,14,4,9,4,5],[401923260,223,"2026-11-06","Florida Atlantic","Wright State",40,25,4,1,3,1,0,3,0,6,12,4,6,9,9],[401909501,221,"2026-11-05","DePaul","South Florida",11,7,0,0,0,0,2,0,3,3,6,1,2,0,1],[401909771,220,"2026-11-02","Memphis","Iowa State",28,26,1,0,1,2,0,1,3,6,11,2,2,12,14],[401919803,223,"2026-11-02","Florida Atlantic","Long Island University",34,20,9,0,1,5,0,2,2,7,18,1,5,5,7],[401911707,227,"2026-11-02","Murray State","Tennessee State",28,22,5,0,2,1,1,4,2,8,16,1,3,5,5],[401906801,226,"2026-11-02","Oklahoma","East Texas A&M",33,14,10,5,0,2,3,0,3,4,10,1,2,5,10],[401916286,218,"2026-11-02","Indiana","Eastern Illinois",23,7,4,2,1,1,0,0,1,1,7,0,3,5,6],[401917173,219,"2026-11-02","Penn State","Canisius",20,14,15,6,0,1,1,1,1,5,8,0,0,4,5],[401921704,225,"2026-11-02","Gonzaga","Purdue",27,2,2,1,3,1,0,2,4,1,4,0,2,0,2],[401909500,221,"2026-11-02","DePaul","West Georgia",27,19,6,3,1,2,3,1,0,6,12,2,5,5,7],[401918986,220,"2026-11-07","Memphis","VCU",35,32,1,0,7,3,0,2,3,11,21,3,9,7,9],[401928788,225,"2026-11-07","Gonzaga","New Mexico State",30,22,5,2,0,3,0,1,1,8,10,4,6,2,4],[401918452,223,"2026-11-11","Florida Atlantic","William & Mary",38,21,7,1,3,0,0,6,4,5,11,4,10,7,8],[401920379,228,"2026-11-13","Virginia Tech","Mount St. Mary's",33,18,3,0,8,2,0,5,2,6,14,2,7,4,6],[401927380,227,"2026-11-13","Murray State","Texas Southern",31,14,8,1,5,1,0,3,0,2,16,1,5,9,10],[401925077,227,"2026-11-07","Murray State","Northwestern State",33,17,4,1,3,1,0,1,4,4,16,0,8,9,11],[401906804,226,"2026-11-13","Oklahoma","Fairleigh Dickinson",27,14,8,2,2,2,1,1,3,4,8,2,4,4,4],[401920378,228,"2026-11-10","Virginia Tech","Iowa",33,32,4,0,4,1,0,0,5,9,16,3,5,11,11],[401918987,220,"2026-11-10","Memphis","Vanderbilt",30,11,2,0,4,1,0,2,1,4,11,1,2,2,4],[401925685,227,"2026-11-10","Murray State","Alcorn State",28,29,5,1,5,1,1,4,1,9,14,2,6,9,10],[401917176,219,"2026-11-12","Penn State","Mercyhurst",31,20,15,3,1,0,1,3,2,7,8,0,0,6,11],[401909718,218,"2026-11-09","Indiana","Syracuse",31,20,3,0,3,1,0,1,3,4,12,2,8,10,10],[401909503,221,"2026-11-13","DePaul","Northwestern",12,6,6,1,0,1,3,1,5,2,2,1,1,1,2],[401909707,219,"2026-11-08","Penn State","Pittsburgh",23,16,13,5,1,1,0,4,3,3,8,1,1,9,10],[401916288,218,"2026-11-12","Indiana","Tennessee Tech",27,4,4,0,2,0,0,2,2,1,4,1,2,1,2],[401909502,221,"2026-11-09","DePaul","Alabama A&M",15,7,4,0,3,1,1,2,1,1,6,0,3,5,5],[401921689,225,"2026-11-14","Gonzaga","LSU",32,14,2,1,0,0,1,0,1,6,13,2,4,0,0],[401906803,226,"2026-11-09","Oklahoma","North Alabama",33,10,6,1,1,2,1,0,3,3,6,1,4,3,4],[401922212,223,"2026-11-18","Florida Atlantic","Florida Gulf Coast",33,21,2,0,2,1,0,1,1,6,11,3,7,6,6],[401906805,226,"2026-11-18","Oklahoma","Campbell",33,10,6,2,1,1,0,0,1,4,11,1,4,1,2],[401918959,227,"2026-11-19","Murray State","NC State",36,23,4,0,5,1,1,3,1,8,15,0,5,7,11],[401917181,219,"2026-11-18","Penn State","IU Indianapolis",35,21,16,5,4,1,0,1,3,7,11,0,2,7,13],[401911240,228,"2026-11-16","Virginia Tech","Richmond",34,15,3,0,7,0,0,2,3,6,15,2,6,1,1],[401916289,218,"2026-11-17","Indiana","Arkansas",34,18,7,1,2,0,0,1,2,3,7,2,5,10,11],[401921692,227,"2026-11-20","Murray State","Wisconsin",34,26,5,0,4,0,0,1,1,7,21,1,6,11,12],[401909504,221,"2026-11-17","DePaul","Maryland Eastern Shore",14,11,6,1,0,0,3,2,2,3,5,0,1,5,5],[401927381,227,"2026-11-17","Murray State","Hofstra",34,30,10,5,4,2,0,4,2,5,17,2,8,18,22],[401916290,218,"2026-11-20","Indiana","Kentucky",34,15,4,2,0,0,0,0,1,2,6,2,6,9,9],[401925879,225,"2026-11-17","Gonzaga","Montana State",23,3,2,0,1,0,1,1,1,1,2,0,0,1,2],[401918949,220,"2026-11-15","Memphis","Louisville",32,24,5,1,10,4,0,1,2,8,16,1,4,7,7],[401920380,228,"2026-11-20","Virginia Tech","Northwestern",25,19,2,0,3,0,0,0,0,7,14,5,8,0,0],[401917175,219,"2026-11-15","Penn State","New Haven",30,14,10,1,3,0,1,3,1,3,4,0,0,8,8],[401918988,220,"2026-11-22","Memphis","Evansville",33,13,4,0,3,2,0,1,2,4,9,1,4,4,4],[401920381,228,"2026-11-22","Virginia Tech","Oklahoma State",32,24,5,1,2,1,0,4,0,8,13,4,7,4,5],[401920540,225,"2026-11-26","Gonzaga","Baylor",28,8,3,0,0,1,2,4,2,2,4,1,2,3,3],[401906807,226,"2026-11-26","Oklahoma","Purdue",24,6,3,2,0,1,0,1,1,2,6,0,1,2,2],[401917182,220,"2026-11-25","Memphis","Penn State",34,32,2,0,9,2,0,2,2,12,15,6,8,2,5],[401917182,219,"2026-11-25","Penn State","Memphis",37,19,11,6,3,1,2,2,2,6,11,1,1,6,10],[401923262,223,"2026-11-24","Florida Atlantic","Mercer",37,22,3,0,3,1,0,1,3,5,13,1,7,11,14],[401909800,225,"2026-11-24","Gonzaga","Kansas State",23,15,4,2,2,1,3,1,1,6,12,2,7,1,1],[401906806,226,"2026-11-24","Oklahoma","Pittsburgh",24,2,2,1,2,0,0,1,2,0,3,0,2,2,3],[401916291,218,"2026-11-24","Indiana","Jacksonville",32,13,4,0,4,0,0,1,0,2,8,2,7,7,9],[401909506,221,"2026-11-26","DePaul","Pittsburgh",25,19,9,3,1,0,2,1,3,7,11,1,3,4,5],[401909505,221,"2026-11-24","DePaul","Purdue",12,2,3,1,0,0,0,0,3,1,1,0,0,0,0],[401911030,218,"2026-11-27","Indiana","Bowling Green",18,9,1,0,1,0,0,0,3,3,5,3,5,0,0],[401929288,220,"2026-11-27","Memphis","Wake Forest",37,24,2,1,6,2,0,6,4,6,11,1,5,11,12],[401929289,219,"2026-11-27","Penn State","Mississippi State",28,15,17,4,4,0,0,3,3,3,9,2,3,7,8],[401920544,225,"2026-11-27","Gonzaga","Creighton",23,4,7,2,0,0,0,0,3,1,5,0,3,2,3],[401923263,223,"2026-11-29","Florida Atlantic","Davidson",37,39,3,0,4,4,0,1,1,13,20,6,9,7,8],[401927383,227,"2026-11-30","Murray State","Washington State",34,17,6,2,1,0,0,3,3,6,20,2,10,3,3],[401921873,218,"2026-12-01","Indiana","Rutgers",28,7,2,0,1,0,0,2,1,3,10,1,7,0,0],[401920382,228,"2026-11-27","Virginia Tech","Old Dominion",34,15,4,0,3,4,0,3,2,4,12,3,7,4,5],[401911189,220,"2026-11-29","Memphis","Dayton",38,21,3,1,5,2,0,8,5,9,18,0,3,3,3],[401917178,219,"2026-12-01","Penn State","UAlbany",23,12,13,1,3,1,0,2,3,4,7,0,2,4,5],[401920383,228,"2026-12-01","Virginia Tech","Ole Miss",28,20,3,0,3,3,0,3,4,6,14,2,7,6,8],[401909507,221,"2026-12-01","DePaul","North Alabama",26,16,5,3,1,2,4,0,3,7,8,0,0,2,2],[401918989,220,"2026-12-02","Memphis","Jackson State",28,15,2,1,7,1,0,3,2,6,8,3,5,0,0],[401919738,227,"2026-12-02","Murray State","Chicago State",29,16,7,2,4,5,0,4,1,2,11,1,4,11,13],[401923264,223,"2026-12-02","Florida Atlantic","Florida International",38,18,11,1,6,1,0,2,2,5,12,3,5,5,7],[401906808,226,"2026-12-01","Oklahoma","Syracuse",36,21,9,3,1,2,1,1,3,6,11,1,2,8,10],[401916292,218,"2026-12-03","Indiana","Western Illinois",25,8,1,0,2,1,0,0,1,2,5,2,4,2,3],[401906810,226,"2026-12-07","Oklahoma","Alabama State",21,14,2,1,1,1,0,1,1,3,5,0,1,8,8],[401911402,220,"2026-12-11","Memphis","Grand Canyon",43,25,11,3,4,1,0,3,4,7,20,0,7,11,13],[401923265,223,"2026-12-09","Florida Atlantic","Barry",26,18,10,3,4,0,0,3,0,6,19,3,10,3,3],[401921882,218,"2026-12-07","Indiana","Iowa",30,24,2,0,1,0,0,1,2,8,12,5,9,3,4],[401927384,227,"2026-12-09","Murray State","Arkansas-Pine Bluff",27,33,5,3,5,2,0,0,1,12,15,3,4,6,6],[401920385,228,"2026-12-10","Virginia Tech","Maryland Eastern Shore",30,17,2,1,10,3,0,3,3,6,9,4,6,1,1],[401920311,227,"2026-12-06","Murray State","Georgia Tech",34,34,4,0,2,0,0,4,1,9,18,4,9,12,14],[401926138,225,"2026-12-05","Gonzaga","UCLA",33,13,3,0,0,0,0,2,2,4,8,2,5,3,3],[401929188,225,"2026-12-09","Gonzaga","Incarnate Word",29,16,4,0,0,1,0,0,2,4,7,4,5,4,7],[401909754,220,"2026-12-05","Memphis","Baylor",35,13,7,2,7,3,0,5,3,4,12,0,6,5,5],[401920384,228,"2026-12-05","Virginia Tech","West Virginia",29,12,3,0,2,4,1,2,2,1,9,0,3,10,10],[401911265,223,"2026-12-05","Florida Atlantic","St. Bonaventure",32,10,3,2,2,2,0,4,4,1,9,1,6,7,8],[401909508,221,"2026-12-05","DePaul","SMU",25,9,6,0,0,1,5,2,2,3,6,1,4,2,2],[401909509,221,"2026-12-08","DePaul","Maine",20,10,10,7,0,1,0,1,1,3,7,1,2,3,7],[401921884,219,"2026-12-08","Penn State","Nebraska",23,11,4,1,0,0,0,1,0,4,6,0,1,3,5],[401906809,226,"2026-12-05","Oklahoma","Arizona State",24,5,4,1,0,0,0,2,1,2,4,0,2,1,1]];
+const BAKED_LOG_KEYS = ['event_id','player_id','game_date','team','opponent','min','pts','reb','oreb','ast','stl','blk','tov','pf','fgm','fga','tpm','tpa','ftm','fta'];
 let gameLogs = [];
+function mergeBakedGameLogs(all){
+  // Stored box scores for newly added prospects ship with the site, so their Game Log shows before the owner sync has saved them.
+  const have = new Set(all.map(l => l.player_id + ':' + String(l.game_date).slice(0, 10)));
+  BAKED_GAME_LOGS.forEach(r => { const o = {}; BAKED_LOG_KEYS.forEach((k, i) => { o[k] = r[i]; }); if(!have.has(o.player_id + ':' + o.game_date)) all.push(o); });
+  return all;
+}
 async function loadGameLogs(){
   try{
     let all = [], from = 0;
     for(;;){
       const { data, error } = await sb.from('game_logs').select('*').order('game_date').order('event_id').order('player_id').range(from, from + 999);
-      if(error){ console.warn('game_logs unavailable (run game_logs.sql):', error.message || error); return; }
+      if(error){ console.warn('game_logs unavailable (run game_logs.sql):', error.message || error); gameLogs = mergeBakedGameLogs([]); applyGameLogsToPlayers(); return; }
       all = all.concat(data || []);
       if(!data || data.length < 1000) break;
       from += 1000;
     }
-    gameLogs = all;
+    gameLogs = mergeBakedGameLogs(all);
     applyGameLogsToPlayers();
   }catch(e){ console.warn('Could not load game logs', e); }
 }
@@ -6659,10 +6915,14 @@ function mkToggleNote(btn){
   row.style.display = open ? '' : 'none';
   btn.textContent = open ? 'Note \u25B4' : 'Note \u25BE';
 }
+function mkTeamCell(team){
+  const t = String(team || ''), name = t.split(' (from')[0].trim(), m = t.match(/\(from ([^)]+)\)/);
+  return `<div class="tm-cell">${nbaTeamBadge(t)}<span class="tm-txt"><span class="tm-name">${name}</span>${m ? `<span class="tm-via" title="Traded pick: ${name} hold this pick from ${m[1]}"><b class="tm-trade">Trade</b>from ${m[1]}</span>` : ''}</span></div>`;
+}
 function mockPicksTableHtml(picksData){
   return `<div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
       <table class="rank-table" style="min-width:560px;">
-        <thead><tr><th>Pick</th><th>Team</th><th>Prospect</th><th>Pos</th><th>School</th></tr></thead>
+        <thead><tr><th>Pick</th><th>Team</th><th>Prospect</th><th class="hide-m">Pos</th><th class="hide-m">School</th></tr></thead>
         <tbody>
           ${picksData.map(p => {
             const pl = players.find(x => x.id === p.playerId);
@@ -6670,10 +6930,10 @@ function mockPicksTableHtml(picksData){
             return `
             <tr ${pl ? `onclick="showPlayerQuickView(${pl.id})" style="cursor:pointer;"` : ''}>
               <td class="rknum">${p.pick}</td>
-              <td class="school">${nbaTeamBadge(p.team)}${p.team}</td>
-              <td class="pname">${pl ? `<span class="rank-avatar">${playerAvatarHTML(pl.name)}</span>` : ''}${mkEsc(p.playerName)}${p.automated ? ' <span style="color:var(--paper-dim); font-size:.7rem;">(auto)</span>' : ''}${note ? `<button class="mk-note-btn" onclick="event.stopPropagation(); mkToggleNote(this)">Note \u25BE</button>` : ''}</td>
-              <td>${pl ? pl.pos : ''}</td>
-              <td class="school">${pl ? `${schoolBadge(pl.school)}${pl.school}` : ''}</td>
+              <td class="school">${mkTeamCell(p.team)}</td>
+              <td class="pname"><div class="pn-in">${pl ? `<span class="rank-avatar">${playerAvatarHTML(pl.name)}</span>` : ''}<span class="pn-txt"><span>${mkEsc(p.playerName)}${p.automated ? ' <span style="color:var(--paper-dim); font-size:.7rem;">(auto)</span>' : ''}${note ? `<button class="mk-note-btn" onclick="event.stopPropagation(); mkToggleNote(this)">Note \u25BE</button>` : ''}</span>${pl ? `<span class="pn-sub">${pl.pos} \u00B7 ${pl.school}</span>` : ''}</span></div></td>
+              <td class="hide-m">${pl ? pl.pos : ''}</td>
+              <td class="school hide-m">${pl ? `${schoolBadge(pl.school)}${pl.school}` : ''}</td>
             </tr>${note ? `<tr class="mk-note-row" style="display:none;"><td colspan="5"><div class="mk-note-text">${mkEsc(note).replace(/\n/g, '<br>')}</div></td></tr>` : ''}`;
           }).join("")}
         </tbody>
@@ -6690,7 +6950,10 @@ function viewSavedMockDraft(picksData){
     <div class="modal-box profile-modal-box" style="max-width:700px;">
       <button class="modal-close" onclick="document.getElementById('mockOverviewModal').remove()">&times;</button>
       <h2 style="margin-bottom:12px;">Completed Mock Draft</h2>
-      <button class="btn btn-solid" id="mockDlBtn" style="margin-bottom:16px;" onclick="downloadSavedMockImage()">Download as Image</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+        <button class="btn btn-solid" id="mockDlBtn" onclick="downloadSavedMockImage()">Download as Image</button>
+        <button class="btn btn-ghost" onclick="showDepthChartPopup(savedMockViewing)">Depth Charts</button>
+      </div>
       ${mockPicksTableHtml(picksData)}
     </div>`;
   document.body.appendChild(overlay);
@@ -6742,12 +7005,12 @@ function showCustomBoardPopup(boardOrder, titleText){
       ${rows.length ? `
       <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
       <table class="rank-table" style="min-width:560px;">
-        <thead><tr><th>Rk</th><th>Prospect</th><th>Pos</th><th>School</th><th>Class</th></tr></thead>
+        <thead><tr><th>Rk</th><th>Prospect</th><th class="hide-m">Pos</th><th class="hide-m">School</th><th class="hide-m">Class</th></tr></thead>
         <tbody>
           ${rows.map((pl, i) => `
             <tr onclick="showPlayerQuickView(${pl.id})" style="cursor:pointer;">
               <td class="rknum">${i+1}</td>
-              <td class="pname"><span class="rank-avatar">${playerAvatarHTML(pl.name)}</span>${pl.name}</td>
+              <td class="pname"><div class="pn-in"><span class="rank-avatar">${playerAvatarHTML(pl.name)}</span>${pl.name}</div></td>
               <td>${pl.pos}</td>
               <td class="school">${schoolBadge(pl.school)}${pl.school}</td>
               <td class="school">${pl.cls}</td>
@@ -7135,7 +7398,7 @@ async function renderConsensusBoardPanel(){
           ${consensusEntries.map((entry, i) => `
             <tr class="cons-row" id="consRow-${entry.p.id}" onclick="openProfile(${players.indexOf(entry.p)})" style="cursor:pointer;">
               <td class="rknum">${i+1}</td>
-              <td class="pname"><span class="rank-avatar">${playerAvatarHTML(entry.p.name)}</span>${entry.p.name}</td>
+              <td class="pname"><div class="pn-in"><span class="rank-avatar">${playerAvatarHTML(entry.p.name)}</span>${entry.p.name}</div></td>
               <td class="cons-hide-m">${entry.p.pos}</td>
               <td class="school">${schoolBadge(entry.p.school)}${entry.p.school}</td>
               <td class="school cons-hide-m">${entry.p.cls}</td>
@@ -7597,7 +7860,7 @@ function renderCustomMockDraft(){
     return `
     <tr>
       <td class="rknum">${i+1}</td>
-      <td class="pname">${nbaTeamBadge(team)}${team} ${mockTradedPickNums().has(i + 1) ? '<span class="mock-pick-tr">TRADE</span>' : ''}${moveIndicator}${(() => { const r = nbaStandingsInfo && nbaStandingsInfo.records[getPickOriginalTeam(team)]; return r ? `<span class="mock-rec">${r[0]}-${r[1]}</span>` : ''; })()}</td>
+      <td class="pname"><div class="pn-in">${nbaTeamBadge(team)}${team} ${mockTradedPickNums().has(i + 1) ? '<span class="mock-pick-tr">TRADE</span>' : ''}${moveIndicator}${(() => { const r = nbaStandingsInfo && nbaStandingsInfo.records[getPickOriginalTeam(team)]; return r ? `<span class="mock-rec">${r[0]}-${r[1]}</span>` : ''; })()}</div></td>
       <td style="text-align:right; white-space:nowrap;">
         ${isRound2 ? '' : `
         <button class="mock-reorder-btn" onclick="moveMockPick(${i}, -1)" ${i===0?'disabled':''}>↑</button>
@@ -7913,7 +8176,7 @@ function renderCoopDraftUI(room){
   document.getElementById('mockAvailablePlayers').innerHTML = sourcePlayers.map((p, i) => `
     <tr>
       <td class="rknum">${i+1}</td>
-      <td class="pname" style="cursor:pointer;" onclick="showPlayerQuickView(${p.id})"><span class="rank-avatar">${playerAvatarHTML(p.name)}</span><span class="quick-view-name">${p.name}</span> <span style="color:var(--paper-dim); font-size:.75rem;">${schoolBadge(p.school)}${p.school} · ${p.pos}</span></td>
+      <td class="pname" style="cursor:pointer;" onclick="showPlayerQuickView(${p.id})"><div class="pn-in"><span class="rank-avatar">${playerAvatarHTML(p.name)}</span><span class="quick-view-name">${p.name}</span> <span style="color:var(--paper-dim); font-size:.75rem;">${schoolBadge(p.school)}${p.school} · ${p.pos}</span></div></td>
       <td style="text-align:right;">${canPickNow ? `<button class="btn btn-solid" onclick="makeCoopPick(${p.id})">Select</button>` : ''}</td>
     </tr>`).join("");
 
@@ -8404,7 +8667,12 @@ const DEPTH_COLS = [
 function depthKey(o){ return o.rookie ? 'p'+o.id : 'n:'+o.n; }
 function mockPicksForTeam(teamName){
   let list = [];
-  if(typeof coopCurrentRoom !== 'undefined' && coopCurrentRoom && Array.isArray(coopCurrentRoom.picks_made) && coopCurrentRoom.picks_made.length){
+  if(depthSavedPicks){
+    list = depthSavedPicks.map(p => {
+      const pl = players.find(x => x.id === p.playerId) || players.find(x => x.name === p.playerName);
+      return pl ? { pick: p.pick, team: p.team, player: pl } : null;
+    }).filter(Boolean);
+  } else if(typeof coopCurrentRoom !== 'undefined' && coopCurrentRoom && Array.isArray(coopCurrentRoom.picks_made) && coopCurrentRoom.picks_made.length){
     list = coopCurrentRoom.picks_made.map(p => {
       const pl = players.find(x => x.id === p.playerId) || players.find(x => x.name === p.playerName);
       return pl ? { pick: p.pick, team: p.team, player: pl } : null;
@@ -8447,36 +8715,130 @@ function getDepthState(teamName){
   return st;
 }
 function depthTeamName(){
-  const visiblePicks = getVisiblePickOrder();
-  const teamRaw = draftSimActive ? visiblePicks[draftSimPickIndex] : visiblePicks[0];
+  const visiblePicks = depthOrder();
+  const teamRaw = (draftSimActive && !depthSavedPicks) ? visiblePicks[draftSimPickIndex] : visiblePicks[0];
   return teamRaw.split(" (from")[0].trim();
 }
+let depthSavedPicks = null; // set when the depth chart is opened for a saved (finished) mock draft
+function depthOrder(){ return depthSavedPicks ? depthSavedPicks.map(p => p.team) : depthOrder(); }
 let depthViewIdx = null; // null = follow the pick currently on the clock; otherwise an index into the pick order
 function depthDefaultIdx(){
-  const n = getVisiblePickOrder().length;
-  return Math.max(0, Math.min(n - 1, draftSimActive ? draftSimPickIndex : 0));
+  const n = depthOrder().length;
+  return Math.max(0, Math.min(n - 1, (draftSimActive && !depthSavedPicks) ? draftSimPickIndex : 0));
 }
 function depthPickIdx(){
-  const n = getVisiblePickOrder().length;
+  const n = depthOrder().length;
   return depthViewIdx === null ? depthDefaultIdx() : Math.max(0, Math.min(n - 1, depthViewIdx));
 }
-function curDepthTeam(){ return getVisiblePickOrder()[depthPickIdx()].split(" (from")[0].trim(); }
+function curDepthTeam(){ return depthOrder()[depthPickIdx()].split(" (from")[0].trim(); }
 function depthFlip(d){
-  const n = getVisiblePickOrder().length;
+  const n = depthOrder().length;
   depthViewIdx = (depthPickIdx() + d + n) % n;
   renderDepthChart();
 }
 function depthSetPick(i){ depthViewIdx = (i === '' || i === null) ? null : parseInt(i, 10); renderDepthChart(); }
-function showDepthChartPopup(){
+function showDepthChartPopup(saved){
+  const had = !!depthSavedPicks;
+  depthSavedPicks = Array.isArray(saved) ? saved : null;
+  if(depthSavedPicks || had) depthEdits = {};
   depthViewIdx = null;
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay open';
   overlay.id = 'depthChartModal';
   overlay.innerHTML = `<div class="modal-box profile-modal-box" id="depthChartBox" style="max-width:1280px; width:94vw; position:relative;"></div>`;
   document.body.appendChild(overlay);
+  try{ bringModalToFront(overlay); }catch(e){}
   depthEditMode = false;
   renderDepthChart();
 }
+
+/* ===== NBA headshots (ESPN, loaded at runtime and cached) + half-court depth chart ===== */
+let nbaHeadshots = null, nbaHeadshotsLoading = false;
+function nbaFaceKey(n){ return (typeof tradeNameKey === 'function') ? tradeNameKey(n) : String(n).toLowerCase(); }
+function loadNbaHeadshots(){
+  if(nbaHeadshots || nbaHeadshotsLoading) return;
+  try{
+    const c = JSON.parse(localStorage.getItem('dd_nba_heads_v1') || 'null');
+    if(c && c.m && Date.now() - c.t < 6 * 864e5){ nbaHeadshots = c.m; return; }
+  }catch(e){}
+  nbaHeadshotsLoading = true;
+  const base = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams';
+  fetch(base).then(r => r.json()).then(j => {
+    const teams = ((((j.sports || [])[0] || {}).leagues || [])[0] || {}).teams || [];
+    return Promise.all(teams.map(t => fetch(base + '/' + t.team.id + '/roster').then(r => r.json()).catch(() => ({}))));
+  }).then(all => {
+    const m = {};
+    all.forEach(j => (j.athletes || []).forEach(a => { if(a.fullName && a.headshot && a.headshot.href) m[nbaFaceKey(a.fullName)] = a.headshot.href; }));
+    if(Object.keys(m).length > 50){
+      nbaHeadshots = m;
+      try{ localStorage.setItem('dd_nba_heads_v1', JSON.stringify({ t: Date.now(), m })); }catch(e){}
+      if(document.getElementById('depthChartBox') && !depthEditMode) renderDepthChart();
+    }
+  }).catch(() => {}).finally(() => { nbaHeadshotsLoading = false; });
+}
+function nbaFaceHTML(it){
+  if(it.rookie) return playerAvatarHTML(it.n);
+  const url = nbaHeadshots && nbaHeadshots[nbaFaceKey(it.n)];
+  const ini = `<div class="initials">${initials(it.n)}</div>`;
+  if(!url) return ini;
+  return `<img src="${url}" alt="${it.n.replace(/"/g,'&quot;')}" loading="lazy" draggable="false" onerror="this.outerHTML=this.dataset.fb" data-fb="${ini.replace(/"/g,'&quot;')}">`;
+}
+const COURT_SPOTS = { PG:[50,50], SG:[14,43], SF:[86,43], PF:[79,10], C:[47,12] };
+function courtLinesSVG(){
+  return `<svg class="court-lines" viewBox="0 0 1000 1010" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="cfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a05f"/><stop offset=".6" stop-color="#b98a4e"/><stop offset="1" stop-color="#a87b43"/></linearGradient>
+      <pattern id="cwood" width="60" height="1010" patternUnits="userSpaceOnUse"><rect width="60" height="1010" fill="none"/><path d="M0 0V1010" stroke="rgba(60,35,10,.13)" stroke-width="2"/></pattern>
+    </defs>
+    <rect width="1000" height="1010" fill="url(#cfloor)"/><rect width="1000" height="1010" fill="url(#cwood)"/>
+    <rect x="345" y="30" width="310" height="300" fill="#d9622b" fill-opacity=".92"/>
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round">
+      <rect x="40" y="30" width="920" height="940" stroke-opacity=".0"/>
+      <path d="M40 30 H960"/>
+      <path d="M345 30 V330 H655 V30"/>
+      <path d="M425 30 V330 M575 30 V330" stroke-opacity=".0"/>
+      <path d="M385 330 A115 115 0 0 0 615 330" stroke-dasharray="14 12" stroke-opacity=".9"/>
+      <path d="M385 330 A115 115 0 0 1 615 330"/>
+      <path d="M70 30 V245 A475 475 0 0 0 930 245 V30"/>
+      <path d="M440 105 A60 60 0 0 0 560 105" />
+      <path d="M440 30 V105 M560 30 V105" stroke-opacity=".0"/>
+      <path d="M450 62 H550" stroke-width="8"/>
+      <circle cx="500" cy="80" r="14" stroke="#ff7a1a" stroke-width="6"/>
+      <path d="M0 900 H1000"/>
+      <circle cx="500" cy="900" r="125"/>
+      <circle cx="500" cy="900" r="50" stroke-opacity=".5"/>
+    </g>
+    <g stroke="#fff" stroke-width="4" stroke-opacity=".9"><path d="M345 120 h-18 M345 165 h-18 M345 210 h-18 M345 255 h-18 M655 120 h18 M655 165 h18 M655 210 h18 M655 255 h18"/></g>
+    <rect x="0" y="900" width="1000" height="110" fill="#1b1209" fill-opacity=".38"/>
+  </svg>`;
+}
+function courtNodeHTML(P, list, team){
+  const [x, y] = COURT_SPOTS[P];
+  const inj = (NBA_DEPTH_INJ && NBA_DEPTH_INJ[team]) || {};
+  const injTag = n => { const s = null; return s ? `<span class="inj inj-${s}" title="${s==='O'?'Out':s==='Q'?'Questionable':'Doubtful'}">${s}</span>` : ''; };
+  if(!list.length) return `<div class="court-node" style="left:${x}%; top:${y}%;"><div class="court-face"><div class="cf-in"><div class="initials">?</div></div><span class="cf-pos">${P}</span></div><div class="court-empty">Open</div></div>`;
+  const [a, ...rest] = list;
+  return `<div class="court-node" style="left:${x}%; top:${y}%;">
+    <div class="court-face ${a.rookie ? 'rk' : ''}"><div class="cf-in">${nbaFaceHTML(a)}</div><span class="cf-pos">${P}</span></div>
+    <div class="court-name">${a.n}${injTag(a.n)}</div>
+    ${rest.length ? `<div class="court-bk">${rest.map((r, i) => `<div><b>${i + 2}</b>${r.n}${r.rookie ? ' (R)' : ''} ${injTag(r.n)}</div>`).join('')}</div>` : ''}
+  </div>`;
+}
+function courtHTML(teamName, st){
+  const POS = ['PG','SG','SF','PF','C'];
+  const all = [...st.cols.starters, ...st.cols.second, ...st.cols.third];
+  const by = {}; POS.forEach(p => by[p] = []);
+  all.forEach(it => { const p = String(it.pos || 'SF').split('/')[0]; (by[p] || by.SF).push(it); });
+  const extra = (label, l) => l.length ? `<div class="court-extra"><span class="lbl">${label}</span>${l.map(x => `<span class="chip">${x.n}</span>`).join('')}</div>` : '';
+  loadNbaHeadshots();
+  return `<div class="court-wrap"><div class="court">${courtLinesSVG()}
+      <img class="court-logo" src="${getNbaLogoUrl(teamName)}" alt="${teamName} logo">
+      ${POS.map(p => courtNodeHTML(p, by[p], teamName)).join('')}
+    </div></div>
+    <p class="court-note">The face is the starter at each spot. Numbers show who is next up.</p>
+    ${extra('Two-way', st.cols.twoway)}${extra('Off the team', st.cols.off)}`;
+}
+
 function renderDepthChart(){
   const box = document.getElementById('depthChartBox');
   if(!box) return;
@@ -8515,9 +8877,9 @@ function renderDepthChart(){
     <div class="depth-top">
       <div class="depth-flip">
         <button class="depth-flip-btn" title="Previous pick" onclick="depthFlip(-1)">&#9664;</button>
-        <select class="depth-flip-select" onchange="depthSetPick(this.value)">${getVisiblePickOrder().map((t,i) => `<option value="${i}" ${i===pickIdx?'selected':''}>#${i+1} ${t.split(" (from")[0].trim()}${i===depthDefaultIdx()?' (on the clock)':''}</option>`).join('')}</select>
+        <select class="depth-flip-select" onchange="depthSetPick(this.value)">${depthOrder().map((t,i) => `<option value="${i}" ${i===pickIdx?'selected':''}>#${i+1} ${t.split(" (from")[0].trim()}${(i===depthDefaultIdx() && !depthSavedPicks)?' (on the clock)':''}</option>`).join('')}</select>
         <button class="depth-flip-btn" title="Next pick" onclick="depthFlip(1)">&#9654;</button>
-        <button class="depth-reset depth-clock-btn" style="visibility:${pickIdx!==depthDefaultIdx()?'visible':'hidden'}" onclick="depthSetPick(null)">On the clock</button>
+        <button class="depth-reset depth-clock-btn" style="visibility:${(pickIdx!==depthDefaultIdx() && !depthSavedPicks)?'visible':'hidden'}" onclick="depthSetPick(null)">On the clock</button>
       </div>
       <h2 class="depth-title">${nbaTeamBadge(teamName)}${teamName} Depth Chart<span class="depth-title-pick">Pick #${pickIdx+1}</span></h2>
       <div class="depth-tools">
@@ -8531,7 +8893,7 @@ function renderDepthChart(){
       <div class="depth-col-head"><span>Drafted This Mock</span><span class="depth-count">${picksList.length}</span></div>
       <div class="depth-picks-row">${picksList.length ? picksList.map(r => `<div class="depth-pick-card"><span class="depth-avatar">${playerAvatarHTML(r.player.name)}</span><div class="depth-player-body"><div class="depth-player-name">${r.player.name}</div><div class="depth-player-pos">${r.player.pos} &middot; Pick #${r.pick}</div></div></div>`).join('') : '<div class="depth-empty">No picks yet. Players this team drafts will show up here.</div>'}</div>
     </div>
-    <div class="depth-columns">${DEPTH_COLS.map(c => colHTML(c[0], c[0]==='rookies' ? 'Rookies' : c[1])).join('')}</div>`;
+    ${ed ? `<div class="depth-columns">${DEPTH_COLS.map(c => colHTML(c[0], c[0]==='rookies' ? 'Rookies' : c[1])).join('')}</div>` : courtHTML(teamName, st)}`;
 }
 function resetDepthChart(){
   delete depthEdits[curDepthTeam()];
@@ -8718,6 +9080,7 @@ function showMockPicksOverview(isFinished){
       <div style="display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;">
         ${isFinished ? `<button class="btn btn-solid" onclick="saveMockDraft()">Save to My Profile</button>` : ''}
         ${n ? `<button class="btn ${isFinished ? 'btn-ghost' : 'btn-solid'}" id="mockDlBtn" onclick="downloadMockDraft()">Download as Image</button>` : ''}
+        ${isFinished && n ? `<button class="btn btn-ghost" onclick="showDepthChartPopup()">Depth Charts</button>` : ''}
         ${isFinished ? `<button class="btn btn-ghost" onclick="resetMockDraft()">Reset</button>` : ''}
       </div>
       <div id="mockDraftSaveMsg" class="modal-msg"></div>
@@ -10205,7 +10568,7 @@ async function previewShaanJulianAverage(){
             ${entries.slice(0, 30).map((e,i) => `
               <tr>
                 <td class="rknum">${i+1}</td>
-                <td class="pname">${e.p.name}</td>
+                <td class="pname"><div class="pn-in">${e.p.name}</div></td>
                 <td>#${e.p.rk}</td>
                 <td>${e.r1 ?? '—'}</td>
                 <td>${e.r2 ?? '—'}</td>
@@ -10399,7 +10762,7 @@ function compareBoardSnap(ri, i){
   overlay.innerHTML = `<div class="modal-box profile-modal-box" style="max-width:700px;">
     <button class="modal-close" onclick="document.getElementById('customBoardPopupModal').remove()">&times;</button>
     <h2 style="margin-bottom:6px;">Changes</h2><p class="profile-empty" style="margin:0 0 14px;">${f(prev.created_at)} board vs ${f(cur.created_at)} board.</p>
-    ${rows.length ? `<div style="overflow-x:auto;"><table class="rank-table" style="min-width:420px;"><thead><tr><th>Prospect</th><th>Was</th><th>Now</th><th>Move</th></tr></thead><tbody>${rows.slice(0, 40).map(r => `<tr onclick="showPlayerQuickView(${r.pl.id})" style="cursor:pointer;"><td class="pname">${r.pl.name}</td><td>${r.prev ? '#' + r.prev : '–'}</td><td>${r.rk ? '#' + r.rk : '–'}</td><td class="${r.cls}">${r.txt}</td></tr>`).join('')}</tbody></table></div>` : '<p class="profile-empty">These two boards are identical.</p>'}
+    ${rows.length ? `<div style="overflow-x:auto;"><table class="rank-table" style="min-width:420px;"><thead><tr><th>Prospect</th><th>Was</th><th>Now</th><th>Move</th></tr></thead><tbody>${rows.slice(0, 40).map(r => `<tr onclick="showPlayerQuickView(${r.pl.id})" style="cursor:pointer;"><td class="pname"><div class="pn-in">${r.pl.name}</div></td><td>${r.prev ? '#' + r.prev : '–'}</td><td>${r.rk ? '#' + r.rk : '–'}</td><td class="${r.cls}">${r.txt}</td></tr>`).join('')}</tbody></table></div>` : '<p class="profile-empty">These two boards are identical.</p>'}
   </div>`;
   document.body.appendChild(overlay); bringModalToFront(overlay);
 }
@@ -11052,7 +11415,7 @@ const TEAM_PICK_NOTES = {
   "Hawks": {2027:{first:"Conditional (NOP/MIL): gets less favorable of NOP/MIL (Top-4 protected); own sent unprotected to San Antonio.", second:"Own sent to Dallas."}, 2028:{first:"Conditional Swap: more favorable of own pick and worse of UTH/CLE picks.", second:"Own sent to Brooklyn."}, 2029:{first:"Own + CLE (unprotected).", second:"Own sent to Charlotte/OKC."}, 2030:{first:"Own.", second:"NYK\'s pick; own sent to OKC."}, 2031:{first:"Own.", second:"Conditional swap right with Houston (protected 56-60); own sent to OKC."}, 2032:{first:"Own.", second:"Own sent to OKC."}, 2033:{first:"Own.", second:"SAC\'s pick + own."}},
   "Magic": {2027:{first:"Own.", second:"Traded: more favorable of BOS/ORL to UTH; worse to PHX."}, 2028:{first:"Traded: sent to Portland (via Memphis).", second:"LAL/WAS most favorable; own sent to Charlotte."}, 2029:{first:"Conditional Swap: Memphis has swap rights (Top-2 protected).", second:"Conditional: goes to MEM if 1st lands Top-2."}, 2030:{first:"Traded: sent to Memphis.", second:"MIL + own (right to swap for NOP)."}, 2031:{first:"Own.", second:"Conditional swap: more favorable of ORL/NOP; less favorable to OKC."}, 2032:{first:"Own.", second:"Own."}, 2033:{first:"Own.", second:"Own."}},
   "Wizards": {2027:{first:"Own (cannot be #1 overall).", second:"BRK/DAL (more favorable) + GOS/PHX (less favorable) + multi-team swap pool; own sent to NYK."}, 2028:{first:"Complex swap rights across MIL/POR/PHX/PHL/BRK depending on records.", second:"DEN\'s pick."}, 2029:{first:"Own + BOS/MIL/POR (2nd most favorable).", second:"Own."}, 2030:{first:"Swap rights (Phoenix), subject to further multi-team obligations with Memphis.", second:"PHX/POR (less favorable)."}, 2031:{first:"Own.", second:"IND/MIA (more favorable)."}, 2032:{first:"Own.", second:"MEM/PHL/UTH (most favorable)."}, 2033:{first:"Own.", second:"DAL + own."}},
-  "76ers": {2027:{first:"Own.", second:"Own + GSW/PHX (more favorable) + OKC/HOU/IND/MIA (most favorable); 2nd most favorable of pool goes to WAS."}, 2028:{first:"Conditional (BRK): sent to Brooklyn (Harden trade) if falls 1-8; stays with PHI if outside top 8.", second:"LAC\'s pick (received) + own + DET (protected 31-55)."}, 2029:{first:"Own (right to swap for LAC 1st, Top-3 protected).", second:"Own."}, 2030:{first:"Own.", second:"Own sent to NYK (via DAL) + less favorable of PHX/POR pool."}, 2031:{first:"Own.", second:"Own."}, 2032:{first:"Own.", second:"Less favorable of PHI/MEM."}, 2033:{first:"Own.", second:"Own."}},
+  "76ers": {2027:{first:"Own.", second:"Own + GSW/PHX (more favorable) + OKC/HOU/IND/MIA (most favorable); 2nd most favorable of pool goes to WAS."}, 2028:{first:"Conditional (BOS/LAC/SAN): own if it is 1-8 and LAC is 17-30; otherwise a swap pool with LAC/BOS/SAN where Boston can take the less favorable.", second:"Traded to Brooklyn if own is 1-8; plus DET (56-60) and the two least favorable of GSW/MIL/OKC."}, 2029:{first:"Own (right to swap for LAC 1st, Top-3 protected).", second:"Own."}, 2030:{first:"Own.", second:"Less favorable of (more favorable of PHX/POR) and WAS; DAL\'s 2nd goes to NYK."}, 2031:{first:"Traded: sent to Boston.", second:"Own."}, 2032:{first:"Own.", second:"Less favorable of PHL/MEM; MEM/PHL/UTH swap pool, most favorable to Memphis."}, 2033:{first:"Own.", second:"Own."}},
   "Celtics": {2027:{first:"Own.", second:"Traded: more favorable of BOS/ORL to UTH; less favorable to PHX."}, 2028:{first:"Conditional (LAC/PHI): receives LAC 1st (protected 1-16); can swap for LAC or PHI 1st (protected 9-30); SAS has top-1 swap rights on Boston\'s own pick.", second:"Traded: sent to New York (protected 31-45)."}, 2029:{first:"Traded: sent to Portland or Washington (most/least favorable to POR; 2nd most to WAS).", second:"Traded: sent completely to Oklahoma City."}, 2030:{first:"Own.", second:"Traded: sent to Brooklyn."}, 2031:{first:"Own + PHL (unprotected, Jaylen Brown trade).", second:"Conditional swap: less favorable of BOS/CLE to Boston; more favorable to UTH."}, 2032:{first:"Own.", second:"Own."}, 2033:{first:"Own.", second:"Own."}},
   "Knicks": {2027:{first:"Own.", second:"WAS + 3rd most favorable of OKC/HOU/IND/MIA; own sent to CHA."}, 2028:{first:"Traded: sent to Brooklyn (unprotected).", second:"Own."}, 2029:{first:"Traded: sent to Brooklyn (unprotected).", second:"Own sent to DET (conditional)."}, 2030:{first:"Own (right to swap with BRK).", second:"Own sent to DET."}, 2031:{first:"Traded: sent to Brooklyn (unprotected).", second:"Own."}, 2032:{first:"Own (right to swap with BRK).", second:"Own."}, 2033:{first:"Traded: sent to Brooklyn (unprotected).", second:"Own."}},
   "Raptors": {2027:{first:"Conditional swap (LAC): Clippers can swap own, OKC\'s, or DEN\'s pick (Top-5 protected) for Toronto\'s.", second:"Own."}, 2028:{first:"Own.", second:"Own."}, 2029:{first:"Own.", second:"Own."}, 2030:{first:"Own.", second:"Traded: sent to LA Clippers."}, 2031:{first:"Traded: sent to LA Clippers.", second:"Own."}, 2032:{first:"Own.", second:"Own."}, 2033:{first:"Own.", second:"Own."}},
@@ -11065,7 +11428,7 @@ const TEAM_PICK_NOTES = {
   "Clippers": {2027:{first:"Own (Oklahoma City holds swap rights).", second:"Traded: sent to Detroit."}, 2028:{first:"Traded: sent unprotected to Philadelphia (Harden trade).", second:"Traded: sent to Philadelphia."}, 2029:{first:"Forfeited: stripped by NBA; Philadelphia retains swap right.", second:"Own."}, 2030:{first:"Forfeited: stripped by NBA.", second:"Incoming: receives Toronto\'s 2nd."}, 2031:{first:"Forfeited: stripped by NBA + receives Toronto\'s 1st.", second:"Own."}, 2032:{first:"Forfeited: stripped by NBA.", second:"Own."}, 2033:{first:"Forfeited: stripped by NBA + receives Toronto\'s 1st.", second:"Incoming: receives Toronto\'s 2nd."}},
   "Warriors": {2027:{first:"Own.", second:"Traded: more favorable of GOS/PHX to PHL; other to WAS."}, 2028:{first:"Own.", second:"Traded: most favorable of GOS/MIL/OKC to BOS; others to PHL."}, 2029:{first:"Own.", second:"Traded: sent completely to Brooklyn."}, 2030:{first:"Conditional own: sent to Memphis if falls 21-30; top-20 protected.", second:"Traded: sent to Memphis if 1st doesn\'t convey."}, 2031:{first:"Own.", second:"Traded: more favorable of MIN/GOS to CHI; less to DET."}, 2032:{first:"Own.", second:"Conditional own: picks 31-50 owned; 51-60 to Memphis."}, 2033:{first:"Own.", second:"Own."}},
   "Kings": {2027:{first:"Own + SAN (protected 1-16).", second:"Traded: goes to OKC or Charlotte depending on San Antonio\'s pick."}, 2028:{first:"Own.", second:"Traded: sent to Portland."}, 2029:{first:"Own.", second:"Traded: sent to New York."}, 2030:{first:"Own.", second:"Traded: sent to San Antonio."}, 2031:{first:"Own (San Antonio holds swap rights) + MIN (via SAN).", second:"Traded: sent to Denver."}, 2032:{first:"Own.", second:"Traded: sent to Denver."}, 2033:{first:"Own.", second:"Own."}},
-  "Rockets": {2027:{first:"Own (right to swap for BRK) + PHX (via BRK).", second:"Conditional swap pool: complex tiered allocation between PHL/NOP/NYK/MIA."}, 2028:{first:"Own.", second:"Traded to Charlotte."}, 2029:{first:"Own/DAL/PHX allocation: two most favorable of HOU/DAL/PHX; remaining to Brooklyn.", second:"Traded to Memphis."}, 2030:{first:"Own.", second:"Conditional pool: most favorable of HOU/DEN/MIA to Memphis; others to OKC."}, 2031:{first:"Own.", second:"Conditional swap (ATL): less favorable of HOU (31-55) and ATL to OKC; 56-60 to BOS."}, 2032:{first:"Own.", second:"Traded to Phoenix or Chicago."}, 2033:{first:"Own.", second:"Traded to Charlotte."}},
+  "Rockets": {2027:{first:"Own (right to swap for BRK) + PHX (via BRK).", second:"Complex pool of HOU/OKC/IND/MIA 2nds: most favorable to PHL, 2nd to NOP, 3rd to NYK, rest to SAN/MIA; plus less favorable of POR/NOP if 56-60 (via POR to BOS)."}, 2028:{first:"Own.", second:"Traded to Charlotte."}, 2029:{first:"Own + DAL/PHX pool: Houston gets the two most favorable of HOU/DAL/PHX; the other goes to New Orleans.", second:"Traded to Memphis."}, 2030:{first:"Own.", second:"Conditional pool: most favorable of HOU/DEN/MIA to Memphis; others to OKC."}, 2031:{first:"Own.", second:"Conditional swap (ATL): less favorable of HOU (31-55) and ATL to OKC; 56-60 to BOS."}, 2032:{first:"Own.", second:"More favorable of HOU/PHX to Chicago; the other to Phoenix."}, 2033:{first:"Own.", second:"Traded to Charlotte."}},
   "Mavericks": {2027:{first:"Conditional own: stays with Dallas if top-2; sent to Charlotte if picks 3-30.", second:"Traded: more favorable of DAL/BRK to Washington; less to Milwaukee + ATL (56-60)."}, 2028:{first:"Own (Oklahoma City holds swap rights).", second:"Traded to LA Clippers."}, 2029:{first:"Traded (swap pool): HOU/DAL/PHX pool, least favorable to Brooklyn; also holds incoming LAL pick.", second:"Traded to Brooklyn."}, 2030:{first:"Conditional swap (SAS/MIN): subject to San Antonio swap right and multi-team layout with Minnesota.", second:"Traded to New York via original Dallas trade."}, 2031:{first:"Own.", second:"Traded to Detroit."}, 2032:{first:"Own.", second:"Traded to New York."}, 2033:{first:"Own.", second:"Traded to Washington."}},
   "Pelicans": {2027:{first:"Conditional (ATL): receives more favorable of NOP/MIL; less favorable to Atlanta (top-4 protected).", second:"Conditional: more favorable of NOP/POR to CHA; less to POR; also 2nd most favorable of OKC/HOU/IND/MIA pool."}, 2028:{first:"Own.", second:"Traded to San Antonio."}, 2029:{first:"Own.", second:"Traded to San Antonio."}, 2030:{first:"Own.", second:"Own (Orlando holds swap rights)."}, 2031:{first:"Own.", second:"Conditional swap: more favorable of NOP/ORL to Orlando; less to OKC; also holds incoming TOR pick."}, 2032:{first:"Own.", second:"Own."}, 2033:{first:"Own.", second:"Own."}},
   "Spurs": {2027:{first:"Traded: sent to Sacramento (picks 1-16) or OKC (17-30) + holds unprotected incoming ATL pick.", second:"Conditional swap: more favorable of own and least favorable of OKC/HOU/IND/MIA pool; remaining to Miami."}, 2028:{first:"Own (subject to pick swaps with Boston).", second:"Incoming: guaranteed selections from NOP and CHI."}, 2029:{first:"Own.", second:"Incoming: guaranteed selections from NOP and LAC."}, 2030:{first:"Own (right to swap with Dallas).", second:"Incoming: unprotected SAC selection."}, 2031:{first:"Own (right to swap with Sacramento).", second:"Own."}, 2032:{first:"Own.", second:"Own."}, 2033:{first:"Own.", second:"Own."}},
@@ -11127,20 +11490,23 @@ function tradeNameKey(n){
   return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[.']/g, '').replace(/-/g, ' ')
     .replace(/[^a-z ]/g, '').split(/\s+/).filter(t => t && !['jr','sr','ii','iii','iv'].includes(t)).join(' ');
 }
+// Recent trades the depth chart can't show (the player isn't on a chart): Jalen Green went to New Orleans in the Dejounte Murray deal.
+const TRADE_TEAM_FIXES = { 'jalen green':'Pelicans' };
 function tradeInit(){
   if(tradeAll) return;
   tradeAll = []; tradeRecByName = {};
   const byKey = {}, posByKey = {};
   Object.keys(NBA_DEPTH_CHARTS).forEach(team => {
     const c = NBA_DEPTH_CHARTS[team];
-    [...c.starters, ...c.second, ...c.third, ...(c.twoway || [])].forEach(p => { posByKey[tradeNameKey(p.n)] = { pos: p.pos, team, n: p.n }; });
+    [...c.starters, ...c.second, ...c.third].forEach(p => { posByKey[tradeNameKey(p.n)] = { pos: p.pos, team, n: p.n, cur: true }; });
+    (c.twoway || []).forEach(p => { const k = tradeNameKey(p.n); if(!posByKey[k]) posByKey[k] = { pos: p.pos, team, n: p.n }; });
   });
   Object.keys(TRADE_CONTRACTS).forEach(abbr => {
     const team = TRADE_ABBR_TO_SHORT[abbr];
     TRADE_CONTRACTS[abbr].forEach(r => {
       if(r[3]) return; // dead / duplicate row
       const key = tradeNameKey(r[0]), ch = posByKey[key];
-      const rec = { n: r[0], key, tm: team, sal: r[1], yrs: r[2], pos: ch ? ch.pos : '' };
+      const rec = { n: r[0], key, tm: (ch && ch.cur) ? ch.team : (TRADE_TEAM_FIXES[key] || team), sal: r[1], yrs: r[2], pos: ch ? ch.pos : '' }; // the current depth chart decides which team a player is on
       byKey[key] = rec; tradeAll.push(rec); tradeRecByName[rec.n] = rec;
     });
   });
@@ -11620,36 +11986,68 @@ function executeTrade(){
 }
 
 const NBA_DEPTH_CHARTS = {
-  "Hawks": {starters:[{n:"Onyeka Okongwu", pos:"C/PF"}, {n:"Jalen Johnson", pos:"PF/SF"}, {n:"Dyson Daniels", pos:"SF/SG/PG"}, {n:"Nickeil Alexander-Walker", pos:"SG"}, {n:"CJ McCollum", pos:"PG/SG"}], second:[{n:"Jock Landale", pos:"C"}, {n:"Mouhamed Gueye", pos:"PF/C"}, {n:"Luguentz Dort", pos:"SG/SF"}, {n:"Aaron Wiggins", pos:"SG"}, {n:"Kingston Fleming", pos:"PG"}], third:[{n:"Zuby Ejiofor", pos:"PF/C"}, {n:"Asa Newell", pos:"SF"}, {n:"Buddy Hield", pos:"SG/SF"}, {n:"Corey Kispert", pos:"SG/SF"}, {n:"Devin Carter", pos:"PG"}, {n:"Henri Veesaar", pos:"C"}, {n:"Ryan Nembhard", pos:"PG"}], twoway:[{n:"Jalen Wilson", pos:"SF/PF"}, {n:"Keshon Gilbert", pos:"SG/PG"}, {n:"Rayj Dennis", pos:"PG"}]},
-  "Celtics": {starters:[{n:"Neemias Queta", pos:"C"}, {n:"Jayson Tatum", pos:"PF/SF"}, {n:"Paul George", pos:"SF/SG"}, {n:"Derrick White", pos:"SG/PG"}, {n:"Payton Pritchard", pos:"PG"}], second:[{n:"Mitchell Robinson", pos:"C"}, {n:"Sam Hauser", pos:"SF/PF"}, {n:"Jordan Walsh", pos:"SF/PF"}, {n:"Hugo Gonzalez", pos:"SG/PG"}, {n:"Mike Conley", pos:"PG"}], third:[{n:"Luka Garza", pos:"C"}, {n:"Chris Cenac", pos:"C"}, {n:"Ron Harper Jr.", pos:"SF"}, {n:"Baylor Scheierman", pos:"SG"}], twoway:[{n:"Amari Williams", pos:"C/PF"}, {n:"Dillon Mitchell", pos:"SF"}]},
-  "Nets": {starters:[{n:"Day'Ron Sharpe", pos:"C"}, {n:"Julius Randle", pos:"PF/C"}, {n:"Michael Porter Jr.", pos:"SF/PF"}, {n:"Egor Demin", pos:"SG/PG"}, {n:"Mikel Brown Jr.", pos:"PG"}], second:[{n:"Moritz Wagner", pos:"C"}, {n:"Noah Clowney", pos:"PF/C"}, {n:"Terance Mann", pos:"SG/SF/PG"}, {n:"Keon Ellis", pos:"SG/SF/PG"}, {n:"Nolan Traore", pos:"PG"}], third:[{n:"Danny Wolf", pos:"C/PF"}, {n:"Joshua Jefferson", pos:"PF"}, {n:"Josh Minott", pos:"PF/SF"}, {n:"Drake Powell", pos:"SG"}, {n:"Ben Saraf", pos:"PG"}], twoway:[{n:"Tyler Bilodeau", pos:"PF/SF"}, {n:"Chaney Johnson", pos:"PF/SF"}]},
-  "Hornets": {starters:[{n:"Moussa Diabate", pos:"C"}, {n:"Naz Reid", pos:"PF"}, {n:"Brandon Miller", pos:"SF"}, {n:"Coby White", pos:"SG/PG"}, {n:"Kon Knueppel", pos:"SG/SF"}], second:[{n:"Royce O'Neale", pos:"PF"}, {n:"Hannes Steinbach", pos:"C/PF"}, {n:"Grant Williams", pos:"PF"}, {n:"Grayson Allen", pos:"SG/SF"}, {n:"Dennis Schroder", pos:"PG"}], third:[{n:"Ryan Kalkbrenner", pos:"C"}, {n:"Tidjane Salaun", pos:"PF/C"}, {n:"Pat Connaughton", pos:"SF"}, {n:"Sion James", pos:"SG/SF"}, {n:"Christian Anderson", pos:"PG"}, {n:"Dorian Finney-Smith", pos:"PF/SF"}, {n:"Liam McNeeley", pos:"SF"}], twoway:[{n:"PJ Hall", pos:"C"}, {n:"Michael Ajayi", pos:"PF/SF"}, {n:"Kylan Boswell", pos:"PG"}]},
-  "Bulls": {starters:[{n:"Nic Claxton", pos:"C"}, {n:"Matas Buzelis", pos:"PF/SF"}, {n:"Caleb Wilson", pos:"PF/C"}, {n:"Norman Powell", pos:"SG/PG"}, {n:"Josh Giddey", pos:"PG/SG"}], second:[{n:"Jalen Smith", pos:"C/PF"}, {n:"Isaac Okoro", pos:"SF/SG"}, {n:"Leonard Miller", pos:"SF/PF"}, {n:"Dailyn Swain", pos:"SG/SF"}, {n:"Tre Jones", pos:"PG"}], third:[{n:"Zach Collins", pos:"C/PF"}, {n:"Patrick Williams", pos:"SF/SG"}, {n:"Noa Essengue", pos:"SF/PF"}, {n:"Rob Dillingham", pos:"PG/SG"}], twoway:[{n:"Tobe Awaka", pos:"PF"}, {n:"Jaylin Sellers", pos:"SG"}]},
-  "Cavaliers": {starters:[{n:"Jarrett Allen", pos:"C"}, {n:"Evan Mobley", pos:"C/PF"}, {n:"Peyton Watson", pos:"SF/PF"}, {n:"Donovan Mitchell", pos:"SG/PG"}, {n:"James Harden", pos:"PG/SG"}], second:[{n:"Thomas Bryant", pos:"C"}, {n:"Mario Hezonja", pos:"PF/SF"}, {n:"Jaylon Tyson", pos:"SF/SG"}, {n:"Sam Merrill", pos:"SF/PF"}, {n:"Meleek Thomas", pos:"PG"}], third:[{n:"Khalifa Diop", pos:"C"}, {n:"Nae'qwan Tomlin", pos:"PF"}, {n:"Craig Porter Jr.", pos:"SG/PG"}, {n:"Tyrese Proctor", pos:"PG"}], twoway:[{n:"Ernest Udeh", pos:"C"}, {n:"Tristan Enaruna", pos:"SF"}, {n:"Riley Minix", pos:"SF"}]},
-  "Mavericks": {starters:[{n:"Daniel Gafford", pos:"C"}, {n:"P.J. Washington", pos:"PF/C"}, {n:"Cooper Flagg", pos:"SF/PG"}, {n:"Max Christie", pos:"SG"}, {n:"Kyrie Irving", pos:"PG"}], second:[{n:"Dereck Lively II", pos:"C"}, {n:"Morez Johnson", pos:"PF/C"}, {n:"Santi Aldama", pos:"PF/SF"}, {n:"Zaccharie Risacher", pos:"SF"}, {n:"Naji Marshall", pos:"SG/SF"}], third:[{n:"Moussa Cisse", pos:"C"}, {n:"Tarik Biberovic", pos:"PF/SF"}, {n:"Caleb Martin", pos:"SF/SG"}, {n:"Marcus Sasser", pos:"PG"}, {n:"Sergio De Larrea", pos:"PG"}], twoway:[{n:"Toibu Lawal", pos:"PF"}, {n:"Jett Howard", pos:"SG/SF"}, {n:"John Poulakidas", pos:"SG"}]},
-  "Nuggets": {starters:[{n:"Nikola Jokic", pos:"C"}, {n:"Aaron Gordon", pos:"PF/SF"}, {n:"Cameron Johnson", pos:"SF"}, {n:"DeMar DeRozan", pos:"SG/PG"}, {n:"Jamal Murray", pos:"PG"}], second:[{n:"Marvin Bagley III", pos:"C/PF"}, {n:"Spencer Jones", pos:"SG/SF"}, {n:"Julian Strawther", pos:"SG"}, {n:"Christian Braun", pos:"SG"}, {n:"Tyus Jones", pos:"PG"}], third:[{n:"Zeke Nnaji", pos:"C/PF"}, {n:"DaRon Holmes", pos:"PF/C"}, {n:"Trevon Brazile", pos:"SF"}, {n:"Alpha Diallo", pos:"SF"}, {n:"Lonnie Walker IV", pos:"SG"}], twoway:[{n:"Bryce Hopkins", pos:"SF/PF"}, {n:"KJ Simpson", pos:"PG"}]},
-  "Pistons": {starters:[{n:"Jalen Duren", pos:"C"}, {n:"John Collins", pos:"PF"}, {n:"Ausar Thompson", pos:"SF/SG"}, {n:"Duncan Robinson", pos:"SG"}, {n:"Cade Cunningham", pos:"PG/SG"}], second:[{n:"Paul Reed", pos:"C/PF"}, {n:"Ron Holland", pos:"PF"}, {n:"Kevin Huerter", pos:"SG/SF"}, {n:"Isaiah Joe", pos:"SG"}, {n:"Daniss Jenkins", pos:"PG"}], third:[{n:"Tolu Smith", pos:"C/PF"}, {n:"Taurean Prince", pos:"SF/PF"}, {n:"Javonte Green", pos:"SF/SG"}, {n:"Chaz Lanier", pos:"SG"}, {n:"Gary Harris", pos:"PG"}, {n:"Ebuka Okorie", pos:"PG"}], twoway:[{n:"Ugonna Onyenso", pos:"C"}, {n:"Isaac Jones", pos:"PF/C"}, {n:"Elijah Harkless", pos:"SG/PG"}]},
-  "Warriors": {starters:[{n:"Kristaps Porzingis", pos:"C"}, {n:"Draymond Green", pos:"PF/C"}, {n:"Brandin Podziemski", pos:"SG/PG"}, {n:"Jimmy Butler", pos:"SG/SF"}, {n:"Stephen Curry", pos:"PG"}], second:[{n:"Al Horford", pos:"C/PF"}, {n:"Yaxel Lendeborg", pos:"PF"}, {n:"Gui Santos", pos:"PF/SF"}, {n:"Brandon Williams", pos:"PG"}, {n:"De'Anthony Melton", pos:"SG/PG"}], third:[{n:"Charles Bassey", pos:"C/PF"}, {n:"Georges Niang", pos:"SF/PF"}, {n:"Will Richard", pos:"SG/PG"}, {n:"Gary Payton II", pos:"PG/SG"}, {n:"Moses Moody", pos:"SG/SF"}], twoway:[{n:"Lajae Jones", pos:"SG"}, {n:"LJ Cryer", pos:"PG"}]},
-  "Rockets": {starters:[{n:"Alperen Sengun", pos:"C"}, {n:"Jabari Smith Jr.", pos:"PF/C"}, {n:"Kevin Durant", pos:"SF/PF"}, {n:"Amen Thompson", pos:"SG/PG"}, {n:"Fred VanVleet", pos:"PG"}], second:[{n:"Steven Adams", pos:"C"}, {n:"Tari Eason", pos:"PF/SF"}, {n:"Marcus Smart", pos:"SG/PG"}, {n:"Bogdan Bogdanovic", pos:"SG/PG"}, {n:"Reed Sheppard", pos:"PG/SG"}], third:[{n:"Clint Capela", pos:"C"}, {n:"Jae'Sean Tate", pos:"SF/PF"}, {n:"Isaiah Crawford", pos:"SF"}, {n:"Bruce Thornton", pos:"PG"}], twoway:[{n:"Rafael Castro", pos:"PF/C"}, {n:"Quadir Copeland", pos:"PG/SG"}, {n:"Sean Pedulla", pos:"PG"}]},
-  "Pacers": {starters:[{n:"Ivica Zubac", pos:"C"}, {n:"Pascal Siakam", pos:"PF/C"}, {n:"Aaron Nesmith", pos:"SF/SG"}, {n:"Andrew Nembhard", pos:"SG/PG"}, {n:"Tyrese Haliburton", pos:"PG"}], second:[{n:"Jay Huff", pos:"C"}, {n:"Obi Toppin", pos:"PF"}, {n:"Kelly Oubre Jr.", pos:"SF"}, {n:"Jarace Walker", pos:"SF/SG"}, {n:"T.J. McConnell", pos:"PG"}], third:[{n:"Larry Nance Jr.", pos:"PF/C"}, {n:"Johnny Furphy", pos:"SF"}, {n:"Ben Sheppard", pos:"SG"}, {n:"Quenton Jackson", pos:"SG/PG"}], twoway:[{n:"Kobe Brown", pos:"PF"}, {n:"Jalen Slawson", pos:"SF"}, {n:"Braden Smith", pos:"PG"}]},
-  "Clippers": {starters:[{n:"Brook Lopez", pos:"C"}, {n:"Brandon Ingram", pos:"SF/SG/PF"}, {n:"Rui Hachimura", pos:"PF"}, {n:"Keaton Wagler", pos:"SG"}, {n:"Darius Garland", pos:"PG"}], second:[{n:"Yanic Konan Niederhauser", pos:"C"}, {n:"Derrick Jones Jr.", pos:"SF/PF"}, {n:"Max Strus", pos:"SF"}, {n:"Bradley Beal", pos:"SG/PG"}, {n:"Kris Dunn", pos:"PG"}], third:[{n:"Isaiah Jackson", pos:"C"}, {n:"Jordan Miller", pos:"SF"}, {n:"Kobe Sanders", pos:"SG/PG"}, {n:"Gradey Dick", pos:"SG/PG"}, {n:"Cam Christie", pos:"SG"}], twoway:[{n:"Jamarion Sharp", pos:"C"}, {n:"John Broome", pos:"PF/C"}, {n:"Baba Miller", pos:"PF/C"}, {n:"Nick Martinelli", pos:"PG"}, {n:"Jalen Pickett", pos:"SG"}]},
-  "Lakers": {starters:[{n:"Walker Kessler", pos:"C"}, {n:"Jake LaRavia", pos:"SF/PF"}, {n:"Quentin Grimes", pos:"SG"}, {n:"Austin Reaves", pos:"SG/PG"}, {n:"Luka Doncic", pos:"PG/SF"}], second:[{n:"Sandro Mamukelashvili", pos:"C/PF"}, {n:"Jarred Vanderbilt", pos:"PF/SF"}, {n:"Ziaire Williams", pos:"SF"}, {n:"Cameron Carr", pos:"SF/SG"}, {n:"Jaden Hardy", pos:"PG/SG"}], third:[{n:"Kevon Looney", pos:"C/PF"}, {n:"Adou Thiero", pos:"PF/SF"}, {n:"Dalton Knecht", pos:"SF"}, {n:"Matisse Thybulle", pos:"SG/PG"}, {n:"Chris Manon", pos:"SG/PG"}], twoway:[{n:"AK Okereke", pos:"SF/PF"}, {n:"Arthur Kaluma", pos:"SG"}, {n:"Bronny James", pos:"SG/PG"}]},
-  "Grizzlies": {starters:[{n:"Zach Edey", pos:"C"}, {n:"Cameron Boozer", pos:"PF"}, {n:"Jaylen Wells", pos:"SF"}, {n:"Ty Jerome", pos:"SG/PG"}, {n:"Cedric Coward", pos:"SG/SF"}], second:[{n:"Isaiah Stewart", pos:"C/PF"}, {n:"Taylor Hendricks", pos:"PF/SF"}, {n:"Jerami Grant", pos:"SF/PF"}, {n:"GG Jackson II", pos:"SG/SF"}, {n:"Scotty Pippen Jr.", pos:"PG"}], third:[{n:"Quinten Post", pos:"PF/C"}, {n:"Oliver-Maxence Prosper", pos:"PF/SF"}, {n:"Karim Lopez", pos:"SF"}, {n:"Walter Clayton", pos:"PG"}, {n:"Taj Gibson", pos:"C"}, {n:"Richie Saunders", pos:"SG"}, {n:"Kris Murray", pos:"SF/PF"}, {n:"D'Angelo Russell", pos:"PG"}], twoway:[{n:"Carson Cooper", pos:"PF/C"}, {n:"Jahmal Mashack", pos:"PG/SG"}, {n:"Javon Small", pos:"PG"}]},
-  "Heat": {starters:[{n:"Bam Adebayo", pos:"C/PF"}, {n:"Giannis Antetokounmpo", pos:"PF/C"}, {n:"Andrew Wiggins", pos:"SF/SG"}, {n:"Pelle Larsson", pos:"SG"}, {n:"Davion Mitchell", pos:"PG"}], second:[{n:"Bobby Portis", pos:"C/PF"}, {n:"Nikola Jovic", pos:"PF"}, {n:"Klay Thompson", pos:"SF/SG"}, {n:"Tim Hardaway Jr.", pos:"SG/PG"}, {n:"Dru Smith", pos:"PG"}], third:[{n:"Nick Richards", pos:"C"}, {n:"Myron Gardner", pos:"SF"}, {n:"Simone Fontecchio", pos:"SF/PF"}, {n:"Ryan Conwell", pos:"SG/PG"}], twoway:[{n:"Vladislav Goldin", pos:"C"}, {n:"Keshad Johnson", pos:"SF"}, {n:"Tre Donaldson", pos:"PG"}]},
-  "Bucks": {starters:[{n:"Myles Turner", pos:"C"}, {n:"Kel'el Ware", pos:"C"}, {n:"Tyler Herro", pos:"SG/PG"}, {n:"Kevin Porter Jr.", pos:"SG/PG"}, {n:"Ryan Rollins", pos:"PG"}], second:[{n:"Kyle Kuzma", pos:"PF/SF"}, {n:"Jaime Jaquez Jr.", pos:"SF/PF"}, {n:"Gary Trent Jr.", pos:"SG"}, {n:"Caris LeVert", pos:"SG"}, {n:"Brayden Burries", pos:"SG/PG"}], third:[{n:"Jericho Sims", pos:"C/PF"}, {n:"Ousmane Dieng", pos:"PF"}, {n:"Nate Ament", pos:"SF/PF"}, {n:"A.J. Green", pos:"SG/PG"}, {n:"Kasparas Jakucionis", pos:"PG"}], twoway:[{n:"Rafael Castro", pos:"C"}, {n:"Bogoljub Markovic", pos:"PF"}, {n:"Cormac Ryan", pos:"SG"}, {n:"Kam Jones", pos:"SG"}]},
-  "Timberwolves": {starters:[{n:"Rudy Gobert", pos:"C"}, {n:"Jonathan Kuminga", pos:"PF"}, {n:"Jaden McDaniels", pos:"SF/PF"}, {n:"Anthony Edwards", pos:"SG/PG"}, {n:"LaMelo Ball", pos:"PG"}], second:[{n:"Joan Beringer", pos:"C"}, {n:"Terrence Shannon Jr.", pos:"SG/SF"}, {n:"Donte DiVincenzo", pos:"SG/PG"}, {n:"Bones Hyland", pos:"PG/SG"}], third:[{n:"Trey Lyles", pos:"PF/C"}, {n:"Cody Williams", pos:"PF/SF"}, {n:"John Konchar", pos:"SG/PG"}, {n:"Jaylen Clark", pos:"SG"}, {n:"Isaiah Evans", pos:"SG"}], twoway:[{n:"Rocco Zikarsky", pos:"C"}, {n:"Trey Kaufman-Renn", pos:"PF/C"}, {n:"Enrique Freeman", pos:"PF/C"}, {n:"Zyon Pullin", pos:"SG/PG"}]},
-  "Pelicans": {starters:[{n:"Yves Missi", pos:"C"}, {n:"Zion Williamson", pos:"PF"}, {n:"Trey Murphy III", pos:"SF"}, {n:"Herbert Jones", pos:"SG/SF"}, {n:"DeJounte Murray", pos:"PG"}], second:[{n:"Derik Queen", pos:"PF/C"}, {n:"Saddiq Bey", pos:"SF/PF"}, {n:"Jordan Poole", pos:"SG/PG"}, {n:"Bennedict Mathurin", pos:"SG/SF"}, {n:"Jeremiah Fears", pos:"PG"}], third:[{n:"Deandre Jordan", pos:"C"}, {n:"Karlo Matkovic", pos:"PF/C"}, {n:"AJ Johnson", pos:"PG"}, {n:"Bryce McGowens", pos:"SG"}], twoway:[{n:"Malik Dia", pos:"PF"}, {n:"Trendon Watford", pos:"PF"}, {n:"Jaron Pierre Jr.", pos:"SG"}]},
-  "Knicks": {starters:[{n:"Karl-Anthony Towns", pos:"C/PF"}, {n:"Josh Hart", pos:"PF/SF/SG"}, {n:"OG Anunoby", pos:"SF/SG/PF"}, {n:"Mikal Bridges", pos:"SG"}, {n:"Jalen Brunson", pos:"PG"}], second:[{n:"Andre Drummond", pos:"PF/SF"}, {n:"Mohamed Diawara", pos:"SF/PF"}, {n:"Miles McBride", pos:"SG/PG"}, {n:"Landry Shamet", pos:"SG"}, {n:"Jose Alvarado", pos:"PG"}], third:[{n:"Pacome Dadiet", pos:"SG/PF"}, {n:"Jordan Clarkson", pos:"SG"}, {n:"Tyler Kolek", pos:"PG"}], twoway:[{n:"Tyler Nickel", pos:"SF"}]},
-  "Thunder": {starters:[{n:"Isaiah Hartenstein", pos:"C"}, {n:"Chet Holmgren", pos:"PF"}, {n:"Jalen Williams", pos:"SF"}, {n:"Cason Wallace", pos:"SG"}, {n:"Shai Gilgeous-Alexander", pos:"PG"}], second:[{n:"Jaylin Williams", pos:"C/PF"}, {n:"Kenrich Williams", pos:"PF"}, {n:"Alex Caruso", pos:"SF"}, {n:"Jared McCain", pos:"SG"}, {n:"Ajay Mitchell", pos:"PG"}], third:[{n:"Aday Mara", pos:"C"}, {n:"Thomas Sorber", pos:"SF"}, {n:"Nikola Topic", pos:"PG"}], twoway:[{n:"Otega Oweh", pos:"SG/SF"}, {n:"Josh Dix", pos:"SG"}, {n:"Brooks Barnhizer", pos:"SG"}]},
-  "Magic": {starters:[{n:"Wendell Carter Jr.", pos:"C"}, {n:"Paolo Banchero", pos:"PF"}, {n:"Franz Wagner", pos:"SF"}, {n:"Desmond Bane", pos:"SG/PG"}, {n:"Jalen Suggs", pos:"PG"}], second:[{n:"Nikola Vucevic", pos:"C"}, {n:"Jonathan Isaac", pos:"PF"}, {n:"Tristan da Silva", pos:"SF/PF"}, {n:"Jase Richardson", pos:"SG/PG"}, {n:"Anthony Black", pos:"PG"}], third:[{n:"Goga Bitadze", pos:"C"}, {n:"Jamal Cain", pos:"SF/PF"}, {n:"Noah Penda", pos:"SF"}, {n:"Jevon Carter", pos:"PG"}], twoway:[{n:"Izaiyah Nelson", pos:"C"}, {n:"Colin Castleton", pos:"C"}, {n:"Alex Morales", pos:"SG"}]},
-  "76ers": {starters:[{n:"Joel Embiid", pos:"C"}, {n:"LeBron James", pos:"PF/SF"}, {n:"Jaylen Brown", pos:"SF/SG"}, {n:"VJ Edgecombe", pos:"SG"}, {n:"Tyrese Maxey", pos:"PG/SG"}], second:[{n:"Adem Bona", pos:"C"}, {n:"Dominick Barlow", pos:"PF"}, {n:"Dean Wade", pos:"SF"}, {n:"Anfernee Simons", pos:"SG/PG"}, {n:"Kentavious Caldwell-Pope", pos:"SG/SF"}], third:[{n:"Ariel Hukporti", pos:"C"}, {n:"Jabari Walker", pos:"PF/SF"}, {n:"Justin Edwards", pos:"SG/SF"}, {n:"LaBaron Philon", pos:"PG"}], twoway:[{n:"Rayan Rupert", pos:"SG"}, {n:"Caleb Love", pos:"SG/PG"}]},
-  "Suns": {starters:[{n:"Mark Williams", pos:"C"}, {n:"Miles Bridges", pos:"PF"}, {n:"Dillon Brooks", pos:"SF/PG"}, {n:"Jalen Green", pos:"SG"}, {n:"Devin Booker", pos:"PG/SG"}], second:[{n:"Oso Ighodaro", pos:"PF/C"}, {n:"Ryan Dunn", pos:"SF/PF"}, {n:"Luke Kennard", pos:"SG/PG"}, {n:"Collin Gillespie", pos:"PG"}, {n:"Jordan Goodwin", pos:"PG/SG"}], third:[{n:"Khaman Maluach", pos:"C"}, {n:"Rasheer Fleming", pos:"PF"}, {n:"Koa Peat", pos:"PF"}, {n:"Haywood Highsmith", pos:"SF"}, {n:"Jamaree Bouyea", pos:"PG"}], twoway:[{n:"CJ Huntley", pos:"SF"}, {n:"Koby Brea", pos:"SG/PG"}, {n:"Pat Spencer", pos:"PG/SG"}]},
-  "Trail Blazers": {starters:[{n:"Donovan Clingan", pos:"C"}, {n:"Deni Avdija", pos:"PF/SF"}, {n:"Damian Lillard", pos:"PG"}, {n:"Ja Morant", pos:"PG"}, {n:"Jrue Holiday", pos:"PG/SG"}], second:[{n:"Robert Williams", pos:"C"}, {n:"Sidy Cissoko", pos:"PF/SF"}, {n:"Toumani Camara", pos:"SF"}, {n:"Shaedon Sharpe", pos:"SG"}, {n:"Scoot Henderson", pos:"PG"}], third:[{n:"Yang Hansen", pos:"C"}, {n:"Branden Carlson", pos:"PF/C"}, {n:"Jeremy Sochan", pos:"PF/SG"}, {n:"Vit Krejci", pos:"SG/PG"}, {n:"Micah Potter", pos:"SF/SG"}], twoway:[{n:"Jayson Kent", pos:"SF"}, {n:"John Tonje", pos:"SG"}, {n:"Chris Youngblood", pos:"SG"}]},
-  "Jazz": {starters:[{n:"Jaren Jackson Jr.", pos:"C/PF"}, {n:"Lauri Markkanen", pos:"PF/SF"}, {n:"Darryn Peterson", pos:"SG/PG"}, {n:"Ace Bailey", pos:"SG/SF"}, {n:"Keyonte George", pos:"PG"}], second:[{n:"Jusuf Nurkic", pos:"C"}, {n:"Kyle Filipowski", pos:"PF/C"}, {n:"Josh Green", pos:"SG/SF"}, {n:"Brice Sensabaugh", pos:"SG/SF"}, {n:"Isaiah Collier", pos:"PG"}], third:[{n:"Jaxson Hayes", pos:"C"}, {n:"Mo Bamba", pos:"C/PF"}, {n:"Svi Mykhailiuk", pos:"SG/SF"}, {n:"Josh Okogie", pos:"SG/SF"}], twoway:[{n:"Blake Hinson", pos:"SF"}, {n:"Trey Alexander", pos:"SG"}, {n:"Tamar Bates", pos:"SG"}]},
-  "Wizards": {starters:[{n:"Anthony Davis", pos:"PF/C"}, {n:"Alex Sarr", pos:"C"}, {n:"AJ Dybantsa", pos:"SF/SG"}, {n:"Kyshawn George", pos:"SG/SF"}, {n:"Trae Young", pos:"PG"}], second:[{n:"Deandre Ayton", pos:"C"}, {n:"Tre Johnson", pos:"SG"}, {n:"Bilal Coulibaly", pos:"SF/SG"}, {n:"Khris Middleton", pos:"SG/SF"}, {n:"Bub Carrington", pos:"PG"}], third:[{n:"Tristan Vukcevic", pos:"C"}, {n:"Justin Champagnie", pos:"SF/PF"}, {n:"Will Riley", pos:"SF"}, {n:"Tre Mann", pos:"PG/SG"}], twoway:[{n:"Felix Okpara", pos:"C/PF"}, {n:"Jamir Watkins", pos:"SF"}]},
-  "Kings": {starters:[{n:"Domantas Sabonis", pos:"C/PF"}, {n:"Keegan Murray", pos:"SF"}, {n:"De'Andre Hunter", pos:"SF/PF"}, {n:"Zach LaVine", pos:"SG"}, {n:"Darius Acuff Jr.", pos:"PG"}], second:[{n:"Maxime Raynaud", pos:"C"}, {n:"Precious Achiuwa", pos:"PF/C"}, {n:"Emanuel Sharp", pos:"SG"}, {n:"Nique Clifford", pos:"SG"}, {n:"Malik Monk", pos:"PG"}], third:[{n:"Dylan Cardwell", pos:"C"}, {n:"Alex Karaban", pos:"SF/PF"}, {n:"Daeqwon Plowden", pos:"SG/SF"}, {n:"Ben Simmons", pos:"PG/C"}], twoway:[{n:"Jonathan Mogbo", pos:"PF/C"}, {n:"Adam Flagler", pos:"SG"}]},
-  "Spurs": {starters:[{n:"Victor Wembanyama", pos:"C"}, {n:"Julian Champagnie", pos:"SF/PF"}, {n:"Devin Vassell", pos:"SG/SF"}, {n:"Stephon Castle", pos:"SG/PG"}, {n:"De'Aaron Fox", pos:"PG"}], second:[{n:"Luke Kornet", pos:"C"}, {n:"Tobias Harris", pos:"PF"}, {n:"Harrison Barnes", pos:"SF"}, {n:"Keldon Johnson", pos:"SG"}, {n:"Dylan Harper", pos:"PG"}], third:[{n:"Tarris Reed Jr.", pos:"C"}, {n:"Carter Bryant", pos:"SF/PF"}, {n:"Jordan McLaughlin", pos:"PG"}, {n:"Jayden Quaintance", pos:"PF/C"}], twoway:[{n:"Maliq Brown", pos:"PF"}, {n:"David Jones Garcia", pos:"SF"}, {n:"Ja'Kobi Gillespie", pos:"PG"}]},
-  "Raptors": {starters:[{n:"Jakob Poeltl", pos:"C"}, {n:"Scottie Barnes", pos:"PF/SF/PG"}, {n:"Kawhi Leonard", pos:"SF"}, {n:"RJ Barrett", pos:"SG/SF"}, {n:"Immanuel Quickley", pos:"PG/SG"}], second:[{n:"Allen Graves", pos:"PF"}, {n:"Collin Murray-Boyles", pos:"PF/C"}, {n:"Kyle Anderson", pos:"SF/PF"}, {n:"Ja'Kobe Walter", pos:"SG"}, {n:"Jamal Shead", pos:"PG"}], third:[{n:"Trayce Jackson-Davis", pos:"C"}, {n:"Jamison Battle", pos:"PF"}, {n:"Alijah Martin", pos:"SG"}], twoway:[{n:"Trey Jemison", pos:"C"}, {n:"Chucky Hepburn", pos:"PG"}, {n:"Jaden Bradley", pos:"PG"}]}
+  "Hawks": {starters:[{n:"Kingston Flemings", pos:"PG"}, {n:"Nickeil Alexander-Walker", pos:"SG"}, {n:"Dyson Daniels", pos:"SF"}, {n:"Jalen Johnson", pos:"PF"}, {n:"Onyeka Okongwu", pos:"C"}], second:[{n:"CJ McCollum", pos:"PG"}, {n:"Corey Kispert", pos:"SG"}, {n:"Luguentz Dort", pos:"SF"}, {n:"Zuby Ejiofor", pos:"PF"}, {n:"Jock Landale", pos:"C"}], third:[{n:"Aaron Wiggins", pos:"PG"}, {n:"Rayj Dennis", pos:"SG"}, {n:"Jalen Wilson", pos:"SF"}, {n:"Dorian Finney-Smith", pos:"PF"}, {n:"Asa Newell", pos:"C"}], twoway:[{n:"Keshon Gilbert", pos:"SG/PG"}]},
+  "Celtics": {starters:[{n:"Derrick White", pos:"PG"}, {n:"Sam Hauser", pos:"SG"}, {n:"Paul George", pos:"SF"}, {n:"Jayson Tatum", pos:"PF"}, {n:"Neemias Queta", pos:"C"}], second:[{n:"Payton Pritchard", pos:"PG"}, {n:"Baylor Scheierman", pos:"SG"}, {n:"Hugo Gonzalez", pos:"SF"}, {n:"Chris Cenac", pos:"PF"}, {n:"Mitchell Robinson", pos:"C"}], third:[{n:"Mike Conley", pos:"PG"}, {n:"Jordan Walsh", pos:"SG"}, {n:"Ron Harper Jr.", pos:"SF"}, {n:"Dillon Mitchell", pos:"PF"}, {n:"Luka Garza", pos:"C"}], twoway:[{n:"Amari Williams", pos:"C/PF"}]},
+  "Nets": {starters:[{n:"Mikel Brown Jr.", pos:"PG"}, {n:"Danny Wolf", pos:"SG"}, {n:"Trey Murphy III", pos:"SF"}, {n:"Julius Randle", pos:"PF"}, {n:"Day'Ron Sharpe", pos:"C"}], second:[{n:"Jordan Poole", pos:"PG"}, {n:"Keon Ellis", pos:"SG"}, {n:"Josh Minott", pos:"SF"}, {n:"Noah Clowney", pos:"PF"}, {n:"Moritz Wagner", pos:"C"}], third:[{n:"Egor Demin", pos:"PG"}, {n:"Drake Powell", pos:"SG"}, {n:"Tyler Bilodeau", pos:"PF"}, {n:"Grant Nelson", pos:"C"}], twoway:[{n:"Chaney Johnson", pos:"PF/SF"}]},
+  "Hornets": {starters:[{n:"Coby White", pos:"PG"}, {n:"Brandon Miller", pos:"SG"}, {n:"Sion James", pos:"SF"}, {n:"Naz Reid", pos:"PF"}, {n:"Moussa Diabate", pos:"C"}], second:[{n:"Christian Anderson", pos:"PG"}, {n:"Grayson Allen", pos:"SG"}, {n:"Grant Williams", pos:"SF"}, {n:"Royce O'Neale", pos:"PF"}, {n:"Ryan Kalkbrenner", pos:"C"}], third:[{n:"Dennis Schroder", pos:"PG"}, {n:"Michael Ajayi", pos:"SG"}, {n:"Liam McNeeley", pos:"SF"}, {n:"Tidjane Salaun", pos:"PF"}, {n:"Hannes Steinbach", pos:"C"}], twoway:[{n:"PJ Hall", pos:"C"}, {n:"Kylan Boswell", pos:"PG"}]},
+  "Bulls": {starters:[{n:"Josh Giddey", pos:"PG"}, {n:"Norman Powell", pos:"SG"}, {n:"Matas Buzelis", pos:"SF"}, {n:"Isaac Okoro", pos:"PF"}, {n:"Jalen Smith", pos:"C"}], second:[{n:"Tre Jones", pos:"PG"}, {n:"Buddy Hield", pos:"SG"}, {n:"Leonard Miller", pos:"SF"}, {n:"Patrick Williams", pos:"PF"}, {n:"Nic Claxton", pos:"C"}], third:[{n:"Jaylin Sellers", pos:"PG"}, {n:"Jordan Hawkins", pos:"SG"}, {n:"Dailyn Swain", pos:"SF"}, {n:"Noa Essengue", pos:"PF"}, {n:"Zach Collins", pos:"C"}], twoway:[{n:"Tobe Awaka", pos:"PF"}]},
+  "Cavaliers": {starters:[{n:"James Harden", pos:"PG"}, {n:"Donovan Mitchell", pos:"SG"}, {n:"Tyrese Proctor", pos:"SF"}, {n:"Evan Mobley", pos:"PF"}, {n:"Jarrett Allen", pos:"C"}], second:[{n:"Meleek Thomas", pos:"PG"}, {n:"Sam Merrill", pos:"SG"}, {n:"Jaylon Tyson", pos:"SF"}, {n:"Peyton Watson", pos:"PF"}, {n:"Thomas Bryant", pos:"C"}], third:[{n:"Craig Porter Jr.", pos:"PG"}, {n:"Mario Hezonja", pos:"SG"}, {n:"Norchad Omier", pos:"SF"}, {n:"Zack Austin", pos:"PF"}, {n:"Ernest Udeh", pos:"C"}], twoway:[{n:"Tristan Enaruna", pos:"SF"}, {n:"Riley Minix", pos:"SF"}]},
+  "Mavericks": {starters:[{n:"Kyrie Irving", pos:"PG"}, {n:"Caleb Martin", pos:"SG"}, {n:"Cooper Flagg", pos:"SF"}, {n:"Zaccharie Risacher", pos:"PF"}, {n:"Daniel Gafford", pos:"C"}], second:[{n:"Walter Clayton", pos:"PG"}, {n:"Naji Marshall", pos:"SG"}, {n:"Tarik Biberovic", pos:"SF"}, {n:"P.J. Washington", pos:"PF"}, {n:"Santi Aldama", pos:"C"}], third:[{n:"Marcus Sasser", pos:"PG"}, {n:"Max Christie", pos:"SG"}, {n:"Morez Johnson", pos:"PF"}, {n:"Moussa Cisse", pos:"C"}], twoway:[{n:"Toibu Lawal", pos:"PF"}, {n:"Jett Howard", pos:"SG/SF"}, {n:"John Poulakidas", pos:"SG"}]},
+  "Nuggets": {starters:[{n:"Jamal Murray", pos:"PG"}, {n:"Christian Braun", pos:"SG"}, {n:"Cameron Johnson", pos:"SF"}, {n:"Aaron Gordon", pos:"PF"}, {n:"Nikola Jokic", pos:"C"}], second:[{n:"Tyus Jones", pos:"PG"}, {n:"Alpha Diallo", pos:"SG"}, {n:"DeMar DeRozan", pos:"SF"}, {n:"Spencer Jones", pos:"PF"}, {n:"Trevon Brazile", pos:"C"}], third:[{n:"Ryan Nembhard", pos:"PG"}, {n:"Julian Strawther", pos:"SG"}, {n:"Bryce Hopkins", pos:"SF"}, {n:"Marvin Bagley III", pos:"PF"}, {n:"Zeke Nnaji", pos:"C"}], twoway:[{n:"KJ Simpson", pos:"PG"}]},
+  "Pistons": {starters:[{n:"Cade Cunningham", pos:"PG"}, {n:"Duncan Robinson", pos:"SG"}, {n:"Kevin Huerter", pos:"SF"}, {n:"Ausar Thompson", pos:"PF"}, {n:"Jalen Duren", pos:"C"}], second:[{n:"Daniss Jenkins", pos:"PG"}, {n:"Isaiah Joe", pos:"SG"}, {n:"Javonte Green", pos:"SF"}, {n:"Paul Reed", pos:"PF"}, {n:"John Collins", pos:"C"}], third:[{n:"Elijah Harkless", pos:"PG"}, {n:"Chaz Lanier", pos:"SG"}, {n:"Isaac Jones", pos:"SF"}, {n:"Ron Holland", pos:"PF"}, {n:"Tolu Smith", pos:"C"}], twoway:[{n:"Ugonna Onyenso", pos:"C"}]},
+  "Warriors": {starters:[{n:"Stephen Curry", pos:"PG"}, {n:"Brandin Podziemski", pos:"SG"}, {n:"Yaxel Lendeborg", pos:"SF"}, {n:"Draymond Green", pos:"PF"}, {n:"Charles Bassey", pos:"C"}], second:[{n:"Brandon Williams", pos:"PG"}, {n:"De'Anthony Melton", pos:"SG"}, {n:"Will Richard", pos:"SF"}, {n:"Gui Santos", pos:"PF"}, {n:"Al Horford", pos:"C"}], third:[{n:"LJ Cryer", pos:"PG"}, {n:"Gary Payton II", pos:"SG"}, {n:"Georges Niang", pos:"SF"}, {n:"Graham Ike", pos:"PF"}, {n:"Malevy Leons", pos:"C"}], twoway:[{n:"Lajae Jones", pos:"SG"}]},
+  "Rockets": {starters:[{n:"Fred VanVleet", pos:"PG"}, {n:"Amen Thompson", pos:"SG"}, {n:"Kevin Durant", pos:"SF"}, {n:"Jabari Smith Jr.", pos:"PF"}, {n:"Alperen Sengun", pos:"C"}], second:[{n:"Marcus Smart", pos:"PG"}, {n:"Isaiah Crawford", pos:"SG"}, {n:"Bogdan Bogdanovic", pos:"SF"}, {n:"Tari Eason", pos:"PF"}, {n:"Steven Adams", pos:"C"}], third:[{n:"Reed Sheppard", pos:"PG"}, {n:"Bruce Thornton", pos:"SG"}, {n:"Jae'Sean Tate", pos:"SF"}, {n:"Oscar Tshiebwe", pos:"PF"}, {n:"Clint Capela", pos:"C"}], twoway:[{n:"Rafael Castro", pos:"PF/C"}, {n:"Quadir Copeland", pos:"PG/SG"}, {n:"Sean Pedulla", pos:"PG"}]},
+  "Pacers": {starters:[{n:"Tyrese Haliburton", pos:"PG"}, {n:"Andrew Nembhard", pos:"SG"}, {n:"Kelly Oubre Jr.", pos:"SF"}, {n:"Pascal Siakam", pos:"PF"}, {n:"Ivica Zubac", pos:"C"}], second:[{n:"Braden Smith", pos:"PG"}, {n:"Aaron Nesmith", pos:"SF"}, {n:"Obi Toppin", pos:"PF"}, {n:"Jay Huff", pos:"C"}], third:[{n:"T.J. McConnell", pos:"PG"}, {n:"Jalen Slawson", pos:"SF"}, {n:"Jarace Walker", pos:"PF"}, {n:"Larry Nance Jr.", pos:"C"}], twoway:[{n:"Kobe Brown", pos:"PF"}]},
+  "Clippers": {starters:[{n:"Darius Garland", pos:"PG"}, {n:"Derrick Jones Jr.", pos:"SG"}, {n:"Brandon Ingram", pos:"SF"}, {n:"Rui Hachimura", pos:"PF"}, {n:"Brook Lopez", pos:"C"}], second:[{n:"Kris Dunn", pos:"PG"}, {n:"Max Strus", pos:"SG"}, {n:"Kobe Sanders", pos:"SF"}, {n:"Baba Miller", pos:"PF"}, {n:"Isaiah Jackson", pos:"C"}], third:[{n:"Jalen Pickett", pos:"PG"}, {n:"Keaton Wagler", pos:"SG"}, {n:"Gradey Dick", pos:"SF"}, {n:"Nick Martinelli", pos:"PF"}, {n:"Yanic Konan Niederhauser", pos:"C"}], twoway:[{n:"Jamarion Sharp", pos:"C"}, {n:"John Broome", pos:"PF/C"}]},
+  "Lakers": {starters:[{n:"Luka Doncic", pos:"PG"}, {n:"Austin Reaves", pos:"SG"}, {n:"Matisse Thybulle", pos:"SF"}, {n:"Jake LaRavia", pos:"PF"}, {n:"Walker Kessler", pos:"C"}], second:[{n:"Collin Sexton", pos:"PG"}, {n:"Quentin Grimes", pos:"SG"}, {n:"Ziaire Williams", pos:"SF"}, {n:"Sandro Mamukelashvili", pos:"PF"}, {n:"Kevon Looney", pos:"C"}], third:[{n:"Bronny James", pos:"PG"}, {n:"Cameron Carr", pos:"SG"}, {n:"Adou Thiero", pos:"SF"}, {n:"Jarred Vanderbilt", pos:"PF"}, {n:"Carson Cooper", pos:"C"}], twoway:[{n:"AK Okereke", pos:"SF/PF"}, {n:"Arthur Kaluma", pos:"SG"}]},
+  "Grizzlies": {starters:[{n:"Ty Jerome", pos:"PG"}, {n:"Cedric Coward", pos:"SG"}, {n:"Jaylen Wells", pos:"SF"}, {n:"Kris Murray", pos:"PF"}, {n:"Zach Edey", pos:"C"}], second:[{n:"Cam Spencer", pos:"PG"}, {n:"Javon Small", pos:"SG"}, {n:"Jerami Grant", pos:"SF"}, {n:"Taylor Hendricks", pos:"PF"}, {n:"Langston Lovering", pos:"C"}], third:[{n:"Jahmal Mashack", pos:"PG"}, {n:"Oliver-Maxence Prosper", pos:"SG"}, {n:"Karim Lopez", pos:"SF"}, {n:"Quinten Post", pos:"PF"}, {n:"Isaiah Stewart", pos:"C"}], twoway:[{n:"Carson Cooper", pos:"PF/C"}]},
+  "Heat": {starters:[{n:"Davion Mitchell", pos:"PG"}, {n:"Klay Thompson", pos:"SG"}, {n:"Pelle Larsson", pos:"SF"}, {n:"Giannis Antetokounmpo", pos:"PF"}, {n:"Bam Adebayo", pos:"C"}], second:[{n:"Ryan Conwell", pos:"PG"}, {n:"Andrew Wiggins", pos:"SG"}, {n:"Myron Gardner", pos:"SF"}, {n:"Nikola Jovic", pos:"PF"}, {n:"Bobby Portis", pos:"C"}], third:[{n:"Dru Smith", pos:"PG"}, {n:"Tim Hardaway Jr.", pos:"SG"}, {n:"Simone Fontecchio", pos:"SF"}, {n:"Keshad Johnson", pos:"PF"}, {n:"Nick Richards", pos:"C"}], twoway:[{n:"Vladislav Goldin", pos:"C"}, {n:"Tre Donaldson", pos:"PG"}]},
+  "Bucks": {starters:[{n:"Ryan Rollins", pos:"PG"}, {n:"Tyler Herro", pos:"SG"}, {n:"Jaime Jaquez Jr.", pos:"SF"}, {n:"Kyle Kuzma", pos:"PF"}, {n:"Kel'el Ware", pos:"C"}], second:[{n:"Brayden Burries", pos:"PG"}, {n:"Gary Trent Jr.", pos:"SG"}, {n:"Ousmane Dieng", pos:"SF"}, {n:"Nate Ament", pos:"PF"}, {n:"Jericho Sims", pos:"C"}], third:[{n:"Kasparas Jakucionis", pos:"PG"}, {n:"A.J. Green", pos:"SG"}, {n:"Caris LeVert", pos:"SF"}, {n:"Pete Nance", pos:"PF"}, {n:"Bogoljub Markovic", pos:"C"}], twoway:[{n:"Rafael Castro", pos:"C"}, {n:"Cormac Ryan", pos:"SG"}, {n:"Kam Jones", pos:"SG"}]},
+  "Timberwolves": {starters:[{n:"LaMelo Ball", pos:"PG"}, {n:"Ayo Dosunmu", pos:"SG"}, {n:"Jaden McDaniels", pos:"SF"}, {n:"Jonathan Kuminga", pos:"PF"}, {n:"Rudy Gobert", pos:"C"}], second:[{n:"Bones Hyland", pos:"PG"}, {n:"Terrence Shannon Jr.", pos:"SG"}, {n:"Cody Williams", pos:"SF"}, {n:"Trey Lyles", pos:"PF"}, {n:"Joan Beringer", pos:"C"}], third:[{n:"Zyon Pullin", pos:"PG"}, {n:"Isaiah Evans", pos:"SG"}, {n:"Rocco Zikarsky", pos:"PF"}, {n:"John Broome", pos:"C"}], twoway:[{n:"Trey Kaufman-Renn", pos:"PF/C"}, {n:"Enrique Freeman", pos:"PF/C"}]},
+  "Pelicans": {starters:[{n:"Jeremiah Fears", pos:"PG"}, {n:"Herbert Jones", pos:"SG"}, {n:"Michael Porter Jr.", pos:"SF"}, {n:"Zion Williamson", pos:"PF"}, {n:"Yves Missi", pos:"C"}], second:[{n:"AJ Johnson", pos:"PG"}, {n:"Bryce McGowens", pos:"SG"}, {n:"Saddiq Bey", pos:"SF"}, {n:"Karlo Matkovic", pos:"PF"}, {n:"Derik Queen", pos:"C"}], third:[{n:"Bennedict Mathurin", pos:"SG"}, {n:"Terance Mann", pos:"SF"}, {n:"Trendon Watford", pos:"PF"}, {n:"Deandre Jordan", pos:"C"}], twoway:[{n:"Malik Dia", pos:"PF"}, {n:"Jaron Pierre Jr.", pos:"SG"}]},
+  "Knicks": {starters:[{n:"Jalen Brunson", pos:"PG"}, {n:"Mikal Bridges", pos:"SG"}, {n:"Josh Hart", pos:"SF"}, {n:"OG Anunoby", pos:"PF"}, {n:"Karl-Anthony Towns", pos:"C"}], second:[{n:"Jose Alvarado", pos:"PG"}, {n:"Tyler Kolek", pos:"SG"}, {n:"Landry Shamet", pos:"SF"}, {n:"Mohamed Diawara", pos:"PF"}, {n:"Andre Drummond", pos:"C"}], third:[{n:"Miles McBride", pos:"PG"}, {n:"Jordan Clarkson", pos:"SG"}, {n:"Dalton Knecht", pos:"SF"}, {n:"Pacome Dadiet", pos:"PF"}, {n:"James Wiseman", pos:"C"}], twoway:[{n:"Tyler Nickel", pos:"SF"}]},
+  "Thunder": {starters:[{n:"Shai Gilgeous-Alexander", pos:"PG"}, {n:"Jared McCain", pos:"SG"}, {n:"Ajay Mitchell", pos:"SF"}, {n:"Aday Mara", pos:"PF"}, {n:"Isaiah Hartenstein", pos:"C"}], second:[{n:"Bennett Stirtz", pos:"PG"}, {n:"Josh Dix", pos:"SG"}, {n:"Micah Peavy", pos:"SF"}, {n:"Kenrich Williams", pos:"PF"}, {n:"Jaylin Williams", pos:"C"}], third:[{n:"Nikola Topic", pos:"PG"}, {n:"Nique Clifford", pos:"SG"}, {n:"Alex Caruso", pos:"SF"}, {n:"Brooks Barnhizer", pos:"PF"}], twoway:[{n:"Otega Oweh", pos:"SG/SF"}]},
+  "Magic": {starters:[{n:"Jalen Suggs", pos:"PG"}, {n:"Desmond Bane", pos:"SG"}, {n:"Anthony Black", pos:"SF"}, {n:"Franz Wagner", pos:"PF"}, {n:"Wendell Carter Jr.", pos:"C"}], second:[{n:"Jevon Carter", pos:"PG"}, {n:"Jase Richardson", pos:"SG"}, {n:"Tristan da Silva", pos:"SF"}, {n:"Jamal Cain", pos:"PF"}, {n:"Goga Bitadze", pos:"C"}], third:[{n:"Kevin Porter Jr.", pos:"PG"}, {n:"Alex Morales", pos:"SG"}, {n:"Jonathan Isaac", pos:"SF"}, {n:"Colin Castleton", pos:"PF"}, {n:"Nikola Vucevic", pos:"C"}], twoway:[{n:"Izaiyah Nelson", pos:"C"}]},
+  "76ers": {starters:[{n:"Tyrese Maxey", pos:"PG"}, {n:"VJ Edgecombe", pos:"SG"}, {n:"Jaylen Brown", pos:"SF"}, {n:"LeBron James", pos:"PF"}, {n:"Joel Embiid", pos:"C"}], second:[{n:"Anfernee Simons", pos:"PG"}, {n:"Kentavious Caldwell-Pope", pos:"SG"}, {n:"Dominick Barlow", pos:"SF"}, {n:"Dean Wade", pos:"PF"}, {n:"Jabari Walker", pos:"C"}], third:[{n:"LaBaron Philon", pos:"PG"}, {n:"Rayan Rupert", pos:"SG"}, {n:"Justin Edwards", pos:"SF"}, {n:"Adem Bona", pos:"PF"}, {n:"Tacko Fall", pos:"C"}], twoway:[{n:"Caleb Love", pos:"SG/PG"}]},
+  "Suns": {starters:[{n:"DeJounte Murray", pos:"PG"}, {n:"Devin Booker", pos:"SG"}, {n:"Dillon Brooks", pos:"SF"}, {n:"Miles Bridges", pos:"PF"}, {n:"Oso Ighodaro", pos:"C"}], second:[{n:"Collin Gillespie", pos:"PG"}, {n:"Jordan Goodwin", pos:"SG"}, {n:"Luke Kennard", pos:"SF"}, {n:"Ryan Dunn", pos:"PF"}, {n:"Khaman Maluach", pos:"C"}], third:[{n:"Pat Spencer", pos:"PG"}, {n:"Jamaree Bouyea", pos:"SG"}, {n:"Rasheer Fleming", pos:"SF"}, {n:"Koa Peat", pos:"PF"}, {n:"Duop Reath", pos:"C"}], twoway:[{n:"CJ Huntley", pos:"SF"}, {n:"Koby Brea", pos:"SG/PG"}]},
+  "Trail Blazers": {starters:[{n:"Ja Morant", pos:"PG"}, {n:"Damian Lillard", pos:"SG"}, {n:"Deni Avdija", pos:"SF"}, {n:"Toumani Camara", pos:"PF"}, {n:"Donovan Clingan", pos:"C"}], second:[{n:"Scoot Henderson", pos:"PG"}, {n:"Jrue Holiday", pos:"SG"}, {n:"Sidy Cissoko", pos:"SF"}, {n:"Micah Potter", pos:"PF"}, {n:"Robert Williams", pos:"C"}], third:[{n:"John Tonje", pos:"PG"}, {n:"Chris Youngblood", pos:"SG"}, {n:"Jayson Kent", pos:"SF"}, {n:"Branden Carlson", pos:"PF"}, {n:"Yang Hansen", pos:"C"}], twoway:[]},
+  "Kings": {starters:[{n:"Darius Acuff Jr.", pos:"PG"}, {n:"Zach LaVine", pos:"SG"}, {n:"Keegan Murray", pos:"SF"}, {n:"De'Andre Hunter", pos:"PF"}, {n:"Domantas Sabonis", pos:"C"}], second:[{n:"Malik Monk", pos:"PG"}, {n:"Emanuel Sharp", pos:"SG"}, {n:"Leaky Black", pos:"SF"}, {n:"Precious Achiuwa", pos:"PF"}, {n:"Dylan Cardwell", pos:"C"}], third:[{n:"Gabe Vincent", pos:"PG"}, {n:"Sean Pedulla", pos:"SG"}, {n:"Daeqwon Plowden", pos:"SF"}, {n:"Alex Karaban", pos:"PF"}, {n:"Maxime Raynaud", pos:"C"}], twoway:[{n:"Jonathan Mogbo", pos:"PF/C"}, {n:"Adam Flagler", pos:"SG"}]},
+  "Spurs": {starters:[{n:"De'Aaron Fox", pos:"PG"}, {n:"Stephon Castle", pos:"SG"}, {n:"Julian Champagnie", pos:"SF"}, {n:"Devin Vassell", pos:"PF"}, {n:"Victor Wembanyama", pos:"C"}], second:[{n:"Dylan Harper", pos:"PG"}, {n:"Carter Bryant", pos:"SG"}, {n:"Harrison Barnes", pos:"SF"}, {n:"Keldon Johnson", pos:"PF"}, {n:"Luke Kornet", pos:"C"}], third:[{n:"Jordan McLaughlin", pos:"PG"}, {n:"Ja'Kobi Gillespie", pos:"SG"}, {n:"David Jones Garcia", pos:"SF"}, {n:"Maliq Brown", pos:"PF"}, {n:"Tarris Reed Jr.", pos:"C"}], twoway:[]},
+  "Raptors": {starters:[{n:"Immanuel Quickley", pos:"PG"}, {n:"Ja'Kobe Walter", pos:"SG"}, {n:"Scottie Barnes", pos:"SF"}, {n:"Allen Graves", pos:"PF"}, {n:"Jakob Poeltl", pos:"C"}], second:[{n:"Jamal Shead", pos:"PG"}, {n:"Alijah Martin", pos:"SG"}, {n:"RJ Barrett", pos:"SF"}, {n:"Collin Murray-Boyles", pos:"PF"}, {n:"Jamison Battle", pos:"C"}], third:[{n:"Malachi Smith", pos:"PG"}, {n:"Jaden Bradley", pos:"SG"}, {n:"Kyle Anderson", pos:"SF"}, {n:"Kevin McCullar Jr.", pos:"PF"}, {n:"Trayce Jackson-Davis", pos:"C"}], twoway:[{n:"Trey Jemison", pos:"C"}, {n:"Chucky Hepburn", pos:"PG"}]},
+  "Jazz": {starters:[{n:"Keyonte George", pos:"PG"}, {n:"Darryn Peterson", pos:"SG"}, {n:"Josh Green", pos:"SF"}, {n:"Lauri Markkanen", pos:"PF"}, {n:"Jusuf Nurkic", pos:"C"}], second:[{n:"Isaiah Collier", pos:"PG"}, {n:"Josh Okogie", pos:"SG"}, {n:"Brice Sensabaugh", pos:"SF"}, {n:"Ace Bailey", pos:"PF"}, {n:"Jaxson Hayes", pos:"C"}], third:[{n:"Kobe Bufkin", pos:"PG"}, {n:"Cam Thomas", pos:"SG"}, {n:"Svi Mykhailiuk", pos:"SF"}, {n:"Kyle Filipowski", pos:"PF"}, {n:"Mo Bamba", pos:"C"}], twoway:[{n:"Blake Hinson", pos:"SF"}, {n:"Trey Alexander", pos:"SG"}, {n:"Tamar Bates", pos:"SG"}]},
+  "Wizards": {starters:[{n:"Trae Young", pos:"PG"}, {n:"AJ Dybantsa", pos:"SG"}, {n:"Kyshawn George", pos:"SF"}, {n:"Anthony Davis", pos:"PF"}, {n:"Alex Sarr", pos:"C"}], second:[{n:"Bub Carrington", pos:"PG"}, {n:"Tre Johnson", pos:"SG"}, {n:"Bilal Coulibaly", pos:"SF"}, {n:"Khris Middleton", pos:"PF"}, {n:"Deandre Ayton", pos:"C"}], third:[{n:"Tre Mann", pos:"PG"}, {n:"Will Riley", pos:"SG"}, {n:"Anthony Gill", pos:"SF"}, {n:"Felix Okpara", pos:"PF"}, {n:"Tristan Vukcevic", pos:"C"}], twoway:[{n:"Jamir Watkins", pos:"SF"}]},
+};
+const NBA_DEPTH_INJ = {
+  "Hawks": {"CJ McCollum": "O", "Henri Veesaar": "O", "Keshon Gilbert": "O", "Asa Newell": "O", "Mouhamed Gueye": "O", "Luguentz Dort": "O"},
+  "Celtics": {},
+  "Nets": {"Grant Nelson": "Q", "Nolan Traore": "O", "Moritz Wagner": "Q"},
+  "Hornets": {"Kon Knueppel": "O"},
+  "Bulls": {"Caleb Wilson": "O"},
+  "Cavaliers": {"Craig Porter Jr.": "Q", "Meleek Thomas": "Q", "Norchad Omier": "O", "Nae'qwan Tomlin": "O"},
+  "Mavericks": {"Tarik Biberovic": "O", "Dereck Lively II": "O", "Sergio De Larrea": "O"},
+  "Nuggets": {"Spencer Jones": "O"},
+  "Pistons": {"Cade Cunningham": "O", "Taurean Prince": "O", "Paul Reed": "Q", "Jalen Duren": "O", "Javonte Green": "Q"},
+  "Warriors": {"De'Anthony Melton": "Q", "Draymond Green": "Q", "Charles Bassey": "Q", "Kristaps Porzingis": "O"},
+  "Rockets": {},
+  "Pacers": {"Ben Sheppard": "O", "Quenton Jackson": "O"},
+  "Clippers": {"Yanic Konan Niederhauser": "Q", "Jordan Miller": "O", "Bradley Beal": "O"},
+  "Lakers": {"Luka Doncic": "Q"},
+  "Grizzlies": {"Cameron Boozer": "O", "Ty Jerome": "O", "Richie Saunders": "O", "Karim Lopez": "O", "GG Jackson II": "O"},
+  "Heat": {"Pelle Larsson": "D"},
+  "Bucks": {"Kyle Kuzma": "O", "Myles Turner": "O", "Gary Trent Jr.": "Q"},
+  "Timberwolves": {"Jaylen Clark": "Q", "Anthony Edwards": "O", "Joan Beringer": "Q", "LaMelo Ball": "O"},
+  "Pelicans": {"Karlo Matkovic": "Q", "Bennedict Mathurin": "Q"},
+  "Knicks": {"OG Anunoby": "Q", "Jordan Clarkson": "O", "Miles McBride": "O", "N. Dante": "O"},
+  "Thunder": {"Otega Oweh": "O", "Thomas Sorber": "O", "Chet Holmgren": "O", "Jaylin Williams": "O", "Jalen Williams": "O", "Cason Wallace": "O"},
+  "Magic": {"Jonathan Isaac": "O", "Paolo Banchero": "O", "Noah Penda": "O", "Alex Morales": "Q", "Izaiyah Nelson": "O"},
+  "76ers": {"Jaylen Brown": "O", "Dean Wade": "O", "Ariel Hukporti": "O"},
+  "Suns": {"Mark Williams": "O", "Luke Kennard": "D"},
+  "Trail Blazers": {"Jrue Holiday": "O", "Shaedon Sharpe": "O", "Vit Krejci": "O", "Yang Hansen": "Q", "Damian Lillard": "D"},
+  "Kings": {"Ben Simmons": "O", "Zach LaVine": "O"},
+  "Spurs": {"Luke Kornet": "Q", "Jayden Quaintance": "O", "Tobias Harris": "O", "De'Aaron Fox": "Q", "Keldon Johnson": "O"},
+  "Raptors": {"Trayce Jackson-Davis": "O", "Kawhi Leonard": "O"},
+  "Jazz": {"Blake Hinson": "O", "Jaren Jackson Jr.": "O", "Jusuf Nurkic": "Q", "Josh Green": "O", "Svi Mykhailiuk": "Q"},
+  "Wizards": {"Justin Champagnie": "O", "Jamir Watkins": "O", "Tristan Vukcevic": "O"},
 };
 
 const NBA_TEAM_ABBR = {
