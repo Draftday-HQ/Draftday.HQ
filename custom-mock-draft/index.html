@@ -4960,6 +4960,12 @@ async function fetchMedia(playerId){
   return data || [];
 }
 const MEDIA_MAX_MB = 50;
+function mediaSafeUrl(u){ u = String(u || '').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u = 'https://' + u; try{ const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; }catch(e){ return ''; } }
+function mediaCreditHTML(m){
+  const name = mediaEsc(m.credit_name || m.author_name || 'Draft Day HQ');
+  const url = m.credit_name ? mediaSafeUrl(m.credit_url) : '';
+  return url ? `<a href="${mediaEsc(url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:var(--gold);">${name}</a>` : name;
+}
 function parseVideoLink(u){
   u = String(u || '').trim();
   let m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
@@ -4984,9 +4990,9 @@ function mediaCardHTML(m){
   return `<div class="media-card" onclick="openMediaPlayer(${m.id})">
     <div class="media-thumb">${mediaThumbHTML(m)}<div class="media-play">&#9654;</div></div>
     <div class="media-info"><h4>${mediaEsc(m.title)}</h4>
-      <div class="media-meta">${mediaEsc(m.author_name || 'Draft Day HQ')}${when ? ' &middot; ' + when : ''}</div>
+      <div class="media-meta">${mediaCreditHTML(m)}${when ? ' &middot; ' + when : ''}</div>
       ${tags ? `<div class="media-tags">${tags}</div>` : ''}
-      ${canDel ? `<button class="media-del" onclick="event.stopPropagation(); deleteMedia(${m.id})">Delete</button>` : ''}
+      ${canDel ? `<div style="display:flex; gap:12px;"><button class="media-del" style="color:var(--gold);" onclick="event.stopPropagation(); editMediaCredit(${m.id})">Edit credit</button><button class="media-del" onclick="event.stopPropagation(); deleteMedia(${m.id})">Delete</button></div>` : ''}
     </div></div>`;
 }
 function mediaOpenPlayer(id){
@@ -5015,17 +5021,39 @@ async function loadProfileMedia(playerId){
     grid.innerHTML = rows.map(mediaCardHTML).join('');
   }catch(e){ wrap.style.display = 'none'; }
 }
+function mediaCloseModal(){
+  document.getElementById('mediaPlayerModal')?.remove();
+  if(/^#video-/.test(location.hash)) try{ history.replaceState(history.state, '', location.pathname + location.search + '#articles'); }catch(e){}
+}
+function mediaShareLink(id){ return location.origin + '/#video-' + id; }
+function mediaCopyLink(id, btn){
+  shareCopyText(mediaShareLink(id), () => { if(btn){ const t = btn.textContent; btn.textContent = 'Link copied'; setTimeout(() => btn.textContent = t, 1800); } });
+}
+async function openMediaById(id){
+  try{
+    let m = mediaCache.find(x => x.id === id);
+    if(!m){
+      const { data, error } = await sb.from('player_media').select('*').eq('id', id).maybeSingle();
+      if(error || !data) return;
+      m = data; mediaCache.push(m);
+    }
+    showView('articles');
+    openMediaPlayer(id);
+  }catch(e){}
+}
 function openMediaPlayer(id){
   const m = mediaCache.find(x => x.id === id); if(!m) return;
+  try{ history.replaceState(history.state, '', location.pathname + location.search + '#video-' + id); }catch(e){}
   document.getElementById('mediaPlayerModal')?.remove();
   const ov = document.createElement('div');
   ov.className = 'modal-overlay open'; ov.id = 'mediaPlayerModal';
-  ov.onclick = e => { if(e.target === ov){ ov.remove(); } };
-  const tags = (m.player_ids || []).map(pid => { const pl = players.find(x => x.id === pid); return pl ? `<button class="media-tag" onclick="document.getElementById('mediaPlayerModal').remove(); mediaOpenPlayer(${pid})">${mediaEsc(pl.name)}</button>` : ''; }).join('');
+  ov.onclick = e => { if(e.target === ov){ mediaCloseModal(); } };
+  const tags = (m.player_ids || []).map(pid => { const pl = players.find(x => x.id === pid); return pl ? `<button class="media-tag" onclick="mediaCloseModal(); mediaOpenPlayer(${pid})">${mediaEsc(pl.name)}</button>` : ''; }).join('');
   ov.innerHTML = `<div class="modal-box media-player-box" style="max-width:900px; width:94vw;">
-    <button class="modal-close" onclick="document.getElementById('mediaPlayerModal').remove()">&times;</button>
+    <button class="modal-close" onclick="mediaCloseModal()">&times;</button>
     <h2 style="margin:0 0 10px; font-size:1.2rem;">${mediaEsc(m.title)}</h2>
     ${(() => { const l = parseVideoLink(m.video_url); return l ? `<div style="position:relative; aspect-ratio:16/9;"><iframe src="${l.embed}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:8px;"></iframe></div>` : `<video src="${mediaEsc(m.video_url)}" controls autoplay playsinline></video>`; })()}
+    <div class="media-meta" style="margin-top:8px; display:flex; gap:14px; align-items:center; flex-wrap:wrap;"><span>By ${mediaCreditHTML(m)}</span><button class="media-tag" onclick="mediaCopyLink(${m.id}, this)">Copy link</button></div>
     ${m.description ? `<p style="margin:10px 0 0; color:var(--paper-dim);">${mediaEsc(m.description)}</p>` : ''}
     ${tags ? `<div class="media-tags" style="margin-top:10px;">${tags}</div>` : ''}</div>`;
   document.body.appendChild(ov);
@@ -5044,6 +5072,8 @@ function renderMediaUploadForm(){
     <input type="file" id="mediaFile" accept="video/*">
     <div style="font-size:.74rem; color:var(--paper-dim);">Files up to ${MEDIA_MAX_MB} MB. For anything bigger, upload it to YouTube (unlisted works) or Google Drive (share it as "Anyone with the link") and paste the link below instead.</div>
     <input type="text" id="mediaLink" placeholder="Or paste a YouTube, Google Drive or Vimeo link">
+    <input type="text" id="mediaCreditName" maxlength="80" placeholder="Credit: who made this video? (leave blank to credit yourself)">
+    <input type="text" id="mediaCreditUrl" placeholder="Link to their profile (optional, for example an Instagram or X page)">
     <div>
       <input type="text" id="mediaPlayerInput" list="mediaPlayerList" placeholder="Tag a player (type a name, then pick it)" onchange="mediaAddTag(this)">
       <datalist id="mediaPlayerList">${players.map(p => `<option value="${mediaEsc(p.name)}"></option>`).join('')}</datalist>
@@ -5069,6 +5099,8 @@ async function uploadMedia(){
   const desc = document.getElementById('mediaDesc').value.trim();
   const file = document.getElementById('mediaFile').files[0];
   const link = document.getElementById('mediaLink').value.trim();
+  const creditName = document.getElementById('mediaCreditName').value.trim();
+  const creditUrl = mediaSafeUrl(document.getElementById('mediaCreditUrl').value);
   const say = (t, err) => { msg.textContent = t; msg.className = 'modal-msg' + (err ? ' error' : ''); };
   if(!isContentEditor() || !currentUser) return say('Only founders and analysts can upload.', true);
   if(!title) return say('Add a title.', true);
@@ -5077,6 +5109,8 @@ async function uploadMedia(){
   if(link && !parseVideoLink(link)) return say('That link is not a YouTube, Google Drive or Vimeo video.', true);
   if(file && !/^video\//.test(file.type)) return say('That file is not a video.', true);
   if(file && file.size > MEDIA_MAX_MB * 1048576) return say('That file is ' + Math.round(file.size / 1048576) + ' MB and the limit is ' + MEDIA_MAX_MB + ' MB. Trim or compress it, or upload it to YouTube and paste the link instead.', true);
+  if(document.getElementById('mediaCreditUrl').value.trim() && !creditUrl) return say('That profile link is not a valid web address.', true);
+  if(creditUrl && !creditName) return say('Add the name to credit, or clear the profile link.', true);
   if(!mediaTagIds.length) return say('Tag at least one player so it shows on their profile.', true);
   btn.disabled = true; say(file ? 'Uploading, this can take a minute for large videos...' : 'Saving...');
   try{
@@ -5089,9 +5123,9 @@ async function uploadMedia(){
       url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
     }
     const authorName = (typeof currentProfile !== 'undefined' && currentProfile && currentProfile.username) ? currentProfile.username : (currentUser.email || '').split('@')[0];
-    const { error } = await sb.from('player_media').insert({ title, description: desc || null, video_path: path, video_url: url, player_ids: mediaTagIds, author_id: currentUser.id, author_name: authorName });
+    const { error } = await sb.from('player_media').insert({ title, description: desc || null, video_path: path, video_url: url, player_ids: mediaTagIds, author_id: currentUser.id, author_name: authorName, credit_name: creditName || null, credit_url: (creditName && creditUrl) ? creditUrl : null });
     if(error){ if(path) await sb.storage.from('media').remove([path]); throw error; }
-    document.getElementById('mediaTitle').value = ''; document.getElementById('mediaDesc').value = ''; document.getElementById('mediaFile').value = ''; document.getElementById('mediaLink').value = '';
+    document.getElementById('mediaTitle').value = ''; document.getElementById('mediaDesc').value = ''; document.getElementById('mediaFile').value = ''; document.getElementById('mediaLink').value = ''; document.getElementById('mediaCreditName').value = ''; document.getElementById('mediaCreditUrl').value = '';
     mediaTagIds = []; mediaRenderChips();
     say('Uploaded.');
     loadMediaPage();
@@ -5101,6 +5135,34 @@ async function uploadMedia(){
     say(big ? 'The server rejected that file as too large (limit ' + MEDIA_MAX_MB + ' MB). Upload it to YouTube and paste the link instead.' : 'Could not upload: ' + (e.message || 'try again.'), true);
   }
   btn.disabled = false;
+}
+function editMediaCredit(id){
+  const m = mediaCache.find(x => x.id === id); if(!m) return;
+  document.getElementById('mediaCreditModal')?.remove();
+  const ov = document.createElement('div'); ov.className = 'modal-overlay open'; ov.id = 'mediaCreditModal';
+  ov.innerHTML = `<div class="modal-box" style="max-width:460px;">
+    <button class="modal-close" onclick="document.getElementById('mediaCreditModal').remove()">&times;</button>
+    <h2 style="margin:0 0 12px; font-size:1.1rem;">Edit credit</h2>
+    <div class="media-form" style="border:0; padding:0; margin:0;">
+      <input type="text" id="mcName" maxlength="80" placeholder="Who made this video?" value="${mediaEsc(m.credit_name || '')}">
+      <input type="text" id="mcUrl" placeholder="Link to their profile (optional)" value="${mediaEsc(m.credit_url || '')}">
+      <div><button class="btn btn-solid" onclick="saveMediaCredit(${id})">Save</button></div>
+      <div class="modal-msg" id="mcMsg"></div>
+    </div></div>`;
+  document.body.appendChild(ov); try{ bringModalToFront(ov); }catch(e){}
+}
+async function saveMediaCredit(id){
+  const name = document.getElementById('mcName').value.trim(), raw = document.getElementById('mcUrl').value.trim(), url = mediaSafeUrl(raw);
+  const msg = document.getElementById('mcMsg');
+  if(raw && !url){ msg.textContent = 'That is not a valid web address.'; msg.className = 'modal-msg error'; return; }
+  if(url && !name){ msg.textContent = 'Add a name, or clear the link.'; msg.className = 'modal-msg error'; return; }
+  try{
+    const { error } = await sb.from('player_media').update({ credit_name: name || null, credit_url: (name && url) ? url : null }).eq('id', id);
+    if(error) throw error;
+    document.getElementById('mediaCreditModal').remove();
+    loadMediaPage();
+    document.querySelectorAll('[id^="profileMediaGrid-"]').forEach(g => loadProfileMedia(parseInt(g.id.split('-')[1], 10)));
+  }catch(e){ msg.textContent = 'Could not save: ' + (e.message || 'try again.'); msg.className = 'modal-msg error'; }
 }
 async function deleteMedia(id){
   const m = mediaCache.find(x => x.id === id); if(!m) return;
@@ -15073,6 +15135,7 @@ function routeFromHash(h){
     return;
   }
   { const pidx = playerIdxFromSlug(h); if(pidx >= 0){ openProfile(pidx); return; } }
+  if((m = /^video-(\d+)$/.exec(h))){ openMediaById(Number(m[1])); return; }
   if((m = /^article-(\d+)$/.exec(h))){
     if(typeof openArticleDetail === 'function') openArticleDetail(Number(m[1]));
     return;
