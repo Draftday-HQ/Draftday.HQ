@@ -41,7 +41,7 @@
     --mono:'Space Mono', monospace;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; overflow-x:hidden; max-width:100%;}
   body{
     background:var(--void);
     color:var(--paper);
@@ -2077,8 +2077,11 @@
     .weekly-claim-pending{padding:5px 10px; font-size:.62rem;}
     nav.links{display:none;}
     .nav-social{display:none;}
-    .acct-btn{font-size:.6rem; padding:8px 10px; max-width:none; min-width:0; white-space:nowrap;}
-    .nav-wrap{gap:10px; padding:14px 14px;}
+    .acct-btn{font-size:.6rem; padding:8px 10px; max-width:none; min-width:0; white-space:nowrap; flex:0 1 auto; max-width:calc(100vw - 200px); overflow:hidden;}
+    .acct-btn-text{overflow:hidden; text-overflow:ellipsis;}
+    .acct-btn-text .acct-tag{display:none;}
+    .nav-wrap{gap:10px; padding:14px 14px; min-width:0; width:100%;}
+    header, .ticker{max-width:100vw; overflow-x:clip;}
     .burger{display:block;}
     .hero-inner{grid-template-columns:1fr;}
     .fan{height:320px; margin-top:20px; touch-action:pan-y;}
@@ -2641,6 +2644,9 @@
   .snap-cat{display:inline-flex; align-items:center; gap:6px; white-space:nowrap; line-height:1; border:1px solid var(--steel-soft); border-radius:999px; padding:5px 12px; font-size:.78rem; cursor:pointer; color:var(--paper);}
   .snap-cat:has(input:checked){border-color:var(--gold); background:rgba(198,161,91,.14);}
   .snap-cat input{accent-color:var(--gold); margin:0;}
+.depth-default-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; border:1px solid var(--gold); background:rgba(198,161,91,.08); padding:10px 14px; margin:0 0 12px; font-size:.82rem;}
+  .depth-default-bar .btn{padding:8px 14px; font-size:.7rem;}
+  .depth-default-msg{font-family:var(--mono); font-size:.7rem; color:var(--gold);}
   /* ===== Adjustable depth chart ===== */
   .depth-top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 16px; padding-right:36px;}
   .depth-top h2{margin:0;}
@@ -9508,7 +9514,7 @@ function mockPicksForTeam(teamName){
 }
 const NBA_INJ_POS = {"Henri Veesaar":"C","Mouhamed Gueye":"PF","Nolan Traore":"PG","Kon Knueppel":"SG/SF","Caleb Wilson":"PF","Nae'qwan Tomlin":"SF/PF","Dereck Lively II":"C","Sergio De Larrea":"PG/SG","Taurean Prince":"SF","Kristaps Porzingis":"C/PF","Ben Sheppard":"SG","Quenton Jackson":"SG","Jordan Miller":"SF","Bradley Beal":"SG","Cameron Boozer":"PF","Richie Saunders":"SG/SF","GG Jackson II":"PF","Myles Turner":"C","Jaylen Clark":"SG/SF","Anthony Edwards":"SG","Thomas Sorber":"C","Chet Holmgren":"C/PF","Jalen Williams":"SF/SG","Cason Wallace":"SG/PG","Paolo Banchero":"PF","Noah Penda":"SF/PF","Ariel Hukporti":"C","Mark Williams":"C","Shaedon Sharpe":"SG","Vit Krejci":"SG/SF","Ben Simmons":"PG/PF","Jayden Quaintance":"C/PF","Tobias Harris":"PF","Kawhi Leonard":"SF","Jaren Jackson Jr.":"PF/C","Justin Champagnie":"SF"};
 function depthInjOf(team, n){ const m = (typeof NBA_DEPTH_INJ !== 'undefined' && NBA_DEPTH_INJ[team]) || {}; return m[n] || null; }
-function depthInjTag(team, n){ const s = depthInjOf(team, n); return s ? `<span class="inj inj-${s}" title="${s==='O'?'Out':s==='Q'?'Questionable':'Doubtful'}">${s}</span>` : ''; }
+function depthInjTag(team, n){ return ''; } // injured players stay on the chart, but no injury badge is shown
 // Players listed as injured who were left out of the saved chart come back in, slotted by salary rank.
 function depthAddInjured(st, teamName){
   const inj = (typeof NBA_DEPTH_INJ !== 'undefined' && NBA_DEPTH_INJ[teamName]) || {};
@@ -9532,7 +9538,7 @@ function depthAddInjured(st, teamName){
 function getDepthState(teamName){
   const chart = NBA_DEPTH_CHARTS[teamName];
   const posOrder = {PG:0, SG:1, SF:2, PF:3, C:4};
-  const sorted = (l) => (l || []).map(x => ({n:x.n, pos:x.pos})).sort((a,b) => (posOrder[a.pos.split('/')[0]]??5) - (posOrder[b.pos.split('/')[0]]??5));
+  const sorted = (l) => { const m = (l || []).map(x => x.cp ? ({n:x.n, pos:x.pos, cp:x.cp}) : ({n:x.n, pos:x.pos})); return (chart && chart.custom) ? m : m.sort((a,b) => (posOrder[a.pos.split('/')[0]]??5) - (posOrder[b.pos.split('/')[0]]??5)); };
   let st = depthEdits[teamName];
   if(!st){
     st = depthEdits[teamName] = { cols: {
@@ -9585,7 +9591,62 @@ function depthFlip(d){
   renderDepthChart();
 }
 function depthSetPick(i){ depthViewIdx = (i === '' || i === null) ? null : parseInt(i, 10); renderDepthChart(); }
+
+/* ===== Site-wide default depth charts (set by the owner only) ===== */
+let officialDepth = {}, NBA_DEPTH_ORIG = null, depthDefaultMode = false;
+function isDepthOwner(){ return !!(currentUser && currentUser.id === MASTER_BOARD_USER_ID); }
+async function loadOfficialDepth(){
+  try{
+    if(!NBA_DEPTH_ORIG) NBA_DEPTH_ORIG = JSON.parse(JSON.stringify(NBA_DEPTH_CHARTS));
+    const { data, error } = await sb.from('official_depth_charts').select('charts').eq('id', 1).maybeSingle();
+    if(error) throw error;
+    officialDepth = (data && data.charts && typeof data.charts === 'object') ? data.charts : {};
+    Object.keys(officialDepth).forEach(t => { if(NBA_DEPTH_CHARTS[t] && officialDepth[t] && officialDepth[t].starters) NBA_DEPTH_CHARTS[t] = officialDepth[t]; });
+    depthEdits = {};
+  }catch(e){ officialDepth = {}; }
+}
+function openDefaultDepthEditor(){
+  if(!isDepthOwner()) return;
+  try{ document.getElementById('profileModal')?.classList.remove('open'); }catch(e){}
+  showDepthChartPopup();
+  depthDefaultMode = true; depthEditMode = true;
+  renderDepthChart();
+}
+function depthDefaultToolsHtml(teamName){
+  if(!depthDefaultMode || !isDepthOwner()) return '';
+  const has = !!officialDepth[teamName];
+  return `<div class="depth-default-bar"><span>Editing the site default for the ${teamName}${has ? ' (custom default set)' : ' (original)'}. Everyone sees this chart unless they edit it themselves.</span><button class="btn btn-solid" onclick="saveDefaultDepth()">Save as site default</button>${has ? `<button class="btn btn-ghost" onclick="clearDefaultDepth()">Restore original</button>` : ''}<span id="depthDefaultMsg" class="depth-default-msg"></span></div>`;
+}
+async function saveDefaultDepth(){
+  const msg = document.getElementById('depthDefaultMsg');
+  if(!isDepthOwner()) return;
+  const team = curDepthTeam(), st = getDepthState(team);
+  if(!NBA_DEPTH_ORIG) NBA_DEPTH_ORIG = JSON.parse(JSON.stringify(NBA_DEPTH_CHARTS));
+  const strip = l => l.filter(it => !it.rookie).map(it => { const o = { n: it.n, pos: it.pos }; if(it.cp) o.cp = it.cp; return o; });
+  const chart = { starters: strip(st.cols.starters), second: strip(st.cols.second), third: strip(st.cols.third), twoway: strip(st.cols.twoway), custom: true };
+  const next = Object.assign({}, officialDepth, { [team]: chart });
+  try{
+    const { error } = await sb.from('official_depth_charts').upsert({ id: 1, charts: next, updated_at: new Date().toISOString(), updated_by: currentUser.id });
+    if(error) throw error;
+    officialDepth = next; NBA_DEPTH_CHARTS[team] = chart;
+    renderDepthChart();
+    const m2 = document.getElementById('depthDefaultMsg'); if(m2) m2.textContent = 'Saved. This is now the default for everyone.';
+  }catch(e){ console.error(e); if(msg) msg.textContent = 'Could not save. Run official_depth_charts.sql in Supabase first.'; }
+}
+async function clearDefaultDepth(){
+  if(!isDepthOwner()) return;
+  const team = curDepthTeam(), next = Object.assign({}, officialDepth); delete next[team];
+  try{
+    const { error } = await sb.from('official_depth_charts').upsert({ id: 1, charts: next, updated_at: new Date().toISOString(), updated_by: currentUser.id });
+    if(error) throw error;
+    officialDepth = next; if(NBA_DEPTH_ORIG && NBA_DEPTH_ORIG[team]) NBA_DEPTH_CHARTS[team] = NBA_DEPTH_ORIG[team];
+    delete depthEdits[team]; renderDepthChart();
+    const m2 = document.getElementById('depthDefaultMsg'); if(m2) m2.textContent = 'Restored the original chart.';
+  }catch(e){ const m2 = document.getElementById('depthDefaultMsg'); if(m2) m2.textContent = 'Could not restore.'; }
+}
+
 function showDepthChartPopup(saved){
+  depthDefaultMode = false;
   const had = !!depthSavedPicks;
   depthSavedPicks = Array.isArray(saved) ? saved : null;
   if(depthSavedPicks || had) depthEdits = {};
@@ -9715,7 +9776,7 @@ function courtHTML(teamName, st){
     </div></div>
     <p class="court-note">The face is the starter at each spot. Numbers show who is next up.</p>
     ${extra('Two-way', st.cols.twoway.map(x => ({n: x.n + ' ' + depthInjTag(teamName, x.n)})))}${extra('Off the team', st.cols.off)}
-    ${Object.keys((typeof NBA_DEPTH_INJ !== 'undefined' && NBA_DEPTH_INJ[teamName]) || {}).length ? `<p class="court-note"><span class="inj inj-O">O</span> out &nbsp; <span class="inj inj-Q">Q</span> questionable &nbsp; <span class="inj inj-D">D</span> doubtful</p>` : ''}`;
+    `;
 }
 
 function renderDepthChart(){
@@ -9767,7 +9828,8 @@ function renderDepthChart(){
         <button class="depth-edit-btn ${ed ? 'on' : ''}" onclick="toggleDepthEdit()">${ed ? 'Done' : 'Edit Depth Chart'}</button>
       </div>
     </div>
-    ${ed ? `<p class="depth-hint">Drag players between columns, or use the arrows on each card. Move anyone who will not be back into Off the Team: only you can put players there, and the front office stops counting them. Pick a Court spot on any card to choose where he stands on the court view. Injured players stay on the chart with their status tag. Changes last for this mock draft.</p>` : ''}
+    ${depthDefaultToolsHtml(teamName)}
+    ${ed ? `<p class="depth-hint">Drag players between columns, or use the arrows on each card. Move anyone who will not be back into Off the Team: only you can put players there, and the front office stops counting them. Pick a Court spot on any card to choose where he stands on the court view. Injured players stay on the chart. Changes last for this mock draft.</p>` : ''}
     ${hasChart ? '' : `<p class="profile-empty" style="margin:6px 0 10px;">We don't have this team's roster yet, but you can still place the players they draft.</p>`}
     <div class="depth-picks">
       <div class="depth-col-head"><span>Drafted This Mock</span><span class="depth-count">${picksList.length}</span></div>
@@ -14237,6 +14299,10 @@ function renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownF
       </div>
     </div>
 
+    ${(currentUser && currentUser.id === MASTER_BOARD_USER_ID) ? `<button class="adv-toggle" id="ownerDepthToggle" onclick="openDefaultDepthEditor()">
+      <span>Default Depth Charts</span><span class="arrow">›</span>
+    </button>` : ''}
+
     <button class="adv-toggle" id="myMockDraftsToggle" onclick="toggleMyMockDrafts()">
       <span>Mock Drafts</span><span class="arrow">▾</span>
     </button>
@@ -14762,12 +14828,14 @@ function updateAcctBtn(){
     const avatarHTML = currentProfile.avatar_url
       ? `<img src="${currentProfile.avatar_url}" alt="">`
       : SILHOUETTE_SVG;
-    btn.innerHTML = `<span class="acct-avatar-mini">${avatarHTML}</span><span class="acct-btn-text">${currentProfile.username} · $${Number(currentProfile.balance).toLocaleString()}${founderTag}</span>`;
+    btn.innerHTML = `<span class="acct-avatar-mini">${avatarHTML}</span><span class="acct-btn-text">${currentProfile.username} · $${Number(currentProfile.balance).toLocaleString()}<span class="acct-tag">${founderTag}</span></span>`;
     btn.classList.add('logged-in');
     btn.onclick = openProfileModal;
+    const od = document.getElementById('ownerDepthToggle'); if(od) od.style.display = (currentUser.id === MASTER_BOARD_USER_ID) ? '' : 'none';
     btn.title = 'View your profile';
   } else {
     btn.textContent = 'Sign In';
+    { const od = document.getElementById('ownerDepthToggle'); if(od) od.style.display = 'none'; }
     btn.classList.remove('logged-in');
     btn.onclick = openAuthModal;
     btn.title = '';
@@ -16254,6 +16322,7 @@ loadMockDraftProgress();
 loadSession();
 loadAndApplyMasterBoardRanking();
 loadOfficialMock();
+loadOfficialDepth();
 loadConsensusForProfiles();
 loadAndApplyDraftBoardFlags();
 loadAndApplyArticleOverrides();
