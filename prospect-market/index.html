@@ -8415,7 +8415,10 @@ async function sendWeeklyDigest(mode){
     }
     if(data && data.error) throw new Error(data.error);
     if(!data || !data.sent) say(data && data.note ? data.note : 'Nothing was sent.', true);
-    else say(mode === 'send' ? `<b>Sent</b> to ${data.sent} ${data.sent === 1 ? 'person' : 'people'}. ${data.risers} risers and ${data.fallers} fallers in this week's email.` : `<b>Preview sent</b> to your account email. ${data.risers} risers and ${data.fallers} fallers this week. Check your inbox (and spam).`);
+    else{
+      const inc = [`${data.risers} risers`, `${data.fallers} fallers`, `${data.articles || 0} articles`, `consensus top ${data.consensus || 0}`, data.mock ? 'new mock draft' : 'no new mock draft', `${data.stats || 0} stat leaders`].join(', ');
+      say(mode === 'send' ? `<b>Sent</b> to ${data.sent} ${data.sent === 1 ? 'person' : 'people'}. In this week's email: ${inc}.` : `<b>Preview sent</b> to your account email. In it: ${inc}. Check your inbox (and spam).`);
+    }
   }catch(e){
     say('Could not send: ' + (e.message || e), true);
   }
