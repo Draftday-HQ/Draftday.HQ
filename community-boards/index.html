@@ -1109,6 +1109,11 @@
   .ss-item .ss-t span{font-family:var(--mono); font-size:.7rem; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em;}
   .ss-item .ss-rk{font-family:var(--mono); font-size:.8rem; color:var(--gold);}
   .ss-empty{padding:22px 18px; font-family:var(--mono); font-size:.8rem; color:var(--paper-dim);}
+  .ss-tabs{display:flex; border-bottom:1px solid var(--steel-soft);}
+  .ss-tabs button{flex:1; background:none; border:0; border-bottom:2px solid transparent; color:var(--paper-dim); font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; padding:12px 8px; cursor:pointer;}
+  .ss-tabs button.on{color:var(--gold); border-bottom-color:var(--gold);}
+  .ss-item .ss-init{display:flex; width:100%; height:100%; align-items:center; justify-content:center; font-family:var(--mono); color:var(--gold);}
+  .ss-item .ss-tag{font-family:var(--mono); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold); padding:3px 8px; border-radius:12px; white-space:nowrap;}
   .board-filters{display:flex; flex-wrap:wrap; gap:8px 10px; margin-bottom:18px; align-items:center;}
   .board-filters .bf-lbl{font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper-dim); margin-right:2px;}
   .board-filters .chip{padding:7px 14px;}
@@ -5998,6 +6003,8 @@ async function advSave(){
       if(error) throw error;
     }
     rows.forEach(r => applyTrankAdv(r.player_id, r.data, r.season_label));
+    // Keep a dated copy of every upload so the weekly email can show week-over-week swings.
+    try{ for(let i = 0; i < rows.length; i += 100){ const { error: he } = await sb.from('player_adv_stats_history').insert(rows.slice(i, i + 100).map(r => ({ player_id: r.player_id, data: r.data, snapshot_at: r.updated_at }))); if(he){ console.warn('Stats history not saved (run adv_stats_history.sql)', he.message); break; } } }catch(e){}
     st.className = 'modal-msg'; st.textContent = `Saved. ${rows.length} players updated on the site.`;
     setTimeout(advUploadClose, 1600);
   }catch(e){ st.className = 'modal-msg error'; st.textContent = 'Could not save: ' + (e.message || e) + ' (run adv_stats_upload.sql in Supabase once if you have not).'; btn.disabled = false; }
@@ -8399,26 +8406,94 @@ async function rankHistoryReplay(onProgress){
   await Promise.all([worker(), worker(), worker(), worker()]);
   return rankReplayFromRows(rows);
 }
+let digestQueued = false;
+function nextMondayLabel(){
+  const n = new Date(), add = ((8 - n.getDay()) % 7) || 7;
+  const d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + (n.getDay() === 1 && n.getHours() < 9 ? 0 : add));
+  return d.toLocaleDateString('en-US', { weekday:'long', month:'short', day:'numeric' });
+}
+async function loadDigestQueue(){
+  const el = document.getElementById('digestQueue'); if(!el) return;
+  try{
+    const { data, error } = await sb.from('digest_note').select('note, updated_at, sent_at').eq('id', 1).maybeSingle();
+    if(error) throw error;
+    const box = document.getElementById('digestNote');
+    const note = (data && data.note) || '';
+    if(box && !box.value) box.value = note;
+    const used = data && data.sent_at && new Date(data.sent_at) >= new Date(data.updated_at);
+    digestQueued = !!note.trim() && !used;
+    let statsLine = '';
+    try{
+      const { data: sd } = await sb.from('player_adv_stats').select('updated_at').eq('source', 'trank').order('updated_at', { ascending: false }).limit(1);
+      const t = sd && sd[0] && sd[0].updated_at ? new Date(sd[0].updated_at) : null;
+      const fresh = !!t && (Date.now() - t.getTime()) < 5 * 86400000;
+      statsLine = `<br>${fresh ? '<b>Advanced stats are in</b> (uploaded ' + t.toLocaleDateString('en-US', { month:'short', day:'numeric' }) + ').' : '<b>Waiting on new advanced stats.</b> The Monday email holds until you upload them' + (t ? ' (last upload ' + t.toLocaleDateString('en-US', { month:'short', day:'numeric' }) + ')' : '') + '.'}`;
+    }catch(e){}
+    if(digestQueued){ el.className = 'mkt-rebuild-out'; el.innerHTML = `<b>Queued.</b> This note goes out ${nextMondayLabel()}, once the new advanced stats are in (from 9 AM Central).` + statsLine; }
+    else { el.className = 'mkt-rebuild-out error'; el.innerHTML = used ? `<b>Last note was already sent.</b> Write a new one or nothing goes out ${nextMondayLabel()}, and you'll get a reminder email.` + statsLine : `<b>No note queued.</b> Nothing will send ${nextMondayLabel()} until you save one, and you'll get a reminder email.` + statsLine; }
+  }catch(e){
+    el.className = 'mkt-rebuild-out error'; el.innerHTML = 'Could not read the queue. Run weekly_email_schedule.sql in Supabase.';
+  }
+}
+async function saveDigestNote(){
+  const msg = document.getElementById('digestMsg');
+  const note = ((document.getElementById('digestNote') || {}).value || '').trim();
+  try{
+    const { error } = await sb.from('digest_note').upsert({ id: 1, note, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+    if(error) throw error;
+    if(msg){ msg.className = 'mkt-rebuild-out'; msg.innerHTML = note ? 'Saved.' : 'Cleared. Nothing will send until you write a note.'; }
+    loadDigestQueue();
+  }catch(e){
+    if(msg){ msg.className = 'mkt-rebuild-out error'; msg.innerHTML = 'Could not save: ' + (e.message || e) + ' (run weekly_email_schedule.sql in Supabase once).'; }
+  }
+}
+async function callDigest(mode){
+  const note = (document.getElementById('digestNote') || {}).value || '';
+  const { data, error } = await sb.functions.invoke(DIGEST_FUNCTION, { body: { mode, note } });
+  if(error){
+    let detail = error.message || String(error);
+    try{ if(error.context && error.context.json){ const j = await error.context.json(); if(j && j.error) detail = j.error; } }catch(e){}
+    throw new Error(detail);
+  }
+  if(data && data.error) throw new Error(data.error);
+  return data;
+}
+async function viewWeeklyDigest(){
+  const msg = document.getElementById('digestMsg');
+  if(msg){ msg.className = 'mkt-rebuild-out'; msg.innerHTML = 'Building the email...'; }
+  try{
+    const data = await callDigest('view');
+    if(msg) msg.innerHTML = '';
+    const old = document.getElementById('digestView'); if(old) old.remove();
+    const o = document.createElement('div');
+    o.className = 'modal-overlay open'; o.id = 'digestView';
+    o.addEventListener('click', e => { if(e.target === o) o.remove(); });
+    o.innerHTML = `<div class="modal-box" style="max-width:640px; width:100%; max-height:90vh; display:flex; flex-direction:column; padding:18px;"><button class="modal-close" onclick="document.getElementById('digestView').remove()" aria-label="Close">&times;</button>
+      <h2 style="margin-bottom:6px;">This week's email</h2>
+      <p class="profile-empty" style="margin:0 0 10px;">Exactly what would go out right now. Included: ${[`${data.risers} risers`, `${data.fallers} fallers`, `${data.articles || 0} articles`, `consensus top ${data.consensus || 0}`, data.mock ? 'new mock draft' : 'no new mock draft', `${data.stats || 0} stat leaders`].join(', ')}.</p>
+      <iframe id="digestFrame" title="Email preview" style="flex:1; min-height:60vh; width:100%; border:1px solid var(--steel); background:#0a0a0c;"></iframe></div>`;
+    document.body.appendChild(o);
+    document.getElementById('digestFrame').srcdoc = data.html;
+    if(typeof bringModalToFront === 'function') bringModalToFront(o);
+  }catch(e){
+    if(msg){ msg.className = 'mkt-rebuild-out error'; msg.innerHTML = 'Could not build the email: ' + (e.message || e); }
+  }
+}
+const DIGEST_FUNCTION = 'clever-action'; // the address Supabase gave the weekly-digest function
 async function sendWeeklyDigest(mode){
   const msg = document.getElementById('digestMsg');
   const say = (h, err) => { if(msg){ msg.innerHTML = h; msg.className = 'mkt-rebuild-out' + (err ? ' error' : ''); } };
   if(!isStaffEditor()){ say('Sign in with a founder account first.', true); return; }
-  if(mode === 'send' && !confirm('Send the Sunday Big Board to everyone who is subscribed? This cannot be undone.')) return;
+  if(mode === 'send' && !confirm('Send the Big Board email to everyone who is subscribed right now? This cannot be undone.')) return;
   say(mode === 'send' ? 'Sending to everyone...' : 'Sending you a preview...');
   try{
-    const note = (document.getElementById('digestNote') || {}).value || '';
-    const { data, error } = await sb.functions.invoke('weekly-digest', { body: { mode, note } });
-    if(error){
-      let detail = error.message || String(error);
-      try{ if(error.context && error.context.json){ const j = await error.context.json(); if(j && j.error) detail = j.error; } }catch(e){}
-      throw new Error(detail);
-    }
-    if(data && data.error) throw new Error(data.error);
+    const data = await callDigest(mode);
     if(!data || !data.sent) say(data && data.note ? data.note : 'Nothing was sent.', true);
     else{
       const inc = [`${data.risers} risers`, `${data.fallers} fallers`, `${data.articles || 0} articles`, `consensus top ${data.consensus || 0}`, data.mock ? 'new mock draft' : 'no new mock draft', `${data.stats || 0} stat leaders`].join(', ');
       say(mode === 'send' ? `<b>Sent</b> to ${data.sent} ${data.sent === 1 ? 'person' : 'people'}. In this week's email: ${inc}.` : `<b>Preview sent</b> to your account email. In it: ${inc}. Check your inbox (and spam).`);
     }
+    loadDigestQueue();
   }catch(e){
     say('Could not send: ' + (e.message || e), true);
   }
@@ -14410,7 +14485,8 @@ async function openProfileModal(){
 const MONDAY_TASKS = [
   {k:'board', t:'Upload your Big Board', d:'Save this week\'s board so the site and the tracker graphic use the latest ranks.'},
   {k:'adv',   t:'Upload the advanced stats', d:'Run the new T-Rank export through the advanced stats upload.'},
-  {k:'gfx',   t:'Send Claude the board and stats', d:'Needed for the Big Board Tracker graphic.'}
+  {k:'gfx',   t:'Send Claude the board and stats', d:'Needed for the Big Board Tracker graphic.'},
+  {k:'note',  t:'Write the weekly email note', d:'Save it under Admin: Weekly Email before 9 AM, or the Monday email will not send.'}
 ];
 function mondayWeekStart(d){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
 function mondayKey(d){ const x = mondayWeekStart(d); return x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0'); }
@@ -14564,7 +14640,7 @@ function renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownF
     </div>
 
     <div class="profile-section mail-card" id="mailCard">
-      <div class="lbl">Get the Sunday Big Board</div>
+      <div class="lbl">Get the Monday Big Board</div>
       <p class="mail-pitch">Every week we'll send you who's rising and falling, new scouting reports, and the latest articles from Draft Day HQ. It's one short email, and you can unsubscribe in one click.</p>
       <label class="mail-check"><input type="checkbox" id="mailOptIn" disabled onchange="saveMailOptIn(this.checked)"><span><b>Yes, send me the weekly update</b></span></label>
       <p class="mail-fine" id="mailFine">We'll send it to your account email. We never share your email.</p>
@@ -14601,9 +14677,11 @@ function renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownF
     </div>
     <div class="profile-section">
       <div class="lbl">Admin: Weekly Email</div>
-      <p class="profile-empty">Sends the Sunday Big Board (this week's risers and fallers) to everyone who ticked the box. Write an optional note to open the email, send yourself a preview, and only then send it to everyone.</p>
-      <textarea id="digestNote" rows="3" maxlength="2000" placeholder="Optional note at the top of the email (leave blank to skip)..." style="width:100%; margin-top:10px; background:var(--void); border:1px solid var(--steel-soft); color:var(--paper); font-family:var(--serif); padding:10px 12px;"></textarea>
-      <div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-ghost" style="flex:1;" onclick="sendWeeklyDigest('preview')">Send me a preview</button><button class="btn btn-solid" style="flex:1;" onclick="sendWeeklyDigest('send')">Send to everyone</button></div>
+      <p class="profile-empty">Goes out every Monday to everyone who ticked the box. It sends once your note is saved AND the new advanced stats are uploaded (checked hourly from 9 AM to 9 PM Central). If either is missing, nothing sends and you get a reminder email.</p>
+      <div class="mkt-rebuild-out" id="digestQueue" style="margin-top:10px;">Checking the queue...</div>
+      <textarea id="digestNote" rows="4" maxlength="2000" placeholder="This week's note, shown at the top of the email..." style="width:100%; margin-top:10px; background:var(--void); border:1px solid var(--steel-soft); color:var(--paper); font-family:var(--serif); padding:10px 12px;"></textarea>
+      <div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-solid" style="flex:1;" onclick="saveDigestNote()">Save note for Monday</button><button class="btn btn-ghost" style="flex:1;" onclick="viewWeeklyDigest()">See the email</button></div>
+      <div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-ghost" style="flex:1;" onclick="sendWeeklyDigest('preview')">Send me a preview</button><button class="btn btn-ghost" style="flex:1;" onclick="sendWeeklyDigest('send')">Send to everyone now</button></div>
       <div class="mkt-rebuild-out" id="digestMsg"></div>
     </div>
     <div class="profile-section">
@@ -14654,6 +14732,7 @@ function renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownF
     <button class="btn btn-ghost" style="width:100%; margin-top:10px;" onclick="signOutUser()">Log Out</button>
   `;
   loadMailOptIn();
+  loadDigestQueue();
 }
 
 async function uploadAvatar(event){
@@ -14709,7 +14788,7 @@ async function loadMailOptIn(){
 }
 function mailOptInShowState(on){
   const fine = document.getElementById('mailFine'); if(!fine) return;
-  fine.innerHTML = on ? "You're in. Look for the first Big Board update on Sunday. Untick the box any time to unsubscribe." : "We'll send it to your account email. We never share your email.";
+  fine.innerHTML = on ? "You're in. Look for the Big Board update on Monday mornings. Untick the box any time to unsubscribe." : "We'll send it to your account email. We never share your email.";
 }
 async function saveMailOptIn(on){
   const box = document.getElementById('mailOptIn'), msg = document.getElementById('mailMsg');
@@ -16840,38 +16919,78 @@ function shareCopyText(text, doneCb){
     }catch(e){ fallback(); }
   }
 }
-let siteSearchSel = 0;
+let siteSearchSel = 0, siteSearchMode = 'players', siteSearchTimer = null, siteSearchSeq = 0;
+const SS_TAG_RANK = t => { t = String(t || '').toLowerCase(); return !t ? 4 : t === 'founder' ? 0 : t === 'co-founder' ? 1 : /analyst/.test(t) ? 2 : 3; };
 function openSiteSearch(){
   const old = document.getElementById('siteSearch'); if(old){ old.remove(); return; }
+  siteSearchMode = 'players';
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay open'; overlay.id = 'siteSearch';
   overlay.addEventListener('click', e => { if(e.target === overlay) overlay.remove(); });
-  overlay.innerHTML = `<div class="ss-box" role="dialog" aria-label="Search players">
-    <input id="siteSearchInput" type="text" placeholder="Search by player, school or position..." autocomplete="off" aria-label="Search players">
+  overlay.innerHTML = `<div class="ss-box" role="dialog" aria-label="Search">
+    <div class="ss-tabs" role="tablist"><button type="button" class="on" id="ssTabPlayers" role="tab" onclick="setSiteSearchMode('players')">Players</button><button type="button" id="ssTabUsers" role="tab" onclick="setSiteSearchMode('users')">Users</button></div>
+    <input id="siteSearchInput" type="text" placeholder="Search by player, school or position..." autocomplete="off" aria-label="Search">
     <div class="ss-list" id="siteSearchList"></div></div>`;
   document.body.appendChild(overlay);
   if(typeof bringModalToFront === 'function') bringModalToFront(overlay);
   const inp = document.getElementById('siteSearchInput');
-  inp.addEventListener('input', renderSiteSearch);
+  inp.addEventListener('input', () => { if(siteSearchMode === 'users'){ clearTimeout(siteSearchTimer); siteSearchTimer = setTimeout(renderSiteSearch, 200); } else renderSiteSearch(); });
   inp.addEventListener('keydown', e => {
     const items = document.querySelectorAll('#siteSearchList .ss-item');
-    if(e.key === 'ArrowDown'){ e.preventDefault(); siteSearchSel = Math.min(items.length - 1, siteSearchSel + 1); renderSiteSearch(true); }
-    else if(e.key === 'ArrowUp'){ e.preventDefault(); siteSearchSel = Math.max(0, siteSearchSel - 1); renderSiteSearch(true); }
+    if(e.key === 'ArrowDown'){ e.preventDefault(); siteSearchSel = Math.min(items.length - 1, siteSearchSel + 1); highlightSiteSearch(); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); siteSearchSel = Math.max(0, siteSearchSel - 1); highlightSiteSearch(); }
     else if(e.key === 'Enter'){ e.preventDefault(); if(items[siteSearchSel]) items[siteSearchSel].click(); }
     else if(e.key === 'Escape'){ overlay.remove(); }
   });
   renderSiteSearch();
   inp.focus();
 }
-function renderSiteSearch(keepSel){
+function setSiteSearchMode(m){
+  siteSearchMode = m;
+  const tp = document.getElementById('ssTabPlayers'), tu = document.getElementById('ssTabUsers'), inp = document.getElementById('siteSearchInput');
+  if(tp) tp.classList.toggle('on', m === 'players'); if(tu) tu.classList.toggle('on', m === 'users');
+  if(inp){ inp.value = ''; inp.placeholder = m === 'users' ? 'Search users by username...' : 'Search by player, school or position...'; inp.focus(); }
+  renderSiteSearch();
+}
+function highlightSiteSearch(){
+  document.querySelectorAll('#siteSearchList .ss-item').forEach((el, n) => { el.classList.toggle('sel', n === siteSearchSel); if(n === siteSearchSel) el.scrollIntoView({ block: 'nearest' }); });
+}
+async function renderSiteSearch(){
   const inp = document.getElementById('siteSearchInput'), list = document.getElementById('siteSearchList');
   if(!inp || !list) return;
-  if(keepSel !== true) siteSearchSel = 0;
-  const terms = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  siteSearchSel = 0;
   const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const q = inp.value.trim();
+  if(siteSearchMode === 'users'){
+    const seq = ++siteSearchSeq;
+    list.innerHTML = '<div class="ss-empty">Searching...</div>';
+    let rows = [];
+    try{
+      if(q){
+        const safe = q.replace(/[%,()]/g, ' ');
+        const { data, error } = await sb.from('public_profiles').select('id, username, staff_tag, avatar_url').ilike('username', `%${safe}%`).limit(40);
+        if(error) throw error; rows = data || [];
+      } else {
+        const [st, ot] = await Promise.all([
+          sb.from('public_profiles').select('id, username, staff_tag, avatar_url').not('staff_tag', 'is', null).limit(60),
+          sb.from('public_profiles').select('id, username, staff_tag, avatar_url').is('staff_tag', null).order('username', { ascending: true }).limit(15)
+        ]);
+        if(st.error) throw st.error; rows = [...(st.data || []), ...((ot && ot.data) || [])];
+      }
+    }catch(e){ if(seq === siteSearchSeq) list.innerHTML = '<div class="ss-empty">Could not load users right now.</div>'; return; }
+    if(seq !== siteSearchSeq) return;
+    rows.sort((a, b) => SS_TAG_RANK(a.staff_tag) - SS_TAG_RANK(b.staff_tag) || String(a.username || '').localeCompare(String(b.username || ''), undefined, { sensitivity: 'base' }));
+    list.innerHTML = rows.length ? rows.map((u, n) => {
+      const name = u.username || 'User';
+      const av = u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="" loading="lazy">` : `<span class="ss-init">${esc(name.slice(0, 1).toUpperCase())}</span>`;
+      return `<button type="button" class="ss-item${n === 0 ? ' sel' : ''}" onclick="document.getElementById('siteSearch').remove(); openPublicProfile('${esc(u.id)}')"><span class="ss-av">${av}</span><span class="ss-t"><b>${esc(name)}</b></span>${u.staff_tag ? `<span class="ss-tag">${esc(u.staff_tag)}</span>` : ''}</button>`;
+    }).join('') : `<div class="ss-empty">No users match "${esc(q)}".</div>`;
+    return;
+  }
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
   const hits = (terms.length ? players.filter(p => { const hay = (p.name + ' ' + p.school + ' ' + p.pos).toLowerCase(); return terms.every(t => hay.includes(t)); }) : players.slice().sort((a,b) => a.rk - b.rk)).slice(0, 8);
   list.innerHTML = hits.length ? hits.map((p, n) => `<button type="button" class="ss-item${n === siteSearchSel ? ' sel' : ''}" onclick="document.getElementById('siteSearch').remove(); openProfile(players.indexOf(players.find(x => x.id === ${p.id})))">
-    <span class="ss-av">${playerAvatarHTML(p.name)}</span><span class="ss-t"><b>${esc(p.name)}</b><span>${esc(p.pos)} \u00B7 ${esc(p.school)} \u00B7 ${esc(p.cls)}</span></span><span class="ss-rk">#${p.rk}</span></button>`).join('') : `<div class="ss-empty">No players match "${esc(inp.value.trim())}".</div>`;
+    <span class="ss-av">${playerAvatarHTML(p.name)}</span><span class="ss-t"><b>${esc(p.name)}</b><span>${esc(p.pos)} \u00B7 ${esc(p.school)} \u00B7 ${esc(p.cls)}</span></span><span class="ss-rk">#${p.rk}</span></button>`).join('') : `<div class="ss-empty">No players match "${esc(q)}".</div>`;
 }
 document.addEventListener('keydown', e => {
   if(e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
