@@ -1084,6 +1084,36 @@
   /* ================= PLAYER GRID ================= */
   .filter-row{display:flex; gap:10px; margin-bottom:36px; flex-wrap:wrap;}
   .player-search-row{margin-bottom:18px;}
+  .nav-search-btn{flex:0 0 auto; width:34px; height:34px;}
+  .mail-card{border:1px solid var(--gold); padding:16px 18px; background:var(--panel);}
+  .mail-pitch{font-size:.95rem; line-height:1.5; color:var(--paper); margin:6px 0 12px;}
+  .mail-check{display:flex; align-items:center; gap:12px; cursor:pointer; padding:12px 14px; border:1px solid var(--steel-soft); background:var(--void);}
+  .mail-check input{width:20px; height:20px; accent-color:var(--gold); flex:0 0 20px; margin:0;}
+  .mail-fine{font-family:var(--mono); font-size:.68rem; color:var(--paper-dim); margin-top:10px; line-height:1.5;}
+  @media (min-width:981px) and (max-width:1280px){
+    .nav-wrap{gap:8px; padding-left:16px; padding-right:16px;}
+    nav.links{margin:0 4px;}
+    nav.links button{padding:10px 6px; letter-spacing:.07em; font-size:.72rem;}
+    nav.links button.active::after{left:6px; right:6px;}
+  }
+  .ss-box{width:min(560px,100%); background:var(--panel); border:1px solid var(--steel); align-self:flex-start; margin-top:8vh; max-height:80vh; display:flex; flex-direction:column;}
+  .ss-box input{width:100%; background:var(--void); border:0; border-bottom:1px solid var(--steel-soft); color:var(--paper); font-family:var(--serif); font-size:1.05rem; padding:16px 18px; outline:none;}
+  .ss-box input:focus{border-bottom-color:var(--gold);}
+  .ss-list{overflow-y:auto; -webkit-overflow-scrolling:touch;}
+  .ss-item{display:flex; align-items:center; gap:12px; width:100%; padding:10px 16px; background:none; border:0; border-bottom:1px solid var(--steel-soft); color:var(--paper); text-align:left; cursor:pointer; font:inherit;}
+  .ss-item:hover,.ss-item:focus,.ss-item.sel{background:var(--void); outline:none;}
+  .ss-item .ss-av{width:38px; height:38px; flex:0 0 38px; border-radius:50%; overflow:hidden; background:var(--void);}
+  .ss-item .ss-av img{width:100%; height:100%; object-fit:cover; display:block;}
+  .ss-item .ss-t{display:flex; flex-direction:column; min-width:0; flex:1;}
+  .ss-item .ss-t b{font-weight:600;}
+  .ss-item .ss-t span{font-family:var(--mono); font-size:.7rem; color:var(--paper-dim); text-transform:uppercase; letter-spacing:.05em;}
+  .ss-item .ss-rk{font-family:var(--mono); font-size:.8rem; color:var(--gold);}
+  .ss-empty{padding:22px 18px; font-family:var(--mono); font-size:.8rem; color:var(--paper-dim);}
+  .board-filters{display:flex; flex-wrap:wrap; gap:8px 10px; margin-bottom:18px; align-items:center;}
+  .board-filters .bf-lbl{font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--paper-dim); margin-right:2px;}
+  .board-filters .chip{padding:7px 14px;}
+  .board-filters .bf-sep{width:1px; height:22px; background:var(--steel-soft); margin:0 6px;}
+  .profile-updated{font-family:var(--mono); font-size:.68rem; letter-spacing:.06em; color:var(--paper-dim); margin-top:14px;}
   .player-search-row input{
     width:100%; background:var(--void); border:1px solid var(--steel-soft); color:var(--paper);
     font-family:var(--serif); font-size:.95rem; padding:12px 16px; outline:none;
@@ -3207,6 +3237,9 @@
         </div>
       </div>
     </nav>
+    <button class="topbar-icon-btn nav-search-btn" type="button" onclick="openSiteSearch()" title="Search players (press /)" aria-label="Search players">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
     <div class="nav-social">
       <a href="https://x.com/Draftdayhq" target="_blank" title="X / Twitter" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.4-7-6.2 7H1.7l8-9.2L1 2h7l4.9 6.4L18.9 2Zm-1.2 18h1.9L7.4 4H5.4l12.3 16Z"/></svg></a>
       <a href="https://www.instagram.com/draftday.hq/" target="_blank" title="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.22.6 1.77 1.16.56.55.9 1.11 1.16 1.77.25.64.42 1.37.47 2.43.05 1.06.06 1.42.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.16 1.77 4.9 4.9 0 0 1-1.77 1.16c-.64.25-1.37.42-2.43.47-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.16 4.9 4.9 0 0 1-1.16-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.22 1.16-1.77A4.9 4.9 0 0 1 5.46 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4ZM17.4 6.6a1.17 1.17 0 1 0 0-2.34 1.17 1.17 0 0 0 0 2.34Z"/></svg></a>
@@ -3429,6 +3462,7 @@
       <div class="player-search-row">
         <input type="text" id="playerSearchInput" placeholder="Search players by name..." oninput="handlePlayerSearch()">
       </div>
+      <div class="board-filters" id="boardFilters" role="group" aria-label="Filter the big board"></div>
       <div style="overflow-x:auto; -webkit-overflow-scrolling:touch;">
       <table class="rank-table" style="min-width:560px;">
         <thead>
@@ -3768,12 +3802,12 @@
   <div class="about-grid">
     <div class="about-card">
       <div class="about-name">Julian Farber</div>
-      <div class="about-role">Founder &amp; Director</div>
+      <div class="about-role">Founder &amp; Developer</div>
       <a class="about-link" href="https://www.linkedin.com/in/julian-farber-541124444/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span>Julian Farber on LinkedIn</span></a>
     </div>
     <div class="about-card">
       <div class="about-name">Shaan Lakhani</div>
-      <div class="about-role">&nbsp;</div>
+      <div class="about-role">Co-Founder</div>
       <a class="about-link" href="https://www.linkedin.com/in/shaan-lakhani-571520432/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg><span>Shaan Lakhani on LinkedIn</span></a>
     </div>
   </div>
@@ -5108,6 +5142,7 @@ function openProfile(idx, fromHistory){
           <div><span>Position</span><b>${p.pos}</b></div>
           <div><span>Class</span><b>${p.cls}</b></div>
         </div>
+        <div class="profile-updated">Scouting report updated ${p.updated || PROFILES_UPDATED}</div>
       </div>
     </div>
     ${condensedProfileBlockHTML(p)}
@@ -5688,10 +5723,28 @@ window.addEventListener('resize', () => {
 });
 
 /* ================= RANKINGS TABLE ================= */
+// Date the scouting reports were last reviewed. Bump this when you update profiles; a single player can override it with updated:"Jan 3, 2027".
+const PROFILES_UPDATED = "Dec 24, 2026";
 let playerSearchTerm = "";
+let boardPosFilter = "", boardClsFilter = "";
+const BOARD_POS = ["PG","SG","SF","PF","C"];
+const BOARD_CLS = ["Freshman","Sophomore","Junior","Senior","5th Year","International"];
+function setBoardFilter(kind, val){
+  if(kind === 'pos') boardPosFilter = (boardPosFilter === val ? "" : val);
+  else boardClsFilter = (boardClsFilter === val ? "" : val);
+  renderRankings();
+}
+function clearBoardFilters(){ boardPosFilter = ""; boardClsFilter = ""; renderRankings(); }
+function renderBoardFilters(){
+  const el = document.getElementById('boardFilters'); if(!el) return;
+  const chip = (kind, v, on) => `<button type="button" class="chip${on ? ' active' : ''}" aria-pressed="${on}" onclick="setBoardFilter('${kind}','${v}')">${v === 'International' ? 'Intl' : v}</button>`;
+  el.innerHTML = `<span class="bf-lbl">Position</span>${BOARD_POS.map(v => chip('pos', v, boardPosFilter === v)).join('')}<span class="bf-sep"></span><span class="bf-lbl">Class</span>${BOARD_CLS.map(v => chip('cls', v, boardClsFilter === v)).join('')}${(boardPosFilter || boardClsFilter) ? `<button type="button" class="chip" onclick="clearBoardFilters()">Clear</button>` : ''}`;
+}
 function renderRankings(){
   const term = playerSearchTerm.trim().toLowerCase();
-  const visiblePlayers = term ? players.filter(p => p.name.toLowerCase().includes(term)) : players;
+  renderBoardFilters();
+  const visiblePlayers = players.filter(p => (!term || p.name.toLowerCase().includes(term)) &&
+    (!boardPosFilter || String(p.pos).split('/')[0] === boardPosFilter) && (!boardClsFilter || p.cls === boardClsFilter));
   document.getElementById('rankTableBody').innerHTML = visiblePlayers.length ? visiblePlayers.map(p=>{
     const i = players.indexOf(p);
     return `
@@ -5702,7 +5755,7 @@ function renderRankings(){
       <td class="school hide-m">${schoolBadge(p.school)}${p.school}</td>
       <td class="school hide-m">${p.cls}</td>
     </tr>`;
-  }).join("") : `<tr><td colspan="5" style="text-align:center; padding:40px 0; font-family:var(--mono); color:var(--paper-dim);">No players match "${playerSearchTerm}".</td></tr>`;
+  }).join("") : `<tr><td colspan="5" style="text-align:center; padding:40px 0; font-family:var(--mono); color:var(--paper-dim);">No players match${playerSearchTerm ? ' "' + playerSearchTerm.replace(/</g,'&lt;') + '"' : ' those filters'}.</td></tr>`;
   renderDraftBoard();
 }
 function handlePlayerSearch(){
@@ -8279,6 +8332,101 @@ async function rebuildMarketHistory(write){
     }
     marketPriceSeries = null;
     say(html + '<br><b>Saved.</b> The Prospect Market now has its history back to Nov 8.');
+  } catch(e){
+    say('Could not rebuild: ' + (e.message || e), true);
+  }
+}
+/* ===== Rebuild Rank Watch history from the official board's saves =====
+   The official ranking is the master account's saved board (plus everyone it leaves off, in their old order).
+   Replays every save in custom_board_history since Nov 8, works out each player's official rank after each save,
+   and logs the moves to rank_history so Rank Watch has a real line, not just today's dot. */
+function rankReplayFromRows(rows){
+  const saves = {}, open = {}, list = [];
+  rows.forEach(r => {
+    const k = r.recorded_at;
+    if(!open[k]){ open[k] = { t: new Date(r.recorded_at).getTime(), items: [] }; list.push(open[k]); }
+    open[k].items.push([Number(r.rk), r.player_id]);
+  });
+  list.sort((a, b) => a.t - b.t);
+  const startMs = new Date(HISTORY_CHART_START_DATE).getTime();
+  const out = [], last = {}, finalRanks = {};
+  let events = 0, firstT = null, lastT = null;
+  // A save from before Nov 8 is still the board on Nov 8: only the latest one before the start counts, stamped at the start.
+  const before = list.filter(sv => sv.t <= startMs);
+  const steps = [];
+  if(before.length) steps.push({ T: startMs, sv: before[before.length - 1] });
+  list.filter(sv => sv.t > startMs).forEach(sv => steps.push({ T: sv.t, sv }));
+  steps.forEach(st => {
+    const order = computeOfficialOrder(st.sv.items.sort((a, b) => a[0] - b[0]).map(x => x[1]));
+    events++; if(firstT === null) firstT = st.T; lastT = st.T;
+    order.forEach((id, idx) => {
+      const rk = idx + 1;
+      if(last[id] !== rk){ out.push({ player_id: id, rk, recorded_at: new Date(st.T).toISOString() }); last[id] = rk; }
+      finalRanks[id] = rk;
+    });
+  });
+  return { rows: out, events, first: firstT, last: lastT, finalRanks };
+}
+async function rankHistoryReplay(onProgress){
+  const say = t => { if(onProgress) onProgress(t); };
+  const withTimeout = (p, label) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('The database took too long (' + label + '). Run rank_history_fix.sql in Supabase (it adds an index) and try again.')), 30000))]);
+  const startMs = new Date(HISTORY_CHART_START_DATE).getTime();
+  const dayKey = t => localDayKey(new Date(t));
+  say('Finding official board saves...');
+  const heads = [];
+  for(let from = 0; from < 20000; from += 1000){
+    const { data, error } = await withTimeout(sb.from('custom_board_history').select('recorded_at').eq('user_id', MASTER_BOARD_USER_ID).eq('rk', 1).order('recorded_at', { ascending: true }).range(from, from + 999), 'save list');
+    if(error) throw error;
+    heads.push(...(data || []).map(r => r.recorded_at));
+    if(!data || data.length < 1000) break;
+  }
+  const picks = [];
+  const pre = heads.filter(t => new Date(t).getTime() <= startMs);
+  if(pre.length) picks.push(pre[pre.length - 1]);
+  const byDay = {};
+  heads.filter(t => new Date(t).getTime() > startMs).forEach(t => { byDay[dayKey(t)] = t; });
+  Object.values(byDay).forEach(t => picks.push(t));
+  const rows = []; let done = 0; const queue = picks.slice();
+  const worker = async () => {
+    while(queue.length){
+      const t = queue.shift();
+      const { data, error } = await withTimeout(sb.from('custom_board_history').select('player_id, rk, recorded_at').eq('user_id', MASTER_BOARD_USER_ID).eq('recorded_at', t).order('rk', { ascending: true }).range(0, 999), 'board read');
+      if(error) throw error;
+      rows.push(...(data || []));
+      done++; if(done % 5 === 0 || done === picks.length) say('Reading boards ' + done + ' of ' + picks.length + '...');
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  return rankReplayFromRows(rows);
+}
+async function rebuildRankHistory(write){
+  const msg = document.getElementById('rankRebuildMsg');
+  const say = (h, err) => { if(msg){ msg.innerHTML = h; msg.className = 'mkt-rebuild-out' + (err ? ' error' : ''); } };
+  if(!isStaffEditor()){ say('Sign in with a founder or analyst account first.', true); return; }
+  try{
+    say('Reading every saved official board...');
+    const r = await rankHistoryReplay(t => say(t));
+    const fmt = t => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+    const mism = players.filter(p => r.finalRanks[p.id] !== undefined && r.finalRanks[p.id] !== p.rk).length;
+    const firstR = {}, lastR = {};
+    r.rows.forEach(x => { if(firstR[x.player_id] === undefined) firstR[x.player_id] = x.rk; lastR[x.player_id] = x.rk; });
+    const movers = Object.keys(firstR).map(id => ({ id, d: firstR[id] - lastR[id] })).filter(m => m.d !== 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 5)
+      .map(m => { const p = players.find(x => String(x.id) === String(m.id)); return (p ? p.name : m.id) + ' ' + (m.d > 0 ? '+' : '') + m.d; });
+    let html = `<b>${r.rows.length}</b> rank entries across <b>${r.events}</b> board saves, ${r.events ? fmt(r.first) + ' to ' + fmt(r.last) : 'none found'}.<br>` +
+      (mism ? `Heads up: ${mism} player(s) end at a different rank than the live board, so a save may be missing from the log.<br>` : 'The replay ends exactly on the live ranks.<br>') +
+      (movers.length ? `Biggest moves (spots, + is up): ${movers.join(', ')}.` : '');
+    if(!write){ say(html + '<br>Nothing has been written yet. Press "Write history" to save it.'); return; }
+    if(!r.rows.length){ say(html, true); return; }
+    const { count, error: cErr } = await sb.from('rank_history').select('player_id', { count: 'exact', head: true }).gte('recorded_at', HISTORY_CHART_START_DATE);
+    if(cErr) throw cErr;
+    const existing = Number(count) || 0;
+    if(existing > players.length * 2 && !confirm('rank_history already has ' + existing + ' rows since Nov 8. Writing again would duplicate them. Write anyway?')){ say(html + '<br>Stopped: history already exists.', true); return; }
+    for(let i = 0; i < r.rows.length; i += 400){
+      const { error } = await sb.from('rank_history').insert(r.rows.slice(i, i + 400));
+      if(error){ say(html + '<br>Could not save (' + (error.message || error) + '). Run rank_history_fix.sql in Supabase, then try again.', true); return; }
+    }
+    rankHistoryLoadedFor = null;
+    say(html + '<br><b>Saved.</b> Rank Watch now has its history back to Nov 8.');
   } catch(e){
     say('Could not rebuild: ' + (e.message || e), true);
   }
@@ -14391,6 +14539,14 @@ function renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownF
       <div class="modal-msg" id="favoritePlayerMsg"></div>
     </div>
 
+    <div class="profile-section mail-card" id="mailCard">
+      <div class="lbl">Get the Sunday Big Board</div>
+      <p class="mail-pitch">Every week we'll send you who's rising and falling, new scouting reports, and the latest articles from Draft Day HQ. It's one short email, and you can unsubscribe in one click.</p>
+      <label class="mail-check"><input type="checkbox" id="mailOptIn" disabled onchange="saveMailOptIn(this.checked)"><span><b>Yes, send me the weekly update</b></span></label>
+      <p class="mail-fine" id="mailFine">We'll send it to your account email. We never share your email.</p>
+      <div class="modal-msg" id="mailMsg"></div>
+    </div>
+
     ${p.staff_tag ? `
     <div class="profile-section">
       <div class="lbl">Social Media (shown on your public profile)</div>
@@ -14418,6 +14574,12 @@ function renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownF
       <p class="profile-empty">Replays every saved Founder, Co-Founder and Analyst board since Nov 8 (Shaan left out, like the live consensus) and rebuilds each player's price history so the % change on the Prospect Market works. Preview first, then write.</p>
       <div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-ghost" style="flex:1;" onclick="rebuildMarketHistory(false)">Preview</button><button class="btn btn-solid" style="flex:1;" onclick="rebuildMarketHistory(true)">Write history</button></div>
       <div class="mkt-rebuild-out" id="mktRebuildMsg"></div>
+    </div>
+    <div class="profile-section">
+      <div class="lbl">Admin: Rank Watch History</div>
+      <p class="profile-empty">Replays every save of the official board since Nov 8 and rebuilds each player's rank history so Rank Watch shows the real line, not just today. Preview first, then write.</p>
+      <div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-ghost" style="flex:1;" onclick="rebuildRankHistory(false)">Preview</button><button class="btn btn-solid" style="flex:1;" onclick="rebuildRankHistory(true)">Write history</button></div>
+      <div class="mkt-rebuild-out" id="rankRebuildMsg"></div>
     </div>
     <div class="profile-section">
       <div class="lbl">Admin: Big Board Preview</div>
@@ -14460,6 +14622,7 @@ function renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownF
 
     <button class="btn btn-ghost" style="width:100%; margin-top:10px;" onclick="signOutUser()">Log Out</button>
   `;
+  loadMailOptIn();
 }
 
 async function uploadAvatar(event){
@@ -14501,6 +14664,38 @@ function toggleUsernameEdit(){
   document.getElementById('usernameMsg').textContent = '';
 }
 
+async function loadMailOptIn(){
+  const box = document.getElementById('mailOptIn'); if(!box || !currentUser) return;
+  try{
+    const { data, error } = await sb.from('mailing_list').select('subscribed').eq('user_id', currentUser.id).maybeSingle();
+    if(error) throw error;
+    box.checked = !!(data && data.subscribed);
+    box.disabled = false;
+    mailOptInShowState(box.checked);
+  }catch(e){
+    const m = document.getElementById('mailMsg'); if(m){ m.textContent = 'Email signup is not available right now.'; m.className = 'modal-msg error'; }
+  }
+}
+function mailOptInShowState(on){
+  const fine = document.getElementById('mailFine'); if(!fine) return;
+  fine.innerHTML = on ? "You're in. Look for the first Big Board update on Sunday. Untick the box any time to unsubscribe." : "We'll send it to your account email. We never share your email.";
+}
+async function saveMailOptIn(on){
+  const box = document.getElementById('mailOptIn'), msg = document.getElementById('mailMsg');
+  if(!currentUser) return;
+  box.disabled = true;
+  try{
+    const now = new Date().toISOString();
+    const { error } = await sb.from('mailing_list').upsert({ user_id: currentUser.id, email: currentUser.email, subscribed: !!on, updated_at: now, ...(on ? { subscribed_at: now } : {}) }, { onConflict: 'user_id' });
+    if(error) throw error;
+    mailOptInShowState(on);
+    if(msg){ msg.textContent = on ? 'Subscribed.' : 'Unsubscribed.'; msg.className = 'modal-msg'; }
+  }catch(e){
+    box.checked = !on;
+    if(msg){ msg.textContent = 'Could not save. Try again in a moment.'; msg.className = 'modal-msg error'; }
+  }
+  box.disabled = false;
+}
 async function saveSocialLinks(){
   const twitter = document.getElementById('socialTwitterInput').value.trim();
   const instagram = document.getElementById('socialInstagramInput').value.trim();
@@ -16601,6 +16796,45 @@ function shareCopyText(text, doneCb){
     }catch(e){ fallback(); }
   }
 }
+let siteSearchSel = 0;
+function openSiteSearch(){
+  const old = document.getElementById('siteSearch'); if(old){ old.remove(); return; }
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay open'; overlay.id = 'siteSearch';
+  overlay.addEventListener('click', e => { if(e.target === overlay) overlay.remove(); });
+  overlay.innerHTML = `<div class="ss-box" role="dialog" aria-label="Search players">
+    <input id="siteSearchInput" type="text" placeholder="Search by player, school or position..." autocomplete="off" aria-label="Search players">
+    <div class="ss-list" id="siteSearchList"></div></div>`;
+  document.body.appendChild(overlay);
+  if(typeof bringModalToFront === 'function') bringModalToFront(overlay);
+  const inp = document.getElementById('siteSearchInput');
+  inp.addEventListener('input', renderSiteSearch);
+  inp.addEventListener('keydown', e => {
+    const items = document.querySelectorAll('#siteSearchList .ss-item');
+    if(e.key === 'ArrowDown'){ e.preventDefault(); siteSearchSel = Math.min(items.length - 1, siteSearchSel + 1); renderSiteSearch(true); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); siteSearchSel = Math.max(0, siteSearchSel - 1); renderSiteSearch(true); }
+    else if(e.key === 'Enter'){ e.preventDefault(); if(items[siteSearchSel]) items[siteSearchSel].click(); }
+    else if(e.key === 'Escape'){ overlay.remove(); }
+  });
+  renderSiteSearch();
+  inp.focus();
+}
+function renderSiteSearch(keepSel){
+  const inp = document.getElementById('siteSearchInput'), list = document.getElementById('siteSearchList');
+  if(!inp || !list) return;
+  if(keepSel !== true) siteSearchSel = 0;
+  const terms = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const hits = (terms.length ? players.filter(p => { const hay = (p.name + ' ' + p.school + ' ' + p.pos).toLowerCase(); return terms.every(t => hay.includes(t)); }) : players.slice().sort((a,b) => a.rk - b.rk)).slice(0, 8);
+  list.innerHTML = hits.length ? hits.map((p, n) => `<button type="button" class="ss-item${n === siteSearchSel ? ' sel' : ''}" onclick="document.getElementById('siteSearch').remove(); openProfile(players.indexOf(players.find(x => x.id === ${p.id})))">
+    <span class="ss-av">${playerAvatarHTML(p.name)}</span><span class="ss-t"><b>${esc(p.name)}</b><span>${esc(p.pos)} \u00B7 ${esc(p.school)} \u00B7 ${esc(p.cls)}</span></span><span class="ss-rk">#${p.rk}</span></button>`).join('') : `<div class="ss-empty">No players match "${esc(inp.value.trim())}".</div>`;
+}
+document.addEventListener('keydown', e => {
+  if(e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target, tag = t && t.tagName;
+  if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+  e.preventDefault(); openSiteSearch();
+});
 function openSharePopup(){
   const old = document.getElementById('sharePopup'); if(old) old.remove();
   const url = location.href;
