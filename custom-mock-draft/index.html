@@ -8399,6 +8399,27 @@ async function rankHistoryReplay(onProgress){
   await Promise.all([worker(), worker(), worker(), worker()]);
   return rankReplayFromRows(rows);
 }
+async function sendWeeklyDigest(mode){
+  const msg = document.getElementById('digestMsg');
+  const say = (h, err) => { if(msg){ msg.innerHTML = h; msg.className = 'mkt-rebuild-out' + (err ? ' error' : ''); } };
+  if(!isStaffEditor()){ say('Sign in with a founder account first.', true); return; }
+  if(mode === 'send' && !confirm('Send the Sunday Big Board to everyone who is subscribed? This cannot be undone.')) return;
+  say(mode === 'send' ? 'Sending to everyone...' : 'Sending you a preview...');
+  try{
+    const note = (document.getElementById('digestNote') || {}).value || '';
+    const { data, error } = await sb.functions.invoke('weekly-digest', { body: { mode, note } });
+    if(error){
+      let detail = error.message || String(error);
+      try{ if(error.context && error.context.json){ const j = await error.context.json(); if(j && j.error) detail = j.error; } }catch(e){}
+      throw new Error(detail);
+    }
+    if(data && data.error) throw new Error(data.error);
+    if(!data || !data.sent) say(data && data.note ? data.note : 'Nothing was sent.', true);
+    else say(mode === 'send' ? `<b>Sent</b> to ${data.sent} ${data.sent === 1 ? 'person' : 'people'}. ${data.risers} risers and ${data.fallers} fallers in this week's email.` : `<b>Preview sent</b> to your account email. ${data.risers} risers and ${data.fallers} fallers this week. Check your inbox (and spam).`);
+  }catch(e){
+    say('Could not send: ' + (e.message || e), true);
+  }
+}
 async function rebuildRankHistory(write){
   const msg = document.getElementById('rankRebuildMsg');
   const say = (h, err) => { if(msg){ msg.innerHTML = h; msg.className = 'mkt-rebuild-out' + (err ? ' error' : ''); } };
@@ -14576,6 +14597,13 @@ function renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownF
       <div class="mkt-rebuild-out" id="mktRebuildMsg"></div>
     </div>
     <div class="profile-section">
+      <div class="lbl">Admin: Weekly Email</div>
+      <p class="profile-empty">Sends the Sunday Big Board (this week's risers and fallers) to everyone who ticked the box. Write an optional note to open the email, send yourself a preview, and only then send it to everyone.</p>
+      <textarea id="digestNote" rows="3" maxlength="2000" placeholder="Optional note at the top of the email (leave blank to skip)..." style="width:100%; margin-top:10px; background:var(--void); border:1px solid var(--steel-soft); color:var(--paper); font-family:var(--serif); padding:10px 12px;"></textarea>
+      <div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-ghost" style="flex:1;" onclick="sendWeeklyDigest('preview')">Send me a preview</button><button class="btn btn-solid" style="flex:1;" onclick="sendWeeklyDigest('send')">Send to everyone</button></div>
+      <div class="mkt-rebuild-out" id="digestMsg"></div>
+    </div>
+    <div class="profile-section">
       <div class="lbl">Admin: Rank Watch History</div>
       <p class="profile-empty">Replays every save of the official board since Nov 8 and rebuilds each player's rank history so Rank Watch shows the real line, not just today. Preview first, then write.</p>
       <div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-ghost" style="flex:1;" onclick="rebuildRankHistory(false)">Preview</button><button class="btn btn-solid" style="flex:1;" onclick="rebuildRankHistory(true)">Write history</button></div>
@@ -16758,8 +16786,21 @@ function playerIdxFromSlug(h){
   if(!key || !/^[a-z0-9]+$/.test(key)) return -1;
   return players.findIndex(p => playerSlug(p) === key);
 }
+function showMailNotice(ok){
+  const old = document.getElementById('mailNotice'); if(old) old.remove();
+  const o = document.createElement('div');
+  o.className = 'modal-overlay open'; o.id = 'mailNotice';
+  o.addEventListener('click', e => { if(e.target === o) o.remove(); });
+  o.innerHTML = `<div class="modal-box" role="dialog" style="max-width:420px; text-align:center;"><button class="modal-close" onclick="document.getElementById('mailNotice').remove()" aria-label="Close">&times;</button>
+    <h2>${ok ? "You're unsubscribed" : "That link didn't work"}</h2>
+    <p style="margin:12px 0 18px; line-height:1.5;">${ok ? "You won't get the Sunday Big Board anymore. You can turn it back on any time from your profile." : "We couldn't unsubscribe you from that link. Sign in, open your profile, and untick the weekly update box instead."}</p>
+    <button class="btn btn-solid" onclick="document.getElementById('mailNotice').remove()">Close</button></div>`;
+  document.body.appendChild(o);
+  if(typeof bringModalToFront === 'function') bringModalToFront(o);
+}
 function routeFromHash(h){
   h = String(h || '').replace(/^#/, '');
+  if(h === 'unsubscribed' || h === 'unsubscribe-failed'){ showMailNotice(h === 'unsubscribed'); history.replaceState(null, '', location.pathname + location.search); return; }
   if(!h || h === 'home') return;
   let m;
   if((m = /^player-(\d+)$/.exec(h))){   // old links (#player-4) keep working
