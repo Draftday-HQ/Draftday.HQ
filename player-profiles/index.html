@@ -3539,7 +3539,7 @@
     <div id="statsOpen">
     <div class="header-row"><div class="eyebrow" id="statsEyebrow">2026-27 Season</div></div>
     <h2 class="section-title" id="statsTitle">Advanced Stats</h2>
-    <div class="filter-row" id="statsTabRow" style="margin-bottom:14px;"><button class="chip active" data-t="advanced" onclick="statsTabSet('advanced', this)">Advanced stats</button><button class="chip" data-t="basic" onclick="statsTabSet('basic', this)">Basic stats</button><button class="chip" data-t="deeper" onclick="statsTabSet('deeper', this)">Deeper stats</button></div>
+    <div class="filter-row" id="statsTabRow" style="margin-bottom:14px;"><button class="chip active" data-t="advanced" onclick="statsTabSet('advanced', this)">Advanced stats</button><button class="chip" data-t="basic" onclick="statsTabSet('basic', this)">Basic stats</button></div>
     <p class="section-sub" id="statsSub">Advanced analytics for every prospect we have them for, listed in Big Board order. Click any column to re-rank the players by that stat. Click it again to flip the order, and a third time to go back to Big Board order.</p>
     <div class="stats-fresh" id="statsFresh" role="status"></div>
     <div class="filter-row" id="statsDateRow" style="margin-bottom:14px; display:none;"></div>
@@ -5867,7 +5867,6 @@ function advNextSaturdayCut(now){
 }
 function renderStatsFresh(){
   const el = document.getElementById('statsFresh'); if(!el) return;
-  if(statsTab === 'deeper'){ el.innerHTML = '<span class="sf-k">Source</span><span>Data from CollegeBasketballData.com, saved to this site and refreshed by hand. Counting stats are per game.</span>'; return; }
   if(statsTab === 'basic' && statsSeason === '2026-27'){ el.innerHTML = '<span class="sf-k">Live</span><span>Counting stats refresh on their own after each game.</span>'; return; }
   if(statsSeason !== '2026-27'){ el.innerHTML = '<span class="sf-k">Final</span><span>These are last season\'s final numbers. They do not change.</span>'; return; }
   const now = new Date(), nxt = advNextSaturdayCut(now);
@@ -7906,7 +7905,7 @@ function renderSeasonAdvancedRows(data, hideNA, ranked, pid){
 // ---- Weekly advanced-stat progression (profile page, inside the advanced stats dropdown) ----
 const ADV_PROG_ROWS = [
   ['bpm','BPM','',0],['prpg','PRPG!','',0],['dprpg','D-PRPG','',0],['obpm','OBPM','',0],['dbpm','DBPM','',0],
-  ['ortg','ORtg','',0],['drtg','DRtg','',1],['usg','Usage','%',0],['efg','eFG%','%',0],['ts','TS%','%',0],
+  ['ortg','ORtg','',0],['drtg','DRtg','',1],['usg','Usage','%',0],['efg','eFG%','%',0],
   ['orb','ORB%','%',0],['drb','DRB%','%',0],['ast','AST%','%',0],['tov','TOV%','%',1],['blk','BLK%','%',0],['stl','STL%','%',0]
 ];
 const advProgPick_ = {};
@@ -8478,93 +8477,6 @@ async function viewWeeklyDigest(){
   }catch(e){
     if(msg){ msg.className = 'mkt-rebuild-out error'; msg.innerHTML = 'Could not build the email: ' + (e.message || e); }
   }
-}
-const CBBD_FUNCTION = 'smooth-service'; // the address Supabase gives the cbbd-stats function (check its slug)
-let deepLoaded = false, deepRaw = [];
-async function deepLoad(){
-  try{
-    const { data, error } = await sb.from('cbbd_player_stats').select('player_id, season, season_row, shooting_row, updated_at').limit(2000);
-    if(error) throw error;
-    deepRaw = data || [];
-  }catch(e){ deepRaw = []; }
-  deepLoaded = true; deepCache = null;
-}
-let deepCache = null;
-const DEEP_SKIP = /(^|\.)(id|season|teamid|athleteid|sourceid|startseason|endseason|jersey|rank)$|id$/i;
-const DEEP_RAW_KEEP = /pct|percent|rate|rating|usage|per40|per ?40|bpm|winshares|ortg|drtg|efficien|ratio|^games$|^starts$|season|tracked|assistedpct/i;
-const DEEP_ABBR = [[/threePointFieldGoals?/gi,'3PT'],[/twoPointFieldGoals?/gi,'2PT'],[/fieldGoals?/gi,'FG'],[/freeThrows?/gi,'FT'],[/offensive/gi,'Off'],[/defensive/gi,'Def'],[/percentage|pct/gi,'%'],[/attempted/gi,'Att'],[/made/gi,'Made']];
-function deepHuman(path){
-  let t = path.split('.').map(seg => { let x = seg; DEEP_ABBR.forEach(([re, to]) => { x = x.replace(re, ' ' + to + ' '); }); return x.replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\s+/g,' ').trim(); }).join(' ');
-  t = t.replace(/\s+%/g,' %').replace(/^Rebounds Off$/i,'Off Reb').replace(/^Rebounds Def$/i,'Def Reb').replace(/^Rebounds total$/i,'Rebounds').replace(/ total$/i,'').replace(/^./, c => c.toUpperCase());
-  return t.length ? t : path;
-}
-function deepFlat(obj, prefix, out){
-  if(!obj || typeof obj !== 'object') return out;
-  Object.keys(obj).forEach(k => {
-    const v = obj[k], path = prefix ? prefix + '.' + k : k;
-    if(v && typeof v === 'object' && !Array.isArray(v)) deepFlat(v, path, out);
-    else if(typeof v === 'number' && isFinite(v) && !DEEP_SKIP.test(k) && !DEEP_SKIP.test(path)) out[path] = v;
-  });
-  return out;
-}
-function deepSeasonNum(){ return statsSeason === '2026-27' ? 2027 : 2026; }
-// Build { playerId: {colKey: value} } + the column list for the chosen season.
-function deepBuild(){
-  const sn = deepSeasonNum();
-  if(deepCache && deepCache.sn === sn) return deepCache;
-  const rowsBy = {}, meta = {};
-  deepRaw.filter(r => r.season === sn).forEach(r => {
-    const a = deepFlat(r.season_row, '', {}), h = deepFlat(r.shooting_row, '', {});
-    const games = a.games > 0 ? a.games : 0, d = {};
-    Object.keys(a).forEach(k => {
-      const key = 's.' + k, isMin = /^minutes$/i.test(k);
-      const keepRaw = DEEP_RAW_KEEP.test(k) && !isMin;
-      d[key] = (!keepRaw && games) ? a[k] / games : a[k];
-      meta[key] = meta[key] || { l: (isMin ? 'MPG' : deepHuman(k)) + (!keepRaw && games && !isMin ? ' /G' : ''), pct: /pct|percent/i.test(k), g: 'Season stats', low: /turnover|foul/i.test(k), src: 'season', k };
-    });
-    Object.keys(h).forEach(k => { const key = 'h.' + k; d[key] = h[k]; meta[key] = meta[key] || { l: deepHuman(k), pct: /pct|percent/i.test(k), g: 'Shooting', low: false, src: 'shooting', k }; });
-    rowsBy[r.player_id] = d;
-  });
-  // percentages that come as 0-1 fractions become 0-100
-  Object.keys(meta).forEach(key => {
-    if(!meta[key].pct) return;
-    const vals = Object.values(rowsBy).map(d => d[key]).filter(v => typeof v === 'number');
-    if(vals.length && vals.every(v => v <= 1.0001)) Object.values(rowsBy).forEach(d => { if(typeof d[key] === 'number') d[key] *= 100; });
-  });
-  // drop columns that are empty or all zero
-  const n = Object.keys(rowsBy).length, cols = [];
-  Object.keys(meta).forEach(key => {
-    const vals = Object.values(rowsBy).map(d => d[key]).filter(v => typeof v === 'number');
-    if(vals.length >= Math.max(1, n * .3) && vals.some(v => v !== 0)) cols.push(key);
-  });
-  const groups = ['Season stats', 'Shooting'].map(name => ({ name, cols: cols.filter(c => meta[c].g === name).map(c => ({ k: c, l: meta[c].l, low: meta[c].low, pct: meta[c].pct })) })).filter(g => g.cols.length);
-  deepCache = { sn, rowsBy, meta, groups };
-  return deepCache;
-}
-function deepGroups(){ return deepBuild().groups; }
-function deepRowFor(p){ return deepBuild().rowsBy[p.id] || null; }
-function deepTip(k){
-  const m = deepBuild().meta[k]; if(!m) return '<b>' + k + '</b>';
-  return '<b>' + m.l + '</b>' + (m.src === 'season' ? 'From CollegeBasketballData.com season stats' + (/\/G$/.test(m.l) ? ', shown per game.' : '.') : 'From CollegeBasketballData.com shot tracking.');
-}
-async function refreshDeepStats(){
-  const msg = document.getElementById('deepMsg'); if(!msg) return;
-  const say = (h, err) => { msg.innerHTML = h; msg.className = 'mkt-rebuild-out' + (err ? ' error' : ''); };
-  if(!isStaffEditor()){ say('Sign in with a founder account first.', true); return; }
-  say('Pulling stats from CollegeBasketballData.com... this can take a minute.');
-  try{
-    const { data, error } = await sb.functions.invoke(CBBD_FUNCTION, { body: { season: deepSeasonNum(), limit: +(document.getElementById('deepLimit') || {}).value || 60, force: !!(document.getElementById('deepForce') || {}).checked } });
-    if(error){
-      let detail = error.message || String(error);
-      try{ if(error.context && error.context.json){ const j = await error.context.json(); if(j && j.error) detail = j.error; } }catch(e){}
-      throw new Error(detail);
-    }
-    if(data && data.error) throw new Error(data.error);
-    if(data.skipped){ say(data.message); return; }
-    const list = (t, a) => a && a.length ? '<br><b>' + t + ' (' + a.length + '):</b> ' + a.slice(0, 40).join(', ') : '';
-    say('Saved ' + data.matched + ' players using ' + data.calls + ' API calls.' + list('Players not found', data.unmatchedPlayers) + list('Schools not found', data.unmatchedSchools) + list('Errors', data.errors));
-    deepLoaded = false; await deepLoad(); if(statsTab === 'deeper') renderStatsView();
-  }catch(e){ say('Could not refresh: ' + e.message, true); }
 }
 const DIGEST_FUNCTION = 'clever-action'; // the address Supabase gave the weekly-digest function
 async function sendWeeklyDigest(mode){
@@ -11685,7 +11597,7 @@ async function downloadSheetSnapshotSets(per){
 function cbClsShort(c){ return ({Freshman:'FR', 'Redshirt Freshman':'RS FR', Sophomore:'SO', Junior:'JR', Senior:'SR', '5th Year':'5TH'})[c] || String(c || '').slice(0,3).toUpperCase(); }
 const CB_STAT_OPTS = [
   {k:'prpg',l:'PRPG!',g:'Overall impact'},{k:'dprpg',l:'D-PRPG',g:'Overall impact'},{k:'bpm',l:'BPM',g:'Overall impact'},{k:'obpm',l:'OBPM',g:'Overall impact'},{k:'dbpm',l:'DBPM',g:'Overall impact'},
-  {k:'ortg',l:'ORtg',g:'Efficiency'},{k:'drtg',l:'DRtg',g:'Efficiency'},{k:'usg',l:'Usage %',g:'Efficiency',pct:1},{k:'efg',l:'eFG%',g:'Efficiency',pct:1},{k:'ts',l:'TS%',g:'Efficiency',pct:1},
+  {k:'ortg',l:'ORtg',g:'Efficiency'},{k:'drtg',l:'DRtg',g:'Efficiency'},{k:'usg',l:'Usage %',g:'Efficiency',pct:1},{k:'efg',l:'eFG%',g:'Efficiency',pct:1},
   {k:'orb',l:'ORB%',g:'Rebounding, playmaking, defense',pct:1},{k:'drb',l:'DRB%',g:'Rebounding, playmaking, defense',pct:1},{k:'ast',l:'AST%',g:'Rebounding, playmaking, defense',pct:1},{k:'tov',l:'TOV%',g:'Rebounding, playmaking, defense',pct:1,neg:1},{k:'blk',l:'BLK%',g:'Rebounding, playmaking, defense',pct:1},{k:'stl',l:'STL%',g:'Rebounding, playmaking, defense',pct:1},
   {k:'ppg',l:'PPG',g:'Per game',pg:1},{k:'rpg',l:'RPG',g:'Per game',pg:1},{k:'apg',l:'APG',g:'Per game',pg:1}
 ];
@@ -13674,7 +13586,7 @@ const NBA_DEPTH_CHARTS = {
   "Cavaliers": {starters:[{n:"James Harden", pos:"PG"}, {n:"Donovan Mitchell", pos:"SG"}, {n:"Tyrese Proctor", pos:"SF"}, {n:"Evan Mobley", pos:"PF"}, {n:"Jarrett Allen", pos:"C"}], second:[{n:"Meleek Thomas", pos:"PG"}, {n:"Sam Merrill", pos:"SG"}, {n:"Jaylon Tyson", pos:"SF"}, {n:"Peyton Watson", pos:"PF"}, {n:"Thomas Bryant", pos:"C"}], third:[{n:"Craig Porter Jr.", pos:"PG"}, {n:"Mario Hezonja", pos:"SG"}, {n:"Norchad Omier", pos:"SF"}, {n:"Zack Austin", pos:"PF"}, {n:"Ernest Udeh", pos:"C"}], twoway:[{n:"Tristan Enaruna", pos:"SF"}, {n:"Riley Minix", pos:"SF"}]},
   "Mavericks": {starters:[{n:"Kyrie Irving", pos:"PG"}, {n:"Caleb Martin", pos:"SG"}, {n:"Cooper Flagg", pos:"SF"}, {n:"Zaccharie Risacher", pos:"PF"}, {n:"Daniel Gafford", pos:"C"}], second:[{n:"Walter Clayton", pos:"PG"}, {n:"Naji Marshall", pos:"SG"}, {n:"Tarik Biberovic", pos:"SF"}, {n:"P.J. Washington", pos:"PF"}, {n:"Santi Aldama", pos:"C"}], third:[{n:"Marcus Sasser", pos:"PG"}, {n:"Max Christie", pos:"SG"}, {n:"Morez Johnson", pos:"PF"}, {n:"Moussa Cisse", pos:"C"}], twoway:[{n:"Toibu Lawal", pos:"PF"}, {n:"Jett Howard", pos:"SG/SF"}, {n:"John Poulakidas", pos:"SG"}]},
   "Nuggets": {starters:[{n:"Jamal Murray", pos:"PG"}, {n:"Derrick Jones Jr.", pos:"SG"}, {n:"Cameron Johnson", pos:"SF"}, {n:"Rui Hachimura", pos:"PF"}, {n:"Nikola Jokic", pos:"C"}], second:[{n:"Tyus Jones", pos:"PG"}, {n:"Christian Braun", pos:"SG"}, {n:"DeMar DeRozan", pos:"SF"}, {n:"Spencer Jones", pos:"PF"}, {n:"Trevon Brazile", pos:"C"}], third:[{n:"Kris Dunn", pos:"PG"}, {n:"Alpha Diallo", pos:"SG"}, {n:"Julian Strawther", pos:"SF"}, {n:"Marvin Bagley III", pos:"PF"}, {n:"Zeke Nnaji", pos:"C"}, {n:"Ryan Nembhard", pos:"PG"}, {n:"Bryce Hopkins", pos:"SF"}], twoway:[{n:"KJ Simpson", pos:"PG"}]},
-  "Pistons": {starters:[{n:"Cade Cunningham", pos:"PG"}, {n:"Duncan Robinson", pos:"SG"}, {n:"Kevin Huerter", pos:"SF"}, {n:"Ausar Thompson", pos:"PF"}, {n:"Jalen Duren", pos:"C"}], second:[{n:"Daniss Jenkins", pos:"PG"}, {n:"Isaiah Joe", pos:"SG"}, {n:"Javonte Green", pos:"SF"}, {n:"Paul Reed", pos:"PF"}, {n:"John Collins", pos:"C"}], third:[{n:"Elijah Harkless", pos:"PG"}, {n:"Chaz Lanier", pos:"SG"}, {n:"Isaac Jones", pos:"SF"}, {n:"Ron Holland", pos:"PF"}, {n:"Tolu Smith", pos:"C"}], twoway:[{n:"Ugonna Onyenso", pos:"C"}]},
+  "Pistons": {starters:[{n:"Cade Cunningham", pos:"PG"}, {n:"Duncan Robinson", pos:"SG"}, {n:"Kevin Huerter", pos:"SF"}, {n:"Ausar Thompson", pos:"PF"}, {n:"Jalen Duren", pos:"C"}], second:[{n:"Daniss Jenkins", pos:"PG"}, {n:"Isaiah Joe", pos:"SG"}, {n:"Javonte Green", pos:"SF"}, {n:"Paul Reed", pos:"PF"}, {n:"John Collins", pos:"C"}], third:[{n:"Elijah Harkless", pos:"PG"}, {n:"Chaz Lanier", pos:"SG"}, {n:"Ebuka Okorie", pos:"SG"}, {n:"Isaac Jones", pos:"SF"}, {n:"Ron Holland", pos:"PF"}, {n:"Tolu Smith", pos:"C"}], twoway:[{n:"Ugonna Onyenso", pos:"C"}]},
   "Warriors": {starters:[{n:"Stephen Curry", pos:"PG"}, {n:"Brandin Podziemski", pos:"SG"}, {n:"Jimmy Butler", pos:"SF"}, {n:"Draymond Green", pos:"PF"}, {n:"Charles Bassey", pos:"C"}], second:[{n:"Brandon Williams", pos:"PG"}, {n:"De'Anthony Melton", pos:"SG"}, {n:"Yaxel Lendeborg", pos:"SF"}, {n:"Will Richard", pos:"SF"}, {n:"Gui Santos", pos:"PF"}, {n:"Al Horford", pos:"C"}], third:[{n:"LJ Cryer", pos:"PG"}, {n:"Gary Payton II", pos:"SG"}, {n:"Georges Niang", pos:"SF"}, {n:"Graham Ike", pos:"PF"}, {n:"Malevy Leons", pos:"C"}], twoway:[{n:"Lajae Jones", pos:"SG"}]},
   "Rockets": {starters:[{n:"Fred VanVleet", pos:"PG"}, {n:"Amen Thompson", pos:"SG"}, {n:"Kevin Durant", pos:"SF"}, {n:"Jabari Smith Jr.", pos:"PF"}, {n:"Alperen Sengun", pos:"C"}], second:[{n:"Marcus Smart", pos:"PG"}, {n:"Isaiah Crawford", pos:"SG"}, {n:"Bogdan Bogdanovic", pos:"SF"}, {n:"Tari Eason", pos:"PF"}, {n:"Steven Adams", pos:"C"}], third:[{n:"Reed Sheppard", pos:"PG"}, {n:"Bruce Thornton", pos:"SG"}, {n:"Jae'Sean Tate", pos:"SF"}, {n:"Oscar Tshiebwe", pos:"PF"}, {n:"Clint Capela", pos:"C"}], twoway:[{n:"Rafael Castro", pos:"PF/C"}, {n:"Quadir Copeland", pos:"PG/SG"}, {n:"Sean Pedulla", pos:"PG"}]},
   "Pacers": {starters:[{n:"Tyrese Haliburton", pos:"PG"}, {n:"Andrew Nembhard", pos:"SG"}, {n:"Kelly Oubre Jr.", pos:"SF"}, {n:"Pascal Siakam", pos:"PF"}, {n:"Ivica Zubac", pos:"C"}], second:[{n:"Braden Smith", pos:"PG"}, {n:"Aaron Nesmith", pos:"SF"}, {n:"Obi Toppin", pos:"PF"}, {n:"Jay Huff", pos:"C"}], third:[{n:"T.J. McConnell", pos:"PG"}, {n:"Jalen Slawson", pos:"SF"}, {n:"Jarace Walker", pos:"PF"}, {n:"Larry Nance Jr.", pos:"C"}], twoway:[{n:"Kobe Brown", pos:"PF"}]},
@@ -14770,13 +14682,6 @@ function renderProfileModal(savedBoard, holdings, prices, ownFollowerCount, ownF
       <div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-solid" style="flex:1;" onclick="saveDigestNote()">Save note for Monday</button><button class="btn btn-ghost" style="flex:1;" onclick="viewWeeklyDigest()">See the email</button></div>
       <div style="display:flex; gap:10px; margin-top:10px;"><button class="btn btn-ghost" style="flex:1;" onclick="sendWeeklyDigest('preview')">Send me a preview</button><button class="btn btn-ghost" style="flex:1;" onclick="sendWeeklyDigest('send')">Send to everyone now</button></div>
       <div class="mkt-rebuild-out" id="digestMsg"></div>
-    </div>
-    <div class="profile-section">
-      <div class="lbl">Admin: Deeper Stats</div>
-      <p class="profile-empty">Pulls season and shooting stats from CollegeBasketballData.com for the top of the Big Board and saves them for the Deeper stats tab. Uses about 2 API calls per school (1,000 a month free), so run it once a week at most.</p>
-      <div style="display:flex; gap:10px; margin-top:10px; align-items:center;"><select id="deepLimit" style="flex:1; background:var(--void); border:1px solid var(--steel-soft); color:var(--paper); padding:10px;"><option value="30">Top 30</option><option value="60" selected>Top 60</option><option value="100">Top 100</option></select><button class="btn btn-solid" style="flex:1;" onclick="refreshDeepStats()">Refresh deeper stats</button></div>
-      <label style="display:flex; gap:8px; margin-top:8px; font-size:.8rem; color:var(--paper-dim);"><input type="checkbox" id="deepForce"> Run even if it ran in the last 12 hours</label>
-      <div class="mkt-rebuild-out" id="deepMsg"></div>
     </div>
     <div class="profile-section">
       <div class="lbl">Admin: Rank Watch History</div>
@@ -16211,7 +16116,7 @@ function goToPlayerStock(rk){
 const STATS_SCHOOL_2526 = {28:'Iowa State'};
 const STATS_GROUPS = [
   {name:'Overall impact', cols:[{k:'prpg',l:'PRPG!'},{k:'dprpg',l:'D-PRPG'},{k:'bpm',l:'BPM'},{k:'obpm',l:'OBPM'},{k:'dbpm',l:'DBPM'}]},
-  {name:'Efficiency', cols:[{k:'ortg',l:'ORtg'},{k:'drtg',l:'DRtg',low:true},{k:'usg',l:'Usage %'},{k:'efg',l:'eFG%'},{k:'ts',l:'TS%'}]},
+  {name:'Efficiency', cols:[{k:'ortg',l:'ORtg'},{k:'drtg',l:'DRtg',low:true},{k:'usg',l:'Usage %'},{k:'efg',l:'eFG%'}]},
   {name:'Rebounding, playmaking and defense', cols:[{k:'orb',l:'ORB%'},{k:'drb',l:'DRB%'},{k:'ast',l:'AST%'},{k:'tov',l:'TOV%',low:true},{k:'blk',l:'BLK%'},{k:'stl',l:'STL%'}]},
   {name:'Scoring detail', cols:[{k:'ftr',l:'FT Rate'}]}
 ];
@@ -16230,7 +16135,7 @@ const STATS_BASIC_DEFS = {
   ft:['Free throw %','Share of free throws that go in.'], fta:['Free throw attempts','Free throw attempts per game.']
 };
 let statsTab = 'advanced';
-function statsGroupsNow(){ return statsTab === 'basic' ? STATS_BASIC_GROUPS : statsTab === 'deeper' ? deepGroups() : STATS_GROUPS; }
+function statsGroupsNow(){ return statsTab === 'basic' ? STATS_BASIC_GROUPS : STATS_GROUPS; }
 let statsSort = { k: null, dir: 1 };
 let statsSeason = '2026-27';
 function statsBasicRow(p){
@@ -16253,7 +16158,6 @@ function statsDateRowHTML(){
 }
 function statsDataFor(p){
   if(statsTab === 'basic') return statsBasicRow(p);
-  if(statsTab === 'deeper') return deepRowFor(p);
   if(statsSeason !== '2026-27') return SEASON_ADVANCED_LASTYEAR[p.id];
   if(ADV_SOURCE[p.id] !== 'trank') return null;
   const ds = statsDateList();
@@ -16263,9 +16167,8 @@ function statsDataFor(p){
 function statsTabSet(t, btn){
   statsTab = t; statsSort = { k: null, dir: 1 };
   document.querySelectorAll('#statsTabRow .chip').forEach(c => c.classList.toggle('active', c === btn));
-  const h = document.getElementById('statsTitle'); if(h) h.textContent = t === 'basic' ? 'Basic Stats' : t === 'deeper' ? 'Deeper Stats' : 'Advanced Stats';
+  const h = document.getElementById('statsTitle'); if(h) h.textContent = t === 'basic' ? 'Basic Stats' : 'Advanced Stats';
   renderStatsFresh();
-  if(t === 'deeper' && !deepLoaded){ deepLoad().then(renderStatsView); }
   renderStatsView();
 }
 function statsSeasonSet(sn, btn){
@@ -16291,7 +16194,7 @@ function statsBarColor(g){
 function statsTipShow(el){
   const tip = document.getElementById('statsTip'); if(!tip) return;
   const k = el.dataset.k;
-  tip.innerHTML = statsTab === 'deeper' ? deepTip(k) : statsTab === 'basic' && STATS_BASIC_DEFS[k] ? `<b>${STATS_BASIC_DEFS[k][0]}</b>${STATS_BASIC_DEFS[k][1]}` : `<b>${SEASON_ADV_LABELS[k] || k}</b>${SEASON_ADV_DEFS[k] || ''}`;
+  tip.innerHTML = statsTab === 'basic' && STATS_BASIC_DEFS[k] ? `<b>${STATS_BASIC_DEFS[k][0]}</b>${STATS_BASIC_DEFS[k][1]}` : `<b>${SEASON_ADV_LABELS[k] || k}</b>${SEASON_ADV_DEFS[k] || ''}`;
   const r = el.getBoundingClientRect(), w = 230;
   tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width/2 - w/2)) + 'px';
   tip.style.top = (r.bottom + 8) + 'px';
@@ -16319,8 +16222,8 @@ function renderStatsView(){
   const cols = groups.flatMap(g => g.cols);
   if(statsSort.k && !cols.some(c => c.k === statsSort.k)) statsSort = { k: null, dir: 1 };
   renderStatsFresh(); statsDateRowHTML();
-  const sub = document.getElementById('statsSub'); if(sub) sub.textContent = statsTab === 'deeper' ? 'Season and shooting numbers from CollegeBasketballData.com for the top of the Big Board, in Big Board order. Counting stats are per game. Click any column to re-rank the players by that stat. Click it again to flip the order.' : statsTab === 'basic' ? (statsSeason === '2026-27' ? 'This season\'s per-game numbers for every prospect, the same line you see in Season Stats on their profile. They update on their own as box scores come in. Click any column to re-rank the players by that stat. Click it again to flip the order.' : 'Last season\'s per-game numbers for every prospect we have them for, listed in Big Board order. Click any column to re-rank the players by that stat. Click it again to flip the order.') : statsSeason === '2026-27' ? 'This season\'s advanced analytics from Bart Torvik\'s T-Rank, updated weekly, shown for every prospect we have them for in Big Board order. Only stats available for every player are listed. Click any column to re-rank the players by that stat. Click it again to flip the order.' : 'Last season\'s advanced analytics for every prospect we have them for, listed in Big Board order. Click any column to re-rank the players by that stat. Click it again to flip the order.';
-  if(!rows.length){ box.innerHTML = '<p class="profile-empty">' + (statsTab === 'deeper' ? (deepLoaded ? 'No deeper stats for ' + statsSeason + ' yet. They are added by hand from the founder profile.' : 'Loading deeper stats...') : 'No ' + (statsTab === 'basic' ? 'basic' : 'advanced') + ' stats available yet.') + '</p>'; return; }
+  const sub = document.getElementById('statsSub'); if(sub) sub.textContent = statsTab === 'basic' ? (statsSeason === '2026-27' ? 'This season\'s per-game numbers for every prospect, the same line you see in Season Stats on their profile. They update on their own as box scores come in. Click any column to re-rank the players by that stat. Click it again to flip the order.' : 'Last season\'s per-game numbers for every prospect we have them for, listed in Big Board order. Click any column to re-rank the players by that stat. Click it again to flip the order.') : statsSeason === '2026-27' ? 'This season\'s advanced analytics from Bart Torvik\'s T-Rank, updated weekly, shown for every prospect we have them for in Big Board order. Only stats available for every player are listed. Click any column to re-rank the players by that stat. Click it again to flip the order.' : 'Last season\'s advanced analytics for every prospect we have them for, listed in Big Board order. Click any column to re-rank the players by that stat. Click it again to flip the order.';
+  if(!rows.length){ box.innerHTML = '<p class="profile-empty">No ' + (statsTab === 'basic' ? 'basic' : 'advanced') + ' stats available yet.</p>'; return; }
   const good = {};
   cols.forEach(c => {
     const vals = rows.map((r,i) => ({i, v: r.d[c.k]})).filter(x => typeof x.v === 'number');
@@ -16340,7 +16243,6 @@ function renderStatsView(){
     });
   }
   const fmt = (c, v) => {
-    if(statsTab === 'deeper') return c.pct ? v.toFixed(1) + '%' : (Number.isInteger(v) ? String(v) : v.toFixed(1));
     if(statsTab === 'basic'){ if(c.k === 'gp') return String(Math.round(v)); return ['fg','tpt','ft'].includes(c.k) ? v.toFixed(1) + '%' : v.toFixed(1); }
     if(SEASON_ADV_PCT_FIELDS_DECIMAL.includes(c.k)) return (v*100).toFixed(1) + '%';
     if(SEASON_ADV_PCT_FIELDS_WHOLE.includes(c.k)) return v.toFixed(1) + '%';
